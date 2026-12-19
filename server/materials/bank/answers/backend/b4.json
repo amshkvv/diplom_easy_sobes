@@ -1,0 +1,24 @@
+{
+  "b54156a4-22f7-4b2e-a835-08e5f13f2d00": [
+    {
+      "type": "paragraph",
+      "text": "Реализуйте метод convert, который:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Принимает объект `Class` – класс элементов будущего массива.",
+        "Принимает `List` – набор значений, которые нужно разместить в массиве.",
+        "Возвращает массив `T[]`, содержащий те же элементы, что и список.",
+        "Обеспечивает соответствие типа элементов массива переданному классу.",
+        "Порядок элементов в результирующем массиве может быть произвольным."
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "java",
+      "code": "import java.util.List;\nimport java.lang.reflect.Array;\n\npublic class GenericArray {\n    public static void main(String[] args) {\n        String[] strings = GenericArray.convert(\n                String.class,\n                List.of(\"Val1\", \"Val2\", \"Val3\")\n        );\n        System.out.println(java.util.Arrays.toString(strings));\n    }\n\n    public static <T> T[] convert(Class<T> clazz, List<T> values) {        \n        return null;\n    }\n}"
+    }
+  ]
+}

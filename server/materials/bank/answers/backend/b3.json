@@ -1,0 +1,17 @@
+{
+  "b6336f68-ba0a-402d-9f3f-70f53be5f0e2": [
+    {
+      "type": "paragraph",
+      "text": "Функция `create_book` отвечает за создание записи модели `Book` и сопутствующих записей модели `BookCover`. Список обложек передаётся в виде массива словарей, вложенного в параметр `validate_data`."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "def create_book(validate_data: dict):\n    cover_list: list[dict] = validate_data.pop('covers')\n    new_book = Book.objects.create(**validate_data)\n    objs = []\n    for cover_data in cover_list:\n        BookCover.objects.create(**cover_data, book=new_book)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Внутри функции сначала извлекаются данные об обложках, затем создаётся объект книги, после чего для каждой обложки формируется отдельная запись, привязанная к только что созданной книге."
+    }
+  ]
+}

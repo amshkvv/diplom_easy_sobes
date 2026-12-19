@@ -1,0 +1,1948 @@
+[
+  {
+    "id": "28302b24-0e93-4dd5-aa59-6e4ab78e8533",
+    "title": "Что такое транзакция в базах данных? Расскажи про ACID.",
+    "sourceUrl": "https://sobes.tech/bank/python/28302b24-0e93-4dd5-aa59-6e4ab78e8533",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 10718,
+    "companies": [
+      {
+        "slug": "30bit",
+        "name": "30бит"
+      },
+      {
+        "slug": "adspector",
+        "name": "adspector"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "black-wall-group",
+        "name": "Black Wall Group"
+      },
+      {
+        "slug": "cleverbots",
+        "name": "cleverbots"
+      },
+      {
+        "slug": "devar",
+        "name": "devar"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "fabriqeue",
+        "name": "fabriqeue"
+      },
+      {
+        "slug": "masterdelivery",
+        "name": "MasterDelivery"
+      },
+      {
+        "slug": "smena",
+        "name": "SMENA"
+      },
+      {
+        "slug": "soft-media-group",
+        "name": "Soft Media Group"
+      },
+      {
+        "slug": "teez",
+        "name": "TEEZ"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "x5-tech",
+        "name": "X5 tech"
+      },
+      {
+        "slug": "yappy",
+        "name": "Yappy"
+      },
+      {
+        "slug": "bars-grupp",
+        "name": "БАРС групп"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "evraz",
+        "name": "ЕВРАЗ"
+      },
+      {
+        "slug": "innovacionnyj-centr-bezopasnyj-transport",
+        "name": "Инновационный центр Безопасный транспорт"
+      },
+      {
+        "slug": "ip-kalyukov-ns",
+        "name": "ИП Калюков Н.С."
+      },
+      {
+        "slug": "kubikteh",
+        "name": "КубикТех"
+      },
+      {
+        "slug": "lesta",
+        "name": "Леста"
+      },
+      {
+        "slug": "luchi",
+        "name": "Лучи"
+      },
+      {
+        "slug": "ooo-uajtsnejk",
+        "name": "ООО УайтСнейк"
+      },
+      {
+        "slug": "optimakros",
+        "name": "Оптимакрос"
+      },
+      {
+        "slug": "reksoft",
+        "name": "Рексофт"
+      },
+      {
+        "slug": "runiti",
+        "name": "Рунити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-biznes",
+        "name": "СБЕР Бизнес"
+      },
+      {
+        "slug": "sber-klaud",
+        "name": "СБЕР клауд"
+      },
+      {
+        "slug": "strana-development",
+        "name": "Страна Девелопмент"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "9f21fdc5-c2ab-46d8-9def-cd591e079715",
+    "title": "Какие виды JOIN существуют в SQL?",
+    "sourceUrl": "https://sobes.tech/bank/python/9f21fdc5-c2ab-46d8-9def-cd591e079715",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 9256,
+    "companies": [
+      {
+        "slug": "okko",
+        "name": "Okko"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "vkusno-i-tochka",
+        "name": "Вкусно и точка"
+      },
+      {
+        "slug": "norsi-trans",
+        "name": "Норси-Транс"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "strana-development",
+        "name": "Страна Девелопмент"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "9855f2e1-470f-499e-80f4-3501b13d5991",
+    "title": "Были ли в вашей предыдущей работе ситуации, когда вы предлагали или внедряли улучшения в командные процессы?",
+    "sourceUrl": "https://sobes.tech/bank/python/9855f2e1-470f-499e-80f4-3501b13d5991",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 8460,
+    "companies": [
+      {
+        "slug": "hi-rockits",
+        "name": "Hi Rockits"
+      },
+      {
+        "slug": "keeprise",
+        "name": "KeepRise"
+      },
+      {
+        "slug": "litres",
+        "name": "Литрес"
+      },
+      {
+        "slug": "moj-ofis",
+        "name": "Мой Офис"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "bc8f7e94-1da0-4599-afdb-10acb6d26550",
+    "title": "Что такое асинхронность, многопоточность и мультипроцессинг? Чем они отличаются и когда что использовать?",
+    "sourceUrl": "https://sobes.tech/bank/python/bc8f7e94-1da0-4599-afdb-10acb6d26550",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7355,
+    "companies": [
+      {
+        "slug": "black-wall-group",
+        "name": "Black Wall Group"
+      },
+      {
+        "slug": "cleverbots",
+        "name": "cleverbots"
+      },
+      {
+        "slug": "evapps",
+        "name": "Evapps"
+      },
+      {
+        "slug": "evron",
+        "name": "Evron"
+      },
+      {
+        "slug": "luckygroup",
+        "name": "LuckyGroup"
+      },
+      {
+        "slug": "okko",
+        "name": "Okko"
+      },
+      {
+        "slug": "saber-interactive",
+        "name": "Saber Interactive"
+      },
+      {
+        "slug": "techcore",
+        "name": "TechCore"
+      },
+      {
+        "slug": "ubic",
+        "name": "Ubic"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "x5-tech",
+        "name": "X5 tech"
+      },
+      {
+        "slug": "balans-platforma",
+        "name": "Баланс-Платформа"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "byuro-1440",
+        "name": "Бюро 1440"
+      },
+      {
+        "slug": "grchc-fgup",
+        "name": "ГРЧЦ, ФГУП"
+      },
+      {
+        "slug": "kod-otkrytiya",
+        "name": "Код Открытия"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-roboty",
+        "name": "СБЕР Роботы"
+      },
+      {
+        "slug": "stilsoft",
+        "name": "Стилсофт"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "d8d70636-754b-40bd-9266-7078ce94fc76",
+    "title": "Что такое объектно-ориентированное программирование и каковы его принципы?",
+    "sourceUrl": "https://sobes.tech/bank/python/d8d70636-754b-40bd-9266-7078ce94fc76",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 7254,
+    "companies": [
+      {
+        "slug": "agima",
+        "name": "AGIMA"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "ggsel",
+        "name": "GGSel"
+      },
+      {
+        "slug": "victory-group",
+        "name": "VICTORY group"
+      },
+      {
+        "slug": "atom-bezopasnost",
+        "name": "Атом Безопасность"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "sber-biznes",
+        "name": "СБЕР Бизнес"
+      },
+      {
+        "slug": "stilsoft",
+        "name": "Стилсофт"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "badcc333-501b-4a04-810a-5752037cd352",
+    "title": "Был ли у тебя опыт разработки программ с многопоточностью или асинхронностью?",
+    "sourceUrl": "https://sobes.tech/bank/python/badcc333-501b-4a04-810a-5752037cd352",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 7189,
+    "companies": [
+      {
+        "slug": "30bit",
+        "name": "30бит"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "black-wall-group",
+        "name": "Black Wall Group"
+      },
+      {
+        "slug": "comagicdev",
+        "name": "CoMagic.dev"
+      },
+      {
+        "slug": "employ-city",
+        "name": "Employ City"
+      },
+      {
+        "slug": "evapps",
+        "name": "Evapps"
+      },
+      {
+        "slug": "hi-rockits",
+        "name": "Hi Rockits"
+      },
+      {
+        "slug": "luckygroup",
+        "name": "LuckyGroup"
+      },
+      {
+        "slug": "positive-technologies",
+        "name": "Positive Technologies"
+      },
+      {
+        "slug": "soft-media-group",
+        "name": "Soft Media Group"
+      },
+      {
+        "slug": "teal-company",
+        "name": "teal company"
+      },
+      {
+        "slug": "ubic",
+        "name": "Ubic"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "balans-platforma",
+        "name": "Баланс-Платформа"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "grchc-fgup",
+        "name": "ГРЧЦ, ФГУП"
+      },
+      {
+        "slug": "didzhital-sektor",
+        "name": "Диджитал сектор"
+      },
+      {
+        "slug": "infotehservis",
+        "name": "ИнфоТехСервис"
+      },
+      {
+        "slug": "kubikteh",
+        "name": "КубикТех"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "ntc-vulkan",
+        "name": "НТЦ Вулкан"
+      },
+      {
+        "slug": "ooo-kmv-tur",
+        "name": "ООО КМВ Тур"
+      },
+      {
+        "slug": "ooo-korporaciya-znak",
+        "name": "ООО Корпорация ЗНАК"
+      },
+      {
+        "slug": "sber-biznes",
+        "name": "СБЕР Бизнес"
+      },
+      {
+        "slug": "skaid",
+        "name": "СКАИД"
+      },
+      {
+        "slug": "skm-pro",
+        "name": "СКМ ПРО"
+      },
+      {
+        "slug": "stilsoft",
+        "name": "Стилсофт"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      },
+      {
+        "slug": "fabrika-resheniya",
+        "name": "Фабрика Решения"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "35bde3e0-7099-489f-adaa-f309693685a4",
+    "title": "Расскажите подробнее о своей роли в команде и о том, как выглядел ваш обычный рабочий день.",
+    "sourceUrl": "https://sobes.tech/bank/python/35bde3e0-7099-489f-adaa-f309693685a4",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6965,
+    "companies": [
+      {
+        "slug": "hi-rockits",
+        "name": "Hi Rockits"
+      },
+      {
+        "slug": "llm-technology",
+        "name": "LLM technology"
+      },
+      {
+        "slug": "sarexio",
+        "name": "Sarex.io"
+      },
+      {
+        "slug": "trip",
+        "name": "Trip"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "kodteh",
+        "name": "Кодтех"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "reksoft",
+        "name": "Рексофт"
+      },
+      {
+        "slug": "reso-lizing",
+        "name": "РЕСО-Лизинг"
+      },
+      {
+        "slug": "runiti",
+        "name": "Рунити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-avtoteh",
+        "name": "СБЕР Автотех"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "b1ee2b82-a902-4970-bef3-1ac83ca65e4d",
+    "title": "[имя] — это интерпретируемый язык или компилируемый? В чём разница между этими подходами?",
+    "sourceUrl": "https://sobes.tech/bank/python/b1ee2b82-a902-4970-bef3-1ac83ca65e4d",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 6945,
+    "companies": [
+      {
+        "slug": "iskhodnyy-kod",
+        "name": "Исходный код"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "fa67d4ce-63f7-4096-b831-258d72eaa396",
+    "title": "Что такое GIL и как он влияет на многопоточность в Python?",
+    "sourceUrl": "https://sobes.tech/bank/python/fa67d4ce-63f7-4096-b831-258d72eaa396",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6625,
+    "companies": [
+      {
+        "slug": "agima",
+        "name": "AGIMA"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "employ-city",
+        "name": "Employ City"
+      },
+      {
+        "slug": "fabriqeue",
+        "name": "fabriqeue"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ubic",
+        "name": "Ubic"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "alfamatika",
+        "name": "Альфаматика"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "infotehservis",
+        "name": "ИнфоТехСервис"
+      },
+      {
+        "slug": "kod-otkrytiya",
+        "name": "Код Открытия"
+      },
+      {
+        "slug": "moj-ofis",
+        "name": "Мой Офис"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "norsi-trans",
+        "name": "Норси-Транс"
+      },
+      {
+        "slug": "ntc-vulkan",
+        "name": "НТЦ Вулкан"
+      },
+      {
+        "slug": "ooo-energotransgrupp",
+        "name": "ООО Энерготрансгрупп"
+      },
+      {
+        "slug": "runiti",
+        "name": "Рунити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "fabrika-resheniya",
+        "name": "Фабрика Решения"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "56d03de4-5e37-4723-83bf-729eee70d9e4",
+    "title": "Расскажите о вашем опыте: на каких проектах вы работали в [компания] и [компания], какие технологии использовали и за что отвечали?",
+    "sourceUrl": "https://sobes.tech/bank/python/56d03de4-5e37-4723-83bf-729eee70d9e4",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6531,
+    "companies": [
+      {
+        "slug": "2gis",
+        "name": "2gis"
+      },
+      {
+        "slug": "30bit",
+        "name": "30бит"
+      },
+      {
+        "slug": "adspector",
+        "name": "adspector"
+      },
+      {
+        "slug": "bell-integrator",
+        "name": "Bell Integrator"
+      },
+      {
+        "slug": "decart",
+        "name": "Decart"
+      },
+      {
+        "slug": "employ-city",
+        "name": "Employ City"
+      },
+      {
+        "slug": "evapps",
+        "name": "Evapps"
+      },
+      {
+        "slug": "ggsel",
+        "name": "GGSel"
+      },
+      {
+        "slug": "idaproject",
+        "name": "Idaproject"
+      },
+      {
+        "slug": "it-acescom",
+        "name": "it-aces.com"
+      },
+      {
+        "slug": "itkey",
+        "name": "ITKey"
+      },
+      {
+        "slug": "keeprise",
+        "name": "KeepRise"
+      },
+      {
+        "slug": "lc-group",
+        "name": "LC-Group"
+      },
+      {
+        "slug": "luckygroup",
+        "name": "LuckyGroup"
+      },
+      {
+        "slug": "masterdelivery",
+        "name": "MasterDelivery"
+      },
+      {
+        "slug": "positive-technologies",
+        "name": "Positive Technologies"
+      },
+      {
+        "slug": "rutube",
+        "name": "Rutube"
+      },
+      {
+        "slug": "smena",
+        "name": "SMENA"
+      },
+      {
+        "slug": "trip",
+        "name": "Trip"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "yappy",
+        "name": "Yappy"
+      },
+      {
+        "slug": "zvonok",
+        "name": "Zvonok"
+      },
+      {
+        "slug": "av-soft",
+        "name": "АВ Софт"
+      },
+      {
+        "slug": "avk-konsalting",
+        "name": "АВК Консалтинг"
+      },
+      {
+        "slug": "antiplagiat",
+        "name": "Антиплагиат"
+      },
+      {
+        "slug": "331",
+        "name": "АО К-Технологии"
+      },
+      {
+        "slug": "bars-grupp",
+        "name": "БАРС групп"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "vkusno-i-tochka",
+        "name": "Вкусно и точка"
+      },
+      {
+        "slug": "didzhital-sektor",
+        "name": "Диджитал сектор"
+      },
+      {
+        "slug": "evraz",
+        "name": "ЕВРАЗ"
+      },
+      {
+        "slug": "institut-cheloveka-romir",
+        "name": "Институт человека РОМИР"
+      },
+      {
+        "slug": "infotehservis",
+        "name": "ИнфоТехСервис"
+      },
+      {
+        "slug": "kriptonit",
+        "name": "Криптонит"
+      },
+      {
+        "slug": "litres",
+        "name": "Литрес"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "ntc-vulkan",
+        "name": "НТЦ Вулкан"
+      },
+      {
+        "slug": "rpk",
+        "name": "РПК"
+      },
+      {
+        "slug": "runiti",
+        "name": "Рунити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-biznes",
+        "name": "СБЕР Бизнес"
+      },
+      {
+        "slug": "sber-centr-ii",
+        "name": "СБЕР Центр ИИ"
+      },
+      {
+        "slug": "skm-pro",
+        "name": "СКМ ПРО"
+      },
+      {
+        "slug": "cian",
+        "name": "Циан"
+      },
+      {
+        "slug": "elteks",
+        "name": "Элтекс"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "5d1d3287-2403-4fbb-8892-5950ba3c80c3",
+    "title": "Расскажи про обработку исключений в Python: какая конструкция и какие у неё блоки?",
+    "sourceUrl": "https://sobes.tech/bank/python/5d1d3287-2403-4fbb-8892-5950ba3c80c3",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6528,
+    "companies": [
+      {
+        "slug": "arx",
+        "name": "ARX"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "aeroflot",
+        "name": "Аэрофлот"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "d11a103e-35d7-4d8e-b30b-dc5357ed0252",
+    "title": "В чём разница между массивом и связанным списком? Какая структура данных используется под капотом в Python list?",
+    "sourceUrl": "https://sobes.tech/bank/python/d11a103e-35d7-4d8e-b30b-dc5357ed0252",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6342,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "byuro-1440",
+        "name": "Бюро 1440"
+      },
+      {
+        "slug": "ip-ganus-aleksandr-andreevich",
+        "name": "ИП Ганус Александр Андреевич"
+      },
+      {
+        "slug": "ip-kalyukov-ns",
+        "name": "ИП Калюков Н.С."
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "luchi",
+        "name": "Лучи"
+      },
+      {
+        "slug": "moskovskaya-birzha",
+        "name": "Московская биржа"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "5ee30bea-b431-44da-aaaf-c3c3ca432fc3",
+    "title": "Как эффективно реализовать параллельное выполнение задач в Python с использованием многопоточности?",
+    "sourceUrl": "https://sobes.tech/bank/python/5ee30bea-b431-44da-aaaf-c3c3ca432fc3",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 6293,
+    "companies": [
+      {
+        "slug": "fabriqeue",
+        "name": "fabriqeue"
+      },
+      {
+        "slug": "notamedia",
+        "name": "Notamedia"
+      },
+      {
+        "slug": "rutube",
+        "name": "Rutube"
+      },
+      {
+        "slug": "soft-media-group",
+        "name": "Soft Media Group"
+      },
+      {
+        "slug": "yappy",
+        "name": "Yappy"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "innovacionnyj-centr-bezopasnyj-transport",
+        "name": "Инновационный центр Безопасный транспорт"
+      },
+      {
+        "slug": "lesta",
+        "name": "Леста"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-centr-ii",
+        "name": "СБЕР Центр ИИ"
+      },
+      {
+        "slug": "fabrika-resheniya",
+        "name": "Фабрика Решения"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "bd3f86f5-0f49-49b0-8004-66eb6d0e5bfb",
+    "title": "Что такое изменяемые и неизменяемые типы данных в Python? Назовите примеры и объясните разницу.",
+    "sourceUrl": "https://sobes.tech/bank/python/bd3f86f5-0f49-49b0-8004-66eb6d0e5bfb",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 6176,
+    "companies": [
+      {
+        "slug": "101hr",
+        "name": "101ХР"
+      },
+      {
+        "slug": "fabriqeue",
+        "name": "fabriqeue"
+      },
+      {
+        "slug": "okko",
+        "name": "Okko"
+      },
+      {
+        "slug": "production-it",
+        "name": "Production IT"
+      },
+      {
+        "slug": "saber-interactive",
+        "name": "Saber Interactive"
+      },
+      {
+        "slug": "balans-platforma",
+        "name": "Баланс-Платформа"
+      },
+      {
+        "slug": "lesta",
+        "name": "Леста"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "optimakros",
+        "name": "Оптимакрос"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "a70578ab-f2ac-4f15-923d-70c1cffa4dd3",
+    "title": "Какие HTTP-методы вы знаете и для чего они используются?",
+    "sourceUrl": "https://sobes.tech/bank/python/a70578ab-f2ac-4f15-923d-70c1cffa4dd3",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6153,
+    "companies": [
+      {
+        "slug": "arendadata",
+        "name": "Arendadata"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "ggsel",
+        "name": "GGSel"
+      },
+      {
+        "slug": "idaproject",
+        "name": "Idaproject"
+      },
+      {
+        "slug": "keeprise",
+        "name": "KeepRise"
+      },
+      {
+        "slug": "sunlight",
+        "name": "Sunlight"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "ooo-korporaciya-znak",
+        "name": "ООО Корпорация ЗНАК"
+      },
+      {
+        "slug": "ruform-tekh",
+        "name": "Руформ Тех"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "ekzon",
+        "name": "экзон"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "HTTP API",
+    "hasAnswer": true
+  },
+  {
+    "id": "839f0718-6c34-4c4f-aa72-853c1622e889",
+    "title": "Каким образом Вы осуществляете развертывание приложений в продакшн-среду?",
+    "sourceUrl": "https://sobes.tech/bank/python/839f0718-6c34-4c4f-aa72-853c1622e889",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 5852,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "trip",
+        "name": "Trip"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "tabris",
+        "name": "Табрис"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "c93cd81d-f511-4cfe-8a9b-36ab1849e662",
+    "title": "Как реализуется итератор в Python?",
+    "sourceUrl": "https://sobes.tech/bank/python/c93cd81d-f511-4cfe-8a9b-36ab1849e662",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5845,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "positive-technologies",
+        "name": "Positive Technologies"
+      },
+      {
+        "slug": "av-soft",
+        "name": "АВ Софт"
+      },
+      {
+        "slug": "bergman-infoteh",
+        "name": "Бергман Инфотех"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "21401b49-1501-48b6-be78-021bf36564c2",
+    "title": "Какие типы данных бывают в Python?",
+    "sourceUrl": "https://sobes.tech/bank/python/21401b49-1501-48b6-be78-021bf36564c2",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 5735,
+    "companies": [
+      {
+        "slug": "618",
+        "name": ".618"
+      },
+      {
+        "slug": "adspector",
+        "name": "adspector"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "employ-city",
+        "name": "Employ City"
+      },
+      {
+        "slug": "fabriqeue",
+        "name": "fabriqeue"
+      },
+      {
+        "slug": "getmatch-agency",
+        "name": "getmatch agency"
+      },
+      {
+        "slug": "idaproject",
+        "name": "Idaproject"
+      },
+      {
+        "slug": "luckygroup",
+        "name": "LuckyGroup"
+      },
+      {
+        "slug": "soft-media-group",
+        "name": "Soft Media Group"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "lesta",
+        "name": "Леста"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "mozen",
+        "name": "Мозен"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "norsi-trans",
+        "name": "Норси-Транс"
+      },
+      {
+        "slug": "nu-eto-tozhe-rofl",
+        "name": "ну это тоже рофл"
+      },
+      {
+        "slug": "ooo-kmv-tur",
+        "name": "ООО КМВ Тур"
+      },
+      {
+        "slug": "runiti",
+        "name": "Рунити"
+      },
+      {
+        "slug": "sber-biznes",
+        "name": "СБЕР Бизнес"
+      },
+      {
+        "slug": "sber-roboty",
+        "name": "СБЕР Роботы"
+      },
+      {
+        "slug": "fabrika-resheniya",
+        "name": "Фабрика Решения"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "37abf335-fb9e-43c7-8b18-14440da8c04d",
+    "title": "Как Python обрабатывает множественное наследование и определяет порядок разрешения методов (MRO)?",
+    "sourceUrl": "https://sobes.tech/bank/python/37abf335-fb9e-43c7-8b18-14440da8c04d",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5724,
+    "companies": [
+      {
+        "slug": "618",
+        "name": ".618"
+      },
+      {
+        "slug": "1s-perspektiva",
+        "name": "1С-Перспектива"
+      },
+      {
+        "slug": "agima",
+        "name": "AGIMA"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "radlab",
+        "name": "RadLab"
+      },
+      {
+        "slug": "rutube",
+        "name": "Rutube"
+      },
+      {
+        "slug": "ajti-bastion",
+        "name": "айти бастион"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "vkusno-i-tochka",
+        "name": "Вкусно и точка"
+      },
+      {
+        "slug": "gk-ask",
+        "name": "ГК АСК"
+      },
+      {
+        "slug": "litres",
+        "name": "Литрес"
+      },
+      {
+        "slug": "ooo-tsentr-khk",
+        "name": "ООО ЦЕНТР ХК"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "stilsoft",
+        "name": "Стилсофт"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "adca14d1-a715-479e-a098-be9b28583140",
+    "title": "Что такое индекс в базе данных, какие бывают виды, плюсы и минусы?",
+    "sourceUrl": "https://sobes.tech/bank/python/adca14d1-a715-479e-a098-be9b28583140",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5476,
+    "companies": [
+      {
+        "slug": "yappy",
+        "name": "Yappy"
+      },
+      {
+        "slug": "atol",
+        "name": "АТОЛ"
+      },
+      {
+        "slug": "gruppa-samolet",
+        "name": "Группа «Самолет»"
+      },
+      {
+        "slug": "evraz",
+        "name": "ЕВРАЗ"
+      },
+      {
+        "slug": "innovacionnyj-centr-bezopasnyj-transport",
+        "name": "Инновационный центр Безопасный транспорт"
+      },
+      {
+        "slug": "institut-cheloveka-romir",
+        "name": "Институт человека РОМИР"
+      },
+      {
+        "slug": "ooo-ok-soft",
+        "name": "ООО Ок Софт"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-klaud",
+        "name": "СБЕР клауд"
+      },
+      {
+        "slug": "tanto-s",
+        "name": "Танто-С"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "f7e9e852-d8dc-4917-969b-b46d2a42485d",
+    "title": "Почему в Python для выполнения вычислительных задач лучше использовать многопроцессность вместо многопоточности?",
+    "sourceUrl": "https://sobes.tech/bank/python/f7e9e852-d8dc-4917-969b-b46d2a42485d",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 5455,
+    "companies": [
+      {
+        "slug": "1ak-group",
+        "name": "1AK-GROUP"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "nuuly",
+        "name": "Nuuly"
+      },
+      {
+        "slug": "tevian",
+        "name": "Tevian"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "bergman-infoteh",
+        "name": "Бергман Инфотех"
+      },
+      {
+        "slug": "moj-ofis",
+        "name": "Мой Офис"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "5bb97f6d-8b71-46f1-b1f5-d839d2b1b513",
+    "title": "Расскажи про продукт/проект, на котором работал, и твои основные задачи.",
+    "sourceUrl": "https://sobes.tech/bank/python/5bb97f6d-8b71-46f1-b1f5-d839d2b1b513",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 5356,
+    "companies": [
+      {
+        "slug": "30bit",
+        "name": "30бит"
+      },
+      {
+        "slug": "adspector",
+        "name": "adspector"
+      },
+      {
+        "slug": "arx",
+        "name": "ARX"
+      },
+      {
+        "slug": "automotive-technologies",
+        "name": "Automotive Technologies"
+      },
+      {
+        "slug": "delotech",
+        "name": "Delotech"
+      },
+      {
+        "slug": "hi-rockits",
+        "name": "Hi Rockits"
+      },
+      {
+        "slug": "it-acescom",
+        "name": "it-aces.com"
+      },
+      {
+        "slug": "itkey",
+        "name": "ITKey"
+      },
+      {
+        "slug": "luckygroup",
+        "name": "LuckyGroup"
+      },
+      {
+        "slug": "positive-technologies",
+        "name": "Positive Technologies"
+      },
+      {
+        "slug": "rutube",
+        "name": "Rutube"
+      },
+      {
+        "slug": "snap-it",
+        "name": "Snap IT"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "atom-bezopasnost",
+        "name": "Атом Безопасность"
+      },
+      {
+        "slug": "balans-platforma",
+        "name": "Баланс-Платформа"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "grchc-fgup",
+        "name": "ГРЧЦ, ФГУП"
+      },
+      {
+        "slug": "didzhital-sektor",
+        "name": "Диджитал сектор"
+      },
+      {
+        "slug": "kod-otkrytiya",
+        "name": "Код Открытия"
+      },
+      {
+        "slug": "kodteh",
+        "name": "Кодтех"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "optimakros",
+        "name": "Оптимакрос"
+      },
+      {
+        "slug": "reso-lizing",
+        "name": "РЕСО-Лизинг"
+      },
+      {
+        "slug": "runiti",
+        "name": "Рунити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "skm-pro",
+        "name": "СКМ ПРО"
+      },
+      {
+        "slug": "strana-development",
+        "name": "Страна Девелопмент"
+      },
+      {
+        "slug": "tabris",
+        "name": "Табрис"
+      },
+      {
+        "slug": "tanto",
+        "name": "Танто"
+      },
+      {
+        "slug": "fabrika-resheniya",
+        "name": "Фабрика Решения"
+      },
+      {
+        "slug": "cian",
+        "name": "Циан"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "74bb50a1-4eeb-4b8d-829c-592d0126fef2",
+    "title": "Помимо работы, чем вы увлекаетесь? Какие у вас хобби и интересы?",
+    "sourceUrl": "https://sobes.tech/bank/python/74bb50a1-4eeb-4b8d-829c-592d0126fef2",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5208,
+    "companies": [
+      {
+        "slug": "luckygroup",
+        "name": "LuckyGroup"
+      },
+      {
+        "slug": "masterdelivery",
+        "name": "MasterDelivery"
+      },
+      {
+        "slug": "snap-it",
+        "name": "Snap IT"
+      },
+      {
+        "slug": "byuro-1440",
+        "name": "Бюро 1440"
+      },
+      {
+        "slug": "grchc-fgup",
+        "name": "ГРЧЦ, ФГУП"
+      },
+      {
+        "slug": "domklik",
+        "name": "Домклик"
+      },
+      {
+        "slug": "ekvarium",
+        "name": "Эквариум"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "fe9961ac-e7bd-4a9b-83be-744209688112",
+    "title": "Какие методы и подходы вы используете для личностного и профессионального развития?",
+    "sourceUrl": "https://sobes.tech/bank/python/fe9961ac-e7bd-4a9b-83be-744209688112",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 5190,
+    "companies": [
+      {
+        "slug": "30bit",
+        "name": "30бит"
+      },
+      {
+        "slug": "snap-it",
+        "name": "Snap IT"
+      },
+      {
+        "slug": "ekvarium",
+        "name": "Эквариум"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "hasAnswer": true
+  },
+  {
+    "id": "316695c2-df3f-4991-8f36-fbb8a03ebb1e",
+    "title": "Декоратор, измеряющий длительность выполнения функции в заданных единицах",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/316695c2-df3f-4991-8f36-fbb8a03ebb1e",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1428,
+    "companies": [
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 1",
+    "hasAnswer": true
+  },
+  {
+    "id": "b6336f68-ba0a-402d-9f3f-70f53be5f0e2",
+    "title": "Создание книги и её обложек",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/b6336f68-ba0a-402d-9f3f-70f53be5f0e2",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1175,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 2",
+    "hasAnswer": true
+  },
+  {
+    "id": "fb5fb294-e964-4811-a98b-ba75c1168a99",
+    "title": "Подсчёт драгоценных камней среди имеющихся камней",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/fb5fb294-e964-4811-a98b-ba75c1168a99",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1074,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 3",
+    "hasAnswer": true
+  },
+  {
+    "id": "c629333c-23a1-466d-b9c5-1c0d786b0469",
+    "title": "Оптимизация Celery‑задачи изменения статуса",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/c629333c-23a1-466d-b9c5-1c0d786b0469",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1014,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 4",
+    "hasAnswer": true
+  },
+  {
+    "id": "bf876c74-5663-4560-9ec6-e7f329c8e4f2",
+    "title": "Проверка метода создания книги с привязанными обложками",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/bf876c74-5663-4560-9ec6-e7f329c8e4f2",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 971,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 5",
+    "hasAnswer": true
+  },
+  {
+    "id": "8d5d9956-bddf-4986-8f20-a601294a4825",
+    "title": "Поведение кода при удалении элементов списка во время обхода",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/8d5d9956-bddf-4986-8f20-a601294a4825",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 934,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 6",
+    "hasAnswer": true
+  },
+  {
+    "id": "9c612f2d-e5d8-413a-82f9-cd7c8128d464",
+    "title": "Определение, является ли строка палиндромом",
+    "sourceUrl": "https://sobes.tech/bank/python/livecode/9c612f2d-e5d8-413a-82f9-cd7c8128d464",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 907,
+    "companies": [
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Python",
+    "name": "Python · задача 7",
+    "hasAnswer": true
+  }
+]

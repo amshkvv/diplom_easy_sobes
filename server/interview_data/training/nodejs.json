@@ -1,0 +1,60 @@
+[
+  {
+    "digest": "6c06ea3074fe889ad1411a59cdf7ff8f3e9e1b6ff825e06ca985a37391457db2",
+    "card": {
+      "key": "question:f62bb30b-5b7f-402b-8381-25036d3f36fc",
+      "question": "Какой метод помогает разделить задачи на важные и срочные, чтобы определить приоритеты?",
+      "options": [
+        {
+          "text": "Матрица Эйзенхауэра",
+          "correct": true,
+          "explanation": "Матрица делит задачи на важные и срочные и помогает сфокусироваться на критичных."
+        },
+        {
+          "text": "Тайм-блокинг",
+          "correct": false,
+          "explanation": "Тайм-блокинг выделяет временные блоки под задачи, но сам не разделяет их по важности и срочности."
+        },
+        {
+          "text": "Выполнять сначала самые быстрые задачи",
+          "correct": false,
+          "explanation": "Это ведёт к откладыванию критичных задач, так как приоритет определяется важностью и срочностью, а не скоростью."
+        },
+        {
+          "text": "Сортировать задачи только по дедлайну",
+          "correct": false,
+          "explanation": "Срочность без учёта важности может привести к выполнению срочных, но несущественных задач."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "fc48ed608db9ae6d1a07a69cdf8731adf99b27bbb916fc2e937cfac837184781",
+    "card": {
+      "key": "question:d2bd7b6c-136c-453e-80f1-e0fd942525df",
+      "question": "В какой фазе Event Loop в Node.js выполняются колбэки setImmediate()?",
+      "options": [
+        {
+          "text": "check",
+          "correct": true,
+          "explanation": "Фаза check выполняет колбэки setImmediate()."
+        },
+        {
+          "text": "timers",
+          "correct": false,
+          "explanation": "Фаза timers выполняет колбэки setTimeout() и setInterval(), а не setImmediate()."
+        },
+        {
+          "text": "poll",
+          "correct": false,
+          "explanation": "Фаза poll обрабатывает события ввода/вывода; колбэки setImmediate() в ней не выполняются."
+        },
+        {
+          "text": "close callbacks",
+          "correct": false,
+          "explanation": "Эта фаза выполняет колбэки закрытия, например сокетов, а не setImmediate()."
+        }
+      ]
+    }
+  }
+]

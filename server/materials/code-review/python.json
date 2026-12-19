@@ -1,0 +1,1182 @@
+[
+  {
+    "slug": "python-async-upload-log-review",
+    "title": "Асинхронная отправка файлов иногда завершает запись неправильно",
+    "difficulty": "Средне",
+    "categoryLabel": "Python",
+    "tags": [
+      "python",
+      "asyncio",
+      "review",
+      "cancellation",
+      "resource-cleanup",
+      "shared-state"
+    ],
+    "statement": [
+      "Вы просматриваете PR для небольшого сервиса на Python 3.12, который принимает список путей, асинхронно открывает файлы, пишет по одному JSON-отчёту на каждый успешно обработанный файл и печатает итоговую строку в stdout. Среда выполнения: CPython 3.12, стандартная библиотека, без внешних зависимостей. Режим запуска: `python -m app` из корня проекта. Требование к контракту: при входе `['a.txt', 'b.txt']` и доступных файлах программа должна печатать ровно `processed=2 errors=0` и закрывать все открытые ресурсы. Считайте, что все имена файлов валидны, а содержимое может быть любым. Необходима ревизия diff: найдите реальные регрессии в изменённом коде; стиль и рефакторинг не являются ошибками."
+    ],
+    "blocks": [],
+    "environment": [
+      "CPython 3.12.2; standard library only; execution mode: `python -m app`; no third-party packages; OS-independent; deterministic stdout only."
+    ],
+    "files": [
+      {
+        "name": "app.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "from __future__ import annotations"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import asyncio"
+          },
+          {
+            "num": 4,
+            "kind": "removed",
+            "code": "from dataclasses import dataclass, field"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "from dataclasses import dataclass"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "from pathlib import Path"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "@dataclass"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "class BatchWriter:"
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    open_files: list[str] = field(default_factory=list)"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "    open_files: list[str] = None"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    async def process(self, paths: list[str]) -> tuple[int, int]:"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        processed = 0"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "        errors = 0"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "        self.open_files = []"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "        for path in paths:"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "            try:"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "                async with await asyncio.to_thread(open, path, 'r', encoding='utf-8') as f:"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "                    await asyncio.to_thread(f.read)"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "                f = await asyncio.to_thread(open, path, 'r', encoding='utf-8')"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "                await asyncio.sleep(0)"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "                await asyncio.to_thread(f.read)"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "                self.open_files.append(path)"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "                processed += 1"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "            except asyncio.CancelledError:"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "                raise"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "            except Exception:"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "                errors += 1"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "        print(f'processed={processed} errors={errors}')"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "        return processed, errors"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "async def main() -> None:"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    writer = BatchWriter()"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "    await writer.process(['a.txt', 'b.txt'])"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "if __name__ == '__main__':"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    asyncio.run(main())"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/python-async-upload-log-review"
+  },
+  {
+    "slug": "python-async-file-log-review",
+    "title": "Асинхронный журнал загрузки ведёт себя неустойчиво при повторных вызовах",
+    "difficulty": "Легко",
+    "categoryLabel": "Python",
+    "tags": [
+      "python",
+      "asyncio",
+      "mutable-default",
+      "resource-cleanup",
+      "shared-state"
+    ],
+    "statement": [
+      "Нужно проверить небольшой модуль, который собирает метаданные по загруженным файлам и пишет их в журнал. Требуется сохранить текущий внешний контракт: Python 3.12, CPython, только стандартная библиотека. Код запускается как обычный модуль и как `asyncio.run(...)`-сценарий. Ожидается, что при повторных вызовах состояние разных объектов не будет смешиваться, а временный файл всегда будет закрыт после записи, даже если запись прерывается ошибкой. Разрешено менять только содержимое файлов из набора ниже. Репродукция: создать два экземпляра обработчика, добавить разные пути, затем вызвать запись; отдельно — во время записи сымитировать исключение и убедиться, что файловый дескриптор не остаётся открытым."
+    ],
+    "blocks": [],
+    "environment": [
+      "CPython 3.12.0; standard library only; execution mode: module import + asyncio.run; no third-party packages; OS assumptions: POSIX-like and Windows are both acceptable, but tests must not rely on platform-specific path separators."
+    ],
+    "files": [
+      {
+        "name": "log_writer.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "from __future__ import annotations"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import asyncio"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "from pathlib import Path"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "class UploadLog:"
+          },
+          {
+            "num": 8,
+            "kind": "removed",
+            "code": "    def __init__(self, paths: list[str] = []):"
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "        self.paths = paths"
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "    def __init__(self, paths: list[str] | None = None):"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "        self.paths = [] if paths is None else list(paths)"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    def add_path(self, path: str) -> None:"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        self.paths.append(path)"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    async def write(self, target: str) -> int:"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "        count = 0"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "        f = open(target, \"w\", encoding=\"utf-8\")"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "        for item in self.paths:"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "            await asyncio.sleep(0)"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "            f.write(item + \"\\n\")"
+          },
+          {
+            "num": 20,
+            "kind": "removed",
+            "code": "            count += 1"
+          },
+          {
+            "num": 21,
+            "kind": "removed",
+            "code": "        f.close()"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "        with open(target, \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "            for item in self.paths:"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "                await asyncio.sleep(0)"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "                f.write(item + \"\\n\")"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "                count += 1"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "        return count"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "removed",
+            "code": "async def build_report(paths: list[str] = []) -> UploadLog:"
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": "async def build_report(paths: list[str] | None = None) -> UploadLog:"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    log = UploadLog(paths)"
+          },
+          {
+            "num": 27,
+            "kind": "removed",
+            "code": "    for path in paths:"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "    for path in log.paths:"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "        await asyncio.sleep(0)"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "    return log"
+          }
+        ]
+      },
+      {
+        "name": "demo.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import asyncio"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "from log_writer import build_report"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "async def main() -> None:"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    report = await build_report([\"a.txt\"])"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    report.add_path(\"b.txt\")"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    await report.write(\"out.txt\")"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "if __name__ == \"__main__\":"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    asyncio.run(main())"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/python-async-file-log-review"
+  },
+  {
+    "slug": "python-batch-queue-summary-review",
+    "title": "Асинхронная сводка очереди иногда возвращает неверные метки и оставляет открытый ресурс",
+    "difficulty": "Сложно",
+    "categoryLabel": "Python",
+    "tags": [
+      "python",
+      "asyncio",
+      "review",
+      "late-binding",
+      "resource-cleanup",
+      "shared-state"
+    ],
+    "statement": [
+      "Нужно отревьюить небольшой модуль на Python 3.12, который формирует асинхронную сводку по очереди заданий.",
+      "Окружение и запуск: CPython 3.12.0, только стандартная библиотека. Код исполняется как обычный модуль без дополнительных фреймворков. Проверка проходит через `python -m unittest`.",
+      "API-контракт:",
+      "Функциональные требования:",
+      "Как воспроизвести:",
+      "Допущения: входные элементы — небольшие словари с двумя строковыми полями; порядок элементов сохраняется; ошибки валидации входных данных не рассматриваются."
+    ],
+    "blocks": [],
+    "environment": [
+      "CPython 3.12.0; standard library only; execution mode: `python -m unittest`"
+    ],
+    "files": [
+      {
+        "name": "queue_summary.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "from dataclasses import dataclass"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "from pathlib import Path"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import asyncio"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "@dataclass"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "class QueueSummary:"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    items: list[dict]"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    def collect(self, labels=[]):"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "    def collect(self, labels=None):"
+          },
+          {
+            "num": 10,
+            "kind": "added",
+            "code": "        if labels is None:"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "            labels = []"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        for item in self.items:"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "            labels.append(f\"{item['id']}:{item['state']}\")"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "        return labels"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "async def build_report(items, sink_factory=open):"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "    sink = sink_factory(Path('report.tmp'), 'w', encoding='utf-8')"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "    parts = []"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "    for item in items:"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "        async def render():"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "            await asyncio.sleep(0)"
+          },
+          {
+            "num": 20,
+            "kind": "removed",
+            "code": "            return f\"{item['id']}={item['state']}\""
+          },
+          {
+            "num": 21,
+            "kind": "removed",
+            "code": "        parts.append(await render())"
+          },
+          {
+            "num": 22,
+            "kind": "removed",
+            "code": "    sink.write(\"\\n\".join(parts))"
+          },
+          {
+            "num": 23,
+            "kind": "removed",
+            "code": "    return parts"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "    try:"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "        parts = []"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "        for item in items:"
+          },
+          {
+            "num": 21,
+            "kind": "added",
+            "code": "            async def render(current=item):"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "                await asyncio.sleep(0)"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "                return f\"{current['id']}={current['state']}\""
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": "            parts.append(await render())"
+          },
+          {
+            "num": 25,
+            "kind": "added",
+            "code": "        sink.write(\"\\n\".join(parts))"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "        return parts"
+          },
+          {
+            "num": 27,
+            "kind": "added",
+            "code": "    finally:"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "        sink.close()"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/python-batch-queue-summary-review"
+  },
+  {
+    "slug": "python-report-preview-count",
+    "title": "Отчёт по событиям показывает неполные данные при работе с потоковым входом",
+    "difficulty": "Легко",
+    "categoryLabel": "Python",
+    "tags": [
+      "python",
+      "review",
+      "iterator consumption",
+      "generators",
+      "api-contract"
+    ],
+    "statement": [
+      "Нужно провести review небольшого изменения в модуле отчётов.",
+      "Контекст:",
+      "Функциональные требования:",
+      "Что нужно сделать:",
+      "Шаги воспроизведения:",
+      "Допущения:"
+    ],
+    "blocks": [],
+    "environment": [
+      "CPython 3.12.0, только стандартная библиотека. Структура проекта: файлы `report.py` и `app.py` в одном каталоге. Запуск примера: `python -m app`."
+    ],
+    "files": [
+      {
+        "name": "report.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "def build_preview(items, limit=3):"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "    preview = []"
+          },
+          {
+            "num": 3,
+            "kind": "removed",
+            "code": "    if limit <= 0:"
+          },
+          {
+            "num": 4,
+            "kind": "removed",
+            "code": "        return preview"
+          },
+          {
+            "num": 5,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "removed",
+            "code": "    for item in items:"
+          },
+          {
+            "num": 7,
+            "kind": "removed",
+            "code": "        preview.append(item)"
+          },
+          {
+            "num": 8,
+            "kind": "removed",
+            "code": "        if len(preview) >= limit:"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "    for index, item in enumerate(items):"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "        if index > limit:"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "            break"
+          },
+          {
+            "num": 6,
+            "kind": "added",
+            "code": "        preview.append(item)"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    return preview"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "def render_report(items, limit=3, formatter=str):"
+          },
+          {
+            "num": 14,
+            "kind": "removed",
+            "code": "    data = list(items)"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    return {"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "        \"count\": len(data),"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "        \"preview\": [formatter(item) for item in build_preview(data, limit)],"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "        \"count\": sum(1 for _ in items),"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "        \"preview\": [formatter(item) for item in build_preview(items, limit)],"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    }"
+          }
+        ]
+      },
+      {
+        "name": "app.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "from report import render_report"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "def main():"
+          },
+          {
+            "num": 5,
+            "kind": "removed",
+            "code": "    events = [\"login\", \"upload\", \"logout\", \"archive\"]"
+          },
+          {
+            "num": 5,
+            "kind": "added",
+            "code": "    events = (name for name in [\"login\", \"upload\", \"logout\", \"archive\"])"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "    print(render_report(events, limit=2, formatter=str.upper))"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "if __name__ == \"__main__\":"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    main()"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/python-report-preview-count"
+  },
+  {
+    "slug": "python-session-log-finalization",
+    "title": "Завершение сессии журнала иногда даёт неполный результат",
+    "difficulty": "Средне",
+    "categoryLabel": "Python",
+    "tags": [
+      "python",
+      "code-review",
+      "resource-cleanup",
+      "iterator-consumption",
+      "error-handling"
+    ],
+    "statement": [
+      "Нужно провести code review небольшого Python-модуля, который формирует итог по сессии обработки событий и дописывает строку в файловый журнал.",
+      "Контекст:",
+      "Что наблюдают:",
+      "Нужно найти дефекты в предложенном изменении. Не меняйте публичный контракт функции."
+    ],
+    "blocks": [],
+    "environment": [
+      "CPython 3.12, стандартная библиотека, POSIX/Windows. Для воспроизведения достаточно запустить модуль напрямую или импортировать функцию в REPL/pytest. Дополнительной настройки не требуется."
+    ],
+    "files": [
+      {
+        "name": "session_log.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "from dataclasses import dataclass"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "from typing import Iterable"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "@dataclass"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "class SessionSummary:"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    session_id: str"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    processed: int"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    last_event: str | None"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "def finalize_session(session_id: str, events: Iterable[str], log_path: str) -> SessionSummary:"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    processed = 0"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    last_event = None"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": "    stream = iter(events)"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "    for raw in events:"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "    with open(log_path, \"a\", encoding=\"utf-8\") as fh:"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "        for raw in stream:"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "            event = raw.strip()"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "            if not event:"
+          },
+          {
+            "num": 21,
+            "kind": "added",
+            "code": "                break"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "            processed += 1"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "            last_event = event"
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "added",
+            "code": "        line = f\"{session_id}:{processed}:{last_event or '-'}\\n\""
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "        fh.write(line)"
+          },
+          {
+            "num": 27,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "    for raw in stream:"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "        event = raw.strip()"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "        if not event:"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "            continue"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "        processed += 1"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "        last_event = event"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "removed",
+            "code": "    summary = SessionSummary(session_id=session_id, processed=processed, last_event=last_event)"
+          },
+          {
+            "num": 24,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "removed",
+            "code": "    line = f\"{session_id}:{processed}:{last_event or '-'}\\n\""
+          },
+          {
+            "num": 26,
+            "kind": "removed",
+            "code": "    with open(log_path, \"a\", encoding=\"utf-8\") as fh:"
+          },
+          {
+            "num": 27,
+            "kind": "removed",
+            "code": "        fh.write(line)"
+          },
+          {
+            "num": 28,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 29,
+            "kind": "removed",
+            "code": "    return summary"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "    return SessionSummary(session_id=session_id, processed=processed, last_event=last_event)"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/python-session-log-finalization"
+  }
+]

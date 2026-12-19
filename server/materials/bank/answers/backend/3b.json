@@ -1,0 +1,13 @@
+{
+  "a3ece0e8-29be-44aa-8308-5fd0d605c477": [
+    {
+      "type": "paragraph",
+      "text": "Определите, какой результат будет выведен при выполнении следующей программы."
+    },
+    {
+      "type": "code",
+      "lang": "go",
+      "code": "type MemRepo struct {\n  Data string\n}\n\ntype Repository interface{}\n\nfunc CreateRepoA() Repository {\n  var ptr *MemRepo\n  return ptr\n}\n\nfunc CreateRepoB() Repository {\n  return nil\n}\n\nfunc main() {\n  fmt.Println(CreateRepoA() == CreateRepoB())\n}"
+    }
+  ]
+}

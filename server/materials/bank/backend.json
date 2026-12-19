@@ -1,0 +1,2487 @@
+[
+ {
+  "id": "backend-delete-idempotency",
+  "title": "Первый DELETE /items/42 удалил ресурс и вернул 204. Такой же запрос вернул 404, потому что ресурса уже нет. Совместимо ли это с идемпотентностью DELETE?",
+  "kind": "question",
+  "levelLabel": "Junior",
+  "grades": [
+   "Junior"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "HTTP API"
+ },
+ {
+  "id": "backend-created-location",
+  "title": "POST /items синхронно создал новый ресурс /items/42. Как ответить, чтобы явно сообщить о создании и указать URI нового ресурса?",
+  "kind": "question",
+  "levelLabel": "Junior",
+  "grades": [
+   "Junior"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "HTTP API"
+ },
+ {
+  "id": "backend-etag-revalidate",
+  "title": "Клиент отправил обычный GET /items/42 с If-None-Match: \"v7\". Ресурс доступен, выбранное представление имеет ETag: \"v7\", других условий нет. Как ответить?",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "HTTP API"
+ },
+ {
+  "id": "backend-left-join-filter",
+  "title": "Нужно получить всех пользователей и только их оплаченные заказы, сохранив пользователей без оплаченных заказов. Есть users u LEFT JOIN orders o ON o.user_id = u.id. Куда добавить o.status = 'paid'?",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "SQL и PostgreSQL"
+ },
+ {
+  "id": "backend-btree-order",
+  "title": "В PostgreSQL есть B-tree индекс (tenant_id, created_at). Запрос задаёт tenant_id = 42 и диапазон created_at. Почему такой порядок столбцов подходит запросу?",
+  "kind": "question",
+  "levelLabel": "Middle",
+  "grades": [
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "SQL и PostgreSQL"
+ },
+ {
+  "id": "backend-read-committed",
+  "title": "В PostgreSQL транзакция с READ COMMITTED дважды читает одну строку обычным SELECT. Другая транзакция изменила строку и закоммитилась между запросами. Может ли второй SELECT увидеть новое значение?",
+  "kind": "question",
+  "levelLabel": "Middle",
+  "grades": [
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "SQL и PostgreSQL"
+ },
+ {
+  "id": "backend-closed-buffered-channel",
+  "title": "В Go буферизованный канал chan int закрыли. В буфере осталось одно значение 7. Что вернут два последовательных чтения вида v, ok := <-ch?",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "Конкурентность в Go"
+ },
+ {
+  "id": "backend-cancel-blocked-send",
+  "title": "Горутина Go отправляет результат в небуферизованный out. Получатель может уйти после отмены контекста. Как дать горутине выйти, даже если отправка ждёт получателя?",
+  "kind": "question",
+  "levelLabel": "Middle",
+  "grades": [
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "Конкурентность в Go"
+ },
+ {
+  "id": "backend-mutex-counter",
+  "title": "Несколько горутин в Go обновляют значение hits через hits++, другие одновременно читают его. Как защитить доступ к обычному int с помощью sync.Mutex?",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "Конкурентность в Go"
+ },
+ {
+  "id": "backend-deadline-budget",
+  "title": "У входящего запроса общий дедлайн 500 мс. Первая попытка вызова зависимости уже заняла около 400 мс. Как ограничить следующую попытку, если ошибку допускается повторить?",
+  "kind": "question",
+  "levelLabel": "Middle",
+  "grades": [
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "Надёжность сервисов"
+ },
+ {
+  "id": "backend-backoff-jitter",
+  "title": "Много клиентов одновременно получили временную ошибку. Повторять запрос безопасно. Что уменьшит вероятность, что клиенты снова одновременно нагрузят сервис?",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "Надёжность сервисов"
+ },
+ {
+  "id": "backend-order-idempotency-key",
+  "title": "Клиент отправил POST /orders и потерял ответ. Что поможет безопасно повторить создание того же заказа, включая случай, когда оба запроса приходят одновременно?",
+  "kind": "question",
+  "levelLabel": "Middle",
+  "grades": [
+   "Middle"
+  ],
+  "views": 0,
+  "companies": [],
+  "hasAnswer": true,
+  "source": "editorial",
+  "topic": "Надёжность сервисов"
+ },
+ {
+  "id": "4ed30bc8-7506-4589-aadf-e8e71423e1df",
+  "title": "Расскажи про примитивы синхронизации в Go.",
+  "sourceUrl": "https://sobes.tech/bank/go/4ed30bc8-7506-4589-aadf-e8e71423e1df",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 7548,
+  "companies": [
+   {
+    "slug": "101hr",
+    "name": "101ХР"
+   },
+   {
+    "slug": "altdev",
+    "name": "AltDev"
+   },
+   {
+    "slug": "hello",
+    "name": "Hello"
+   },
+   {
+    "slug": "i-teco",
+    "name": "I-teco"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "ozon-finteh",
+    "name": "Ozon Финтех"
+   },
+   {
+    "slug": "prediva",
+    "name": "Prediva"
+   },
+   {
+    "slug": "rwb",
+    "name": "RWB"
+   },
+   {
+    "slug": "selectel",
+    "name": "Selectel"
+   },
+   {
+    "slug": "vk",
+    "name": "VK"
+   },
+   {
+    "slug": "vk-cloud",
+    "name": "VK Cloud"
+   },
+   {
+    "slug": "wildberries",
+    "name": "Wildberries"
+   },
+   {
+    "slug": "yadro",
+    "name": "Yadro"
+   },
+   {
+    "slug": "yandex-eats",
+    "name": "Yandex Eats"
+   },
+   {
+    "slug": "vajldberris",
+    "name": "Вайлдберрис"
+   },
+   {
+    "slug": "zashchita-info-trans-z-it",
+    "name": "Защита Инфо Транс z-it"
+   },
+   {
+    "slug": "kasperskij",
+    "name": "Касперский"
+   },
+   {
+    "slug": "laboratoriya-kasperskogo",
+    "name": "Лаборатория Касперского"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "ooo-maks",
+    "name": "ООО Макс"
+   },
+   {
+    "slug": "pozitiv-tekhnolodzhis",
+    "name": "Позитив Технолоджис"
+   },
+   {
+    "slug": "rigla-zdravsiti",
+    "name": "Ригла-Здравсити"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "tekhvil",
+    "name": "техвил"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Конкурентность в Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "db77628d-97fe-47ea-9a4c-597d67260eea",
+  "title": "Для чего используется context в Go?",
+  "sourceUrl": "https://sobes.tech/bank/go/db77628d-97fe-47ea-9a4c-597d67260eea",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 7527,
+  "companies": [
+   {
+    "slug": "andersen",
+    "name": "Andersen"
+   },
+   {
+    "slug": "avito",
+    "name": "Avito"
+   },
+   {
+    "slug": "cloud",
+    "name": "Cloud"
+   },
+   {
+    "slug": "emcd",
+    "name": "EMCD"
+   },
+   {
+    "slug": "lamoda-e35253b4",
+    "name": "Lamoda"
+   },
+   {
+    "slug": "lofty",
+    "name": "Lofty"
+   },
+   {
+    "slug": "mail",
+    "name": "Mail"
+   },
+   {
+    "slug": "max-ltd-group",
+    "name": "MAX LTD Group"
+   },
+   {
+    "slug": "nordclan",
+    "name": "NordClan"
+   },
+   {
+    "slug": "selectel",
+    "name": "Selectel"
+   },
+   {
+    "slug": "startribe",
+    "name": "Startribe"
+   },
+   {
+    "slug": "vk",
+    "name": "VK"
+   },
+   {
+    "slug": "wildberries",
+    "name": "Wildberries"
+   },
+   {
+    "slug": "x5",
+    "name": "X5"
+   },
+   {
+    "slug": "yadro",
+    "name": "Yadro"
+   },
+   {
+    "slug": "a7",
+    "name": "А7"
+   },
+   {
+    "slug": "astral-soft",
+    "name": "Астрал-Софт"
+   },
+   {
+    "slug": "vero-treys",
+    "name": "Веро Трейс"
+   },
+   {
+    "slug": "liga-cifrovoj-ekonomiki",
+    "name": "Лига Цифровой Экономики"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "maskom",
+    "name": "Маском"
+   },
+   {
+    "slug": "ooo-maks",
+    "name": "ООО Макс"
+   },
+   {
+    "slug": "rossijskij-centr-oborota-prav",
+    "name": "Российский центр оборота прав"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "tekhvil",
+    "name": "техвил"
+   },
+   {
+    "slug": "fintekhrobot",
+    "name": "Финтехробот"
+   },
+   {
+    "slug": "holodilnikru",
+    "name": "Холодильник.ру"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Конкурентность в Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "43cbdf43-0055-40c4-8cd1-4509a240ede1",
+  "title": "Чем sync.Mutex отличается от sync.RWMutex?",
+  "sourceUrl": "https://sobes.tech/bank/go/43cbdf43-0055-40c4-8cd1-4509a240ede1",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 7435,
+  "companies": [
+   {
+    "slug": "bwg",
+    "name": "BWG"
+   },
+   {
+    "slug": "cloud",
+    "name": "Cloud"
+   },
+   {
+    "slug": "ecom",
+    "name": "Ecom"
+   },
+   {
+    "slug": "flant",
+    "name": "Flant"
+   },
+   {
+    "slug": "i-teco",
+    "name": "I-teco"
+   },
+   {
+    "slug": "idt",
+    "name": "IDT"
+   },
+   {
+    "slug": "lamoda-e35253b4",
+    "name": "Lamoda"
+   },
+   {
+    "slug": "listee",
+    "name": "Listee"
+   },
+   {
+    "slug": "ozon",
+    "name": "OZON"
+   },
+   {
+    "slug": "servicepipi",
+    "name": "Servicepipi"
+   },
+   {
+    "slug": "small",
+    "name": "Small"
+   },
+   {
+    "slug": "vk",
+    "name": "VK"
+   },
+   {
+    "slug": "zonatelecom",
+    "name": "Zonatelecom"
+   },
+   {
+    "slug": "alabuga",
+    "name": "Алабуга"
+   },
+   {
+    "slug": "vero-treys",
+    "name": "Веро Трейс"
+   },
+   {
+    "slug": "kadrovoe-agentstvo-bwg",
+    "name": "Кадровое агентство BWG"
+   },
+   {
+    "slug": "lenta",
+    "name": "Лента"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "mvideo-eldorado",
+    "name": "МВидео/эльдорадо"
+   },
+   {
+    "slug": "mts",
+    "name": "МТС"
+   },
+   {
+    "slug": "ooo-ves-media",
+    "name": "ООО Вес Медиа"
+   },
+   {
+    "slug": "rigla-zdravsiti",
+    "name": "Ригла-Здравсити"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "cifrovaya-evolyuciya",
+    "name": "Цифровая Эволюция"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Конкурентность в Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "27ec0750-1282-41c8-8f8e-4737bf05912a",
+  "title": "Оптимизация массовых HTTP-запросов",
+  "sourceUrl": "https://sobes.tech/bank/go/livecode/27ec0750-1282-41c8-8f8e-4737bf05912a",
+  "kind": "livecoding",
+  "levelLabel": "Junior",
+  "grades": [
+   "Junior"
+  ],
+  "views": 4775,
+  "companies": [
+   {
+    "slug": "avito",
+    "name": "Avito"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "HTTP API",
+  "name": "Golang · HTTP API · задача 1",
+  "hasAnswer": true
+ },
+ {
+  "id": "a3ece0e8-29be-44aa-8308-5fd0d605c477",
+  "title": "Сравнение значений интерфейсных переменных",
+  "sourceUrl": "https://sobes.tech/bank/go/livecode/a3ece0e8-29be-44aa-8308-5fd0d605c477",
+  "kind": "livecoding",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 4152,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "Go",
+  "name": "Golang · Go · задача 2",
+  "hasAnswer": true
+ },
+ {
+  "id": "8617e1f7-ae8d-4141-aa76-c7b17cb947e2",
+  "title": "Как проводилась оптимизация SQL-запросов? Что побуждает оптимизировать запрос и как это делается?",
+  "sourceUrl": "https://sobes.tech/bank/java/8617e1f7-ae8d-4141-aa76-c7b17cb947e2",
+  "kind": "question",
+  "levelLabel": "Intern–Senior",
+  "grades": [
+   "Intern",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 10755,
+  "companies": [
+   {
+    "slug": "amexdev",
+    "name": "AmexDev"
+   },
+   {
+    "slug": "brainway-ltd",
+    "name": "Brainway LTD"
+   },
+   {
+    "slug": "dcloud",
+    "name": "DCloud"
+   },
+   {
+    "slug": "ecom",
+    "name": "Ecom"
+   },
+   {
+    "slug": "heads-and-hands",
+    "name": "Heads and Hands"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "itfb",
+    "name": "ITFB"
+   },
+   {
+    "slug": "nordclan",
+    "name": "NordClan"
+   },
+   {
+    "slug": "ozon",
+    "name": "OZON"
+   },
+   {
+    "slug": "paynet",
+    "name": "PAYNET"
+   },
+   {
+    "slug": "pdm",
+    "name": "pdm"
+   },
+   {
+    "slug": "prooftech",
+    "name": "Prooftech"
+   },
+   {
+    "slug": "secreate",
+    "name": "Secreate"
+   },
+   {
+    "slug": "simbirsoft",
+    "name": "Simbirsoft"
+   },
+   {
+    "slug": "alfa-bank",
+    "name": "Альфа-Банк"
+   },
+   {
+    "slug": "ao-natsionalnaya-sistema-platezhnykh-kart",
+    "name": "АО Национальная система платежных карт"
+   },
+   {
+    "slug": "gazprombank",
+    "name": "Газпромбанк"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "ip-ganus-aleksandr-andreevich",
+    "name": "ИП Ганус Александр Андреевич"
+   },
+   {
+    "slug": "konsaltika",
+    "name": "Консалтика"
+   },
+   {
+    "slug": "otp-bank",
+    "name": "ОТП Банк"
+   },
+   {
+    "slug": "rzhd",
+    "name": "РЖД"
+   },
+   {
+    "slug": "rostelekom",
+    "name": "Ростелеком"
+   },
+   {
+    "slug": "samokat",
+    "name": "Самокат"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "sber-korpus",
+    "name": "СБЕР Корпус"
+   },
+   {
+    "slug": "severstal-ifokom",
+    "name": "Северсталь-Ифоком"
+   },
+   {
+    "slug": "t-bank",
+    "name": "Т-Банк"
+   },
+   {
+    "slug": "transneft",
+    "name": "Транснефть"
+   },
+   {
+    "slug": "uralsib",
+    "name": "Уралсиб"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "SQL и PostgreSQL",
+  "hasAnswer": true
+ },
+ {
+  "id": "ec5ce812-f857-4350-b204-bfeb069320b3",
+  "title": "Какие уровни изоляции транзакций существуют?",
+  "sourceUrl": "https://sobes.tech/bank/java/ec5ce812-f857-4350-b204-bfeb069320b3",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 10559,
+  "companies": [
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "eclipse",
+    "name": "Eclipse"
+   },
+   {
+    "slug": "ifellow",
+    "name": "Ifellow"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "prime",
+    "name": "Prime"
+   },
+   {
+    "slug": "alfa-bank",
+    "name": "Альфа-Банк"
+   },
+   {
+    "slug": "bilajn",
+    "name": "Билайн"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "lotsiya",
+    "name": "Лоция"
+   },
+   {
+    "slug": "lutsiya",
+    "name": "луция"
+   },
+   {
+    "slug": "metallinvestbank",
+    "name": "МеталлИнвестБанк"
+   },
+   {
+    "slug": "nebolshaya-kompaniya",
+    "name": "Небольшая компания"
+   },
+   {
+    "slug": "pozitiv-tekhnolodzhis",
+    "name": "Позитив Технолоджис"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "sber-korpus",
+    "name": "СБЕР Корпус"
+   },
+   {
+    "slug": "sber-pravo",
+    "name": "Сбер Право"
+   },
+   {
+    "slug": "uralsib",
+    "name": "Уралсиб"
+   },
+   {
+    "slug": "format-koda",
+    "name": "Формат кода"
+   },
+   {
+    "slug": "fsk",
+    "name": "ФСК"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "SQL и PostgreSQL",
+  "hasAnswer": true
+ },
+ {
+  "id": "74f3e00e-5a14-4517-804b-78ae6d82d019",
+  "title": "Объясните, что означает аннотация @RestController в контексте разработки REST API в Spring",
+  "sourceUrl": "https://sobes.tech/bank/java/74f3e00e-5a14-4517-804b-78ae6d82d019",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 7797,
+  "companies": [
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "dcloud",
+    "name": "DCloud"
+   },
+   {
+    "slug": "effective-mobile",
+    "name": "Effective Mobile"
+   },
+   {
+    "slug": "eraga-infosystem",
+    "name": "eRaga Infosystem"
+   },
+   {
+    "slug": "itfb",
+    "name": "ITFB"
+   },
+   {
+    "slug": "red-collar",
+    "name": "Red Collar"
+   },
+   {
+    "slug": "secreate",
+    "name": "Secreate"
+   },
+   {
+    "slug": "vi6-servises",
+    "name": "Ви6 Сервисес"
+   },
+   {
+    "slug": "vtb",
+    "name": "ВТБ"
+   },
+   {
+    "slug": "gosuslugi",
+    "name": "Госуслуги"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "metallinvestbank",
+    "name": "МеталлИнвестБанк"
+   },
+   {
+    "slug": "ooo-skvad",
+    "name": "ООО СКВАД"
+   },
+   {
+    "slug": "rostelekom",
+    "name": "Ростелеком"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "HTTP API",
+  "hasAnswer": true
+ },
+ {
+  "id": "fcbb7254-ca19-4e72-bfd3-ff1f979b1d4b",
+  "title": "Где находятся примитивные поля объекта в стеке и куче",
+  "sourceUrl": "https://sobes.tech/bank/java/livecode/fcbb7254-ca19-4e72-bfd3-ff1f979b1d4b",
+  "kind": "livecoding",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 1315,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "name": "Java · Java · задача 1",
+  "hasAnswer": true
+ },
+ {
+  "id": "b54156a4-22f7-4b2e-a835-08e5f13f2d00",
+  "title": "Преобразование List<T> в массив T[] с гарантией типа",
+  "sourceUrl": "https://sobes.tech/bank/java/livecode/b54156a4-22f7-4b2e-a835-08e5f13f2d00",
+  "kind": "livecoding",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 1170,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "name": "Java · Java · задача 2",
+  "hasAnswer": true
+ },
+ {
+  "id": "28302b24-0e93-4dd5-aa59-6e4ab78e8533",
+  "title": "Что такое транзакция в базах данных? Расскажи про ACID.",
+  "sourceUrl": "https://sobes.tech/bank/python/28302b24-0e93-4dd5-aa59-6e4ab78e8533",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 10718,
+  "companies": [
+   {
+    "slug": "30bit",
+    "name": "30бит"
+   },
+   {
+    "slug": "adspector",
+    "name": "adspector"
+   },
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "black-wall-group",
+    "name": "Black Wall Group"
+   },
+   {
+    "slug": "cleverbots",
+    "name": "cleverbots"
+   },
+   {
+    "slug": "devar",
+    "name": "devar"
+   },
+   {
+    "slug": "effective-mobile",
+    "name": "Effective Mobile"
+   },
+   {
+    "slug": "fabriqeue",
+    "name": "fabriqeue"
+   },
+   {
+    "slug": "masterdelivery",
+    "name": "MasterDelivery"
+   },
+   {
+    "slug": "smena",
+    "name": "SMENA"
+   },
+   {
+    "slug": "soft-media-group",
+    "name": "Soft Media Group"
+   },
+   {
+    "slug": "teez",
+    "name": "TEEZ"
+   },
+   {
+    "slug": "wildberries",
+    "name": "Wildberries"
+   },
+   {
+    "slug": "x5-tech",
+    "name": "X5 tech"
+   },
+   {
+    "slug": "yappy",
+    "name": "Yappy"
+   },
+   {
+    "slug": "bars-grupp",
+    "name": "БАРС групп"
+   },
+   {
+    "slug": "bilajn",
+    "name": "Билайн"
+   },
+   {
+    "slug": "evraz",
+    "name": "ЕВРАЗ"
+   },
+   {
+    "slug": "innovacionnyj-centr-bezopasnyj-transport",
+    "name": "Инновационный центр Безопасный транспорт"
+   },
+   {
+    "slug": "ip-kalyukov-ns",
+    "name": "ИП Калюков Н.С."
+   },
+   {
+    "slug": "kubikteh",
+    "name": "КубикТех"
+   },
+   {
+    "slug": "lesta",
+    "name": "Леста"
+   },
+   {
+    "slug": "luchi",
+    "name": "Лучи"
+   },
+   {
+    "slug": "ooo-uajtsnejk",
+    "name": "ООО УайтСнейк"
+   },
+   {
+    "slug": "optimakros",
+    "name": "Оптимакрос"
+   },
+   {
+    "slug": "reksoft",
+    "name": "Рексофт"
+   },
+   {
+    "slug": "runiti",
+    "name": "Рунити"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "sber-biznes",
+    "name": "СБЕР Бизнес"
+   },
+   {
+    "slug": "sber-klaud",
+    "name": "СБЕР клауд"
+   },
+   {
+    "slug": "strana-development",
+    "name": "Страна Девелопмент"
+   },
+   {
+    "slug": "t-bank",
+    "name": "Т-Банк"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "SQL и PostgreSQL",
+  "hasAnswer": true
+ },
+ {
+  "id": "9f21fdc5-c2ab-46d8-9def-cd591e079715",
+  "title": "Какие виды JOIN существуют в SQL?",
+  "sourceUrl": "https://sobes.tech/bank/python/9f21fdc5-c2ab-46d8-9def-cd591e079715",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 9256,
+  "companies": [
+   {
+    "slug": "okko",
+    "name": "Okko"
+   },
+   {
+    "slug": "wildberries",
+    "name": "Wildberries"
+   },
+   {
+    "slug": "vkusno-i-tochka",
+    "name": "Вкусно и точка"
+   },
+   {
+    "slug": "norsi-trans",
+    "name": "Норси-Транс"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "strana-development",
+    "name": "Страна Девелопмент"
+   },
+   {
+    "slug": "t-bank",
+    "name": "Т-Банк"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "SQL и PostgreSQL",
+  "hasAnswer": true
+ },
+ {
+  "id": "a70578ab-f2ac-4f15-923d-70c1cffa4dd3",
+  "title": "Какие HTTP-методы вы знаете и для чего они используются?",
+  "sourceUrl": "https://sobes.tech/bank/python/a70578ab-f2ac-4f15-923d-70c1cffa4dd3",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 6153,
+  "companies": [
+   {
+    "slug": "arendadata",
+    "name": "Arendadata"
+   },
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "ggsel",
+    "name": "GGSel"
+   },
+   {
+    "slug": "idaproject",
+    "name": "Idaproject"
+   },
+   {
+    "slug": "keeprise",
+    "name": "KeepRise"
+   },
+   {
+    "slug": "sunlight",
+    "name": "Sunlight"
+   },
+   {
+    "slug": "vk",
+    "name": "VK"
+   },
+   {
+    "slug": "bilajn",
+    "name": "Билайн"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "ooo-korporaciya-znak",
+    "name": "ООО Корпорация ЗНАК"
+   },
+   {
+    "slug": "ruform-tekh",
+    "name": "Руформ Тех"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "ekzon",
+    "name": "экзон"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "HTTP API",
+  "hasAnswer": true
+ },
+ {
+  "id": "316695c2-df3f-4991-8f36-fbb8a03ebb1e",
+  "title": "Декоратор, измеряющий длительность выполнения функции в заданных единицах",
+  "sourceUrl": "https://sobes.tech/bank/python/livecode/316695c2-df3f-4991-8f36-fbb8a03ebb1e",
+  "kind": "livecoding",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 1428,
+  "companies": [
+   {
+    "slug": "t-bank",
+    "name": "Т-Банк"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "name": "Python · Python · задача 1",
+  "hasAnswer": true
+ },
+ {
+  "id": "b6336f68-ba0a-402d-9f3f-70f53be5f0e2",
+  "title": "Создание книги и её обложек",
+  "sourceUrl": "https://sobes.tech/bank/python/livecode/b6336f68-ba0a-402d-9f3f-70f53be5f0e2",
+  "kind": "livecoding",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 1175,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "name": "Python · Python · задача 2",
+  "hasAnswer": true
+ },
+ {
+  "id": "874c083a-608b-49c2-a882-f33765976ad3",
+  "title": "Какие основные принципы лежат в основе RESTful API и как они реализуются?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/874c083a-608b-49c2-a882-f33765976ad3",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 3454,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "HTTP API",
+  "hasAnswer": true
+ },
+ {
+  "id": "9dfc0d90-0411-4e1d-99c7-2ebc05255b8c",
+  "title": "Что такое ACID-транзакции?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/9dfc0d90-0411-4e1d-99c7-2ebc05255b8c",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 3036,
+  "companies": [
+   {
+    "slug": "betboom",
+    "name": "BetBoom"
+   },
+   {
+    "slug": "ifellow",
+    "name": "Ifellow"
+   },
+   {
+    "slug": "mir-tekhnologiy",
+    "name": "Мир Технологий"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "SQL и PostgreSQL",
+  "hasAnswer": true
+ },
+ {
+  "id": "328fd62f-6c9d-4769-9a94-182d678b4f0b",
+  "title": "Объясните различия между операциями соединения LEFT JOIN, RIGHT JOIN и INNER JOIN в SQL.",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/328fd62f-6c9d-4769-9a94-182d678b4f0b",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 2663,
+  "companies": [
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "SQL и PostgreSQL",
+  "hasAnswer": true
+ },
+ {
+  "id": "07c081fd-7e4c-42d9-b163-2cf1787ff594",
+  "title": "Определение палиндромности строки",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/07c081fd-7e4c-42d9-b163-2cf1787ff594",
+  "kind": "livecoding",
+  "levelLabel": "Intern–Senior",
+  "grades": [
+   "Intern",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 541,
+  "companies": [
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "name": "Node.js · Node.js · задача 1",
+  "hasAnswer": true
+ },
+ {
+  "id": "f2080067-f926-46e2-adfd-5c2be18085ae",
+  "title": "Валидация корректности расположения круглых скобок в строке",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/f2080067-f926-46e2-adfd-5c2be18085ae",
+  "kind": "livecoding",
+  "levelLabel": "Intern–Senior",
+  "grades": [
+   "Intern",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 426,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "name": "Node.js · Node.js · задача 2",
+  "hasAnswer": true
+ },
+ {
+  "id": "63920b49-fb23-49d8-bc9b-9e31fdd38bb3",
+  "title": "Как устроен runtime Go?",
+  "sourceUrl": "https://sobes.tech/bank/go/63920b49-fb23-49d8-bc9b-9e31fdd38bb3",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 8092,
+  "companies": [
+   {
+    "slug": "clearway",
+    "name": "ClearWay"
+   },
+   {
+    "slug": "kuper",
+    "name": "Купер"
+   },
+   {
+    "slug": "sbk-parus",
+    "name": "СБК ПАРУС"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "17b9379d-55c9-4d78-a5e1-da052bd73927",
+  "title": "Какие типы данных можно использовать в качестве ключа для map? Можно ли использовать массив как ключ?",
+  "sourceUrl": "https://sobes.tech/bank/go/17b9379d-55c9-4d78-a5e1-da052bd73927",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 7896,
+  "companies": [
+   {
+    "slug": "ecom",
+    "name": "Ecom"
+   },
+   {
+    "slug": "lamoda-e35253b4",
+    "name": "Lamoda"
+   },
+   {
+    "slug": "startribe",
+    "name": "Startribe"
+   },
+   {
+    "slug": "waterwal",
+    "name": "WaterWal"
+   },
+   {
+    "slug": "yadro",
+    "name": "Yadro"
+   },
+   {
+    "slug": "kadrovoe-agentstvo-bwg",
+    "name": "Кадровое агентство BWG"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "magnum",
+    "name": "Магнум"
+   },
+   {
+    "slug": "mts",
+    "name": "МТС"
+   },
+   {
+    "slug": "cifrovaya-evolyuciya",
+    "name": "Цифровая Эволюция"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "307bd172-5d0c-4e6e-9c92-57628430eb45",
+  "title": "Расскажи про слайсы в Go: как они устроены и для чего используются?",
+  "sourceUrl": "https://sobes.tech/bank/go/307bd172-5d0c-4e6e-9c92-57628430eb45",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 7135,
+  "companies": [
+   {
+    "slug": "crtex",
+    "name": "CRTEX"
+   },
+   {
+    "slug": "digital-spirit",
+    "name": "Digital Spirit"
+   },
+   {
+    "slug": "evrone",
+    "name": "Evrone"
+   },
+   {
+    "slug": "hyperrus",
+    "name": "HyperRus"
+   },
+   {
+    "slug": "i-teco",
+    "name": "I-teco"
+   },
+   {
+    "slug": "lamoda-e35253b4",
+    "name": "Lamoda"
+   },
+   {
+    "slug": "ozon",
+    "name": "OZON"
+   },
+   {
+    "slug": "ozon-fresh",
+    "name": "Ozon Fresh"
+   },
+   {
+    "slug": "positive-technologies",
+    "name": "Positive Technologies"
+   },
+   {
+    "slug": "rubytech",
+    "name": "Rubytech"
+   },
+   {
+    "slug": "small",
+    "name": "Small"
+   },
+   {
+    "slug": "startribe",
+    "name": "Startribe"
+   },
+   {
+    "slug": "vk-cloud",
+    "name": "VK Cloud"
+   },
+   {
+    "slug": "wildberries",
+    "name": "Wildberries"
+   },
+   {
+    "slug": "yadro",
+    "name": "Yadro"
+   },
+   {
+    "slug": "alabuga",
+    "name": "Алабуга"
+   },
+   {
+    "slug": "astral-soft",
+    "name": "Астрал-Софт"
+   },
+   {
+    "slug": "byuro-1440",
+    "name": "Бюро 1440"
+   },
+   {
+    "slug": "gazprom",
+    "name": "Газпром"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "kadrovoe-agentstvo-bwg",
+    "name": "Кадровое агентство BWG"
+   },
+   {
+    "slug": "kasperskij",
+    "name": "Касперский"
+   },
+   {
+    "slug": "kiberprotekt",
+    "name": "Киберпротект"
+   },
+   {
+    "slug": "liga-cifrovoj-ekonomiki",
+    "name": "Лига Цифровой Экономики"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "magnus-teh",
+    "name": "Магнус Тех"
+   },
+   {
+    "slug": "maskom",
+    "name": "Маском"
+   },
+   {
+    "slug": "mvideo",
+    "name": "МВидео"
+   },
+   {
+    "slug": "mts",
+    "name": "МТС"
+   },
+   {
+    "slug": "ooo-level-trevel",
+    "name": "ООО Левел Тревел"
+   },
+   {
+    "slug": "samokat",
+    "name": "Самокат"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "t-bank",
+    "name": "Т-Банк"
+   },
+   {
+    "slug": "tekhvil",
+    "name": "техвил"
+   },
+   {
+    "slug": "tehnokratiya",
+    "name": "Технократия"
+   },
+   {
+    "slug": "cifrovaya-evolyuciya",
+    "name": "Цифровая Эволюция"
+   },
+   {
+    "slug": "erlivideo",
+    "name": "Эрливидео"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "3a2c2b57-3079-4fe1-a01e-dc315f7ab7f6",
+  "title": "Где лучше объявлять интерфейс — в месте реализации или в месте потребления?",
+  "sourceUrl": "https://sobes.tech/bank/go/3a2c2b57-3079-4fe1-a01e-dc315f7ab7f6",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 4999,
+  "companies": [
+   {
+    "slug": "2gis",
+    "name": "2gis"
+   },
+   {
+    "slug": "evrone",
+    "name": "Evrone"
+   },
+   {
+    "slug": "bazis",
+    "name": "Базис"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "fintekhrobot",
+    "name": "Финтехробот"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "ffed7404-af3d-4fda-a53e-d255eee4800a",
+  "title": "Зачем в Go нужен `defer` и как он работает?",
+  "sourceUrl": "https://sobes.tech/bank/go/ffed7404-af3d-4fda-a53e-d255eee4800a",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 4612,
+  "companies": [
+   {
+    "slug": "amocrm",
+    "name": "amoCRM"
+   },
+   {
+    "slug": "flant",
+    "name": "Flant"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "ivi",
+    "name": "ivi"
+   },
+   {
+    "slug": "mail",
+    "name": "Mail"
+   },
+   {
+    "slug": "notix-games",
+    "name": "Notix Games"
+   },
+   {
+    "slug": "rubytech",
+    "name": "Rubytech"
+   },
+   {
+    "slug": "twinby",
+    "name": "Twinby"
+   },
+   {
+    "slug": "gku-infogorod",
+    "name": "ГКУ Инфогород"
+   },
+   {
+    "slug": "kuper",
+    "name": "Купер"
+   },
+   {
+    "slug": "maskom",
+    "name": "Маском"
+   },
+   {
+    "slug": "garda-tekhnologii",
+    "name": "ООО Гарда Технологии"
+   },
+   {
+    "slug": "samokat",
+    "name": "Самокат"
+   },
+   {
+    "slug": "tehnokratiya",
+    "name": "Технократия"
+   },
+   {
+    "slug": "fabrika-reshenij",
+    "name": "Фабрика Решений"
+   },
+   {
+    "slug": "yapoki",
+    "name": "Япоки"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Go",
+  "hasAnswer": true
+ },
+ {
+  "id": "be870158-762d-4c3e-8ef1-60251bcc7bb5",
+  "title": "Как правильно спроектировать immutable-класс?",
+  "sourceUrl": "https://sobes.tech/bank/java/be870158-762d-4c3e-8ef1-60251bcc7bb5",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 13902,
+  "companies": [
+   {
+    "slug": "618",
+    "name": ".618"
+   },
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "datanomika",
+    "name": "Datanomika"
+   },
+   {
+    "slug": "dcloud",
+    "name": "DCloud"
+   },
+   {
+    "slug": "ifellow",
+    "name": "Ifellow"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "jsa-group",
+    "name": "JSA Group"
+   },
+   {
+    "slug": "alfa-bank",
+    "name": "Альфа-Банк"
+   },
+   {
+    "slug": "bank-rossiya",
+    "name": "Банк Россия"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "otp-bank",
+    "name": "ОТП Банк"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "step-lodzhik",
+    "name": "степ лоджик"
+   },
+   {
+    "slug": "chesnyy-znak",
+    "name": "чесный знак"
+   },
+   {
+    "slug": "ekzon",
+    "name": "экзон"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "hasAnswer": true
+ },
+ {
+  "id": "eef976b5-722d-4b90-b05f-dbfd0f088879",
+  "title": "Для чего служит ключевое слово volatile?",
+  "sourceUrl": "https://sobes.tech/bank/java/eef976b5-722d-4b90-b05f-dbfd0f088879",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 10234,
+  "companies": [
+   {
+    "slug": "01tech",
+    "name": "01.tech"
+   },
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "bell-integrator",
+    "name": "Bell Integrator"
+   },
+   {
+    "slug": "bss",
+    "name": "BSS"
+   },
+   {
+    "slug": "eraga-infosystem",
+    "name": "eRaga Infosystem"
+   },
+   {
+    "slug": "firecode",
+    "name": "Firecode"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "ozon",
+    "name": "OZON"
+   },
+   {
+    "slug": "prooftech",
+    "name": "Prooftech"
+   },
+   {
+    "slug": "simbirsoft",
+    "name": "Simbirsoft"
+   },
+   {
+    "slug": "stroki",
+    "name": "Stroki"
+   },
+   {
+    "slug": "ylab",
+    "name": "ylab"
+   },
+   {
+    "slug": "akselerator-vozmozhnostej",
+    "name": "Акселератор возможностей"
+   },
+   {
+    "slug": "alfa-bank",
+    "name": "Альфа-Банк"
+   },
+   {
+    "slug": "bars-grupp",
+    "name": "БАРС групп"
+   },
+   {
+    "slug": "drajv-klik",
+    "name": "Драйв Клик"
+   },
+   {
+    "slug": "lotsiya",
+    "name": "Лоция"
+   },
+   {
+    "slug": "mts",
+    "name": "МТС"
+   },
+   {
+    "slug": "otp-bank",
+    "name": "ОТП Банк"
+   },
+   {
+    "slug": "praym-peyments",
+    "name": "прайм пейментс"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "sber-pay",
+    "name": "СБЕР Pay"
+   },
+   {
+    "slug": "yandeks",
+    "name": "Яндекс"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "hasAnswer": true
+ },
+ {
+  "id": "66d1fde6-b3bf-4da5-b2ee-a0bf0fad8154",
+  "title": "Какие коллекции в Java ты знаешь? Какая иерархия коллекций?",
+  "sourceUrl": "https://sobes.tech/bank/java/66d1fde6-b3bf-4da5-b2ee-a0bf0fad8154",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 9532,
+  "companies": [
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "octo",
+    "name": "Octo"
+   },
+   {
+    "slug": "sberdevices",
+    "name": "SberDevices"
+   },
+   {
+    "slug": "a-dengi",
+    "name": "А Деньги"
+   },
+   {
+    "slug": "ajteko",
+    "name": "айтеко"
+   },
+   {
+    "slug": "bank-rossiya",
+    "name": "Банк Россия"
+   },
+   {
+    "slug": "vi6-servises",
+    "name": "Ви6 Сервисес"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "ip-ganus-aleksandr-andreevich",
+    "name": "ИП Ганус Александр Андреевич"
+   },
+   {
+    "slug": "ooo-renyu",
+    "name": "ООО Ренью"
+   },
+   {
+    "slug": "otp-bank",
+    "name": "ОТП Банк"
+   },
+   {
+    "slug": "rzhd",
+    "name": "РЖД"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "sber-pay",
+    "name": "СБЕР Pay"
+   },
+   {
+    "slug": "format-koda",
+    "name": "Формат кода"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "hasAnswer": true
+ },
+ {
+  "id": "0e4e8c51-68c6-46fa-8068-63d648d3f39b",
+  "title": "Как передаются параметры в методы в Java — по ссылке или по значению?",
+  "sourceUrl": "https://sobes.tech/bank/java/0e4e8c51-68c6-46fa-8068-63d648d3f39b",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 7934,
+  "companies": [
+   {
+    "slug": "eclipse",
+    "name": "Eclipse"
+   },
+   {
+    "slug": "farzoom",
+    "name": "FarZoom"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "lotsiya",
+    "name": "Лоция"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "hasAnswer": true
+ },
+ {
+  "id": "64b2faca-e61b-4720-84b7-81bb3f1e2589",
+  "title": "[имя] спросил: Расскажи про иерархию исключений в Java.",
+  "sourceUrl": "https://sobes.tech/bank/java/64b2faca-e61b-4720-84b7-81bb3f1e2589",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 11768,
+  "companies": [
+   {
+    "slug": "datanomika",
+    "name": "Datanomika"
+   },
+   {
+    "slug": "farzoom",
+    "name": "FarZoom"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "kode",
+    "name": "KODE"
+   },
+   {
+    "slug": "prooftech",
+    "name": "Prooftech"
+   },
+   {
+    "slug": "sberdevices",
+    "name": "SberDevices"
+   },
+   {
+    "slug": "ajteko",
+    "name": "айтеко"
+   },
+   {
+    "slug": "innoteh",
+    "name": "Иннотех"
+   },
+   {
+    "slug": "lotsiya",
+    "name": "Лоция"
+   },
+   {
+    "slug": "mirapolis",
+    "name": "Мираполис"
+   },
+   {
+    "slug": "ooo-dinamika",
+    "name": "ООО Динамика"
+   },
+   {
+    "slug": "ooo-renyu",
+    "name": "ООО Ренью"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "serbskaya-kompaniya",
+    "name": "сербская компания"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Java",
+  "hasAnswer": true
+ },
+ {
+  "id": "bc8f7e94-1da0-4599-afdb-10acb6d26550",
+  "title": "Что такое асинхронность, многопоточность и мультипроцессинг? Чем они отличаются и когда что использовать?",
+  "sourceUrl": "https://sobes.tech/bank/python/bc8f7e94-1da0-4599-afdb-10acb6d26550",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 7355,
+  "companies": [
+   {
+    "slug": "black-wall-group",
+    "name": "Black Wall Group"
+   },
+   {
+    "slug": "cleverbots",
+    "name": "cleverbots"
+   },
+   {
+    "slug": "evapps",
+    "name": "Evapps"
+   },
+   {
+    "slug": "evron",
+    "name": "Evron"
+   },
+   {
+    "slug": "luckygroup",
+    "name": "LuckyGroup"
+   },
+   {
+    "slug": "okko",
+    "name": "Okko"
+   },
+   {
+    "slug": "saber-interactive",
+    "name": "Saber Interactive"
+   },
+   {
+    "slug": "techcore",
+    "name": "TechCore"
+   },
+   {
+    "slug": "ubic",
+    "name": "Ubic"
+   },
+   {
+    "slug": "wildberries",
+    "name": "Wildberries"
+   },
+   {
+    "slug": "x5-tech",
+    "name": "X5 tech"
+   },
+   {
+    "slug": "balans-platforma",
+    "name": "Баланс-Платформа"
+   },
+   {
+    "slug": "bilajn",
+    "name": "Билайн"
+   },
+   {
+    "slug": "byuro-1440",
+    "name": "Бюро 1440"
+   },
+   {
+    "slug": "grchc-fgup",
+    "name": "ГРЧЦ, ФГУП"
+   },
+   {
+    "slug": "kod-otkrytiya",
+    "name": "Код Открытия"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "sber-roboty",
+    "name": "СБЕР Роботы"
+   },
+   {
+    "slug": "stilsoft",
+    "name": "Стилсофт"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "hasAnswer": true
+ },
+ {
+  "id": "d8d70636-754b-40bd-9266-7078ce94fc76",
+  "title": "Что такое объектно-ориентированное программирование и каковы его принципы?",
+  "sourceUrl": "https://sobes.tech/bank/python/d8d70636-754b-40bd-9266-7078ce94fc76",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 7254,
+  "companies": [
+   {
+    "slug": "agima",
+    "name": "AGIMA"
+   },
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "effective-mobile",
+    "name": "Effective Mobile"
+   },
+   {
+    "slug": "ggsel",
+    "name": "GGSel"
+   },
+   {
+    "slug": "victory-group",
+    "name": "VICTORY group"
+   },
+   {
+    "slug": "atom-bezopasnost",
+    "name": "Атом Безопасность"
+   },
+   {
+    "slug": "bilajn",
+    "name": "Билайн"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   },
+   {
+    "slug": "mts",
+    "name": "МТС"
+   },
+   {
+    "slug": "ooo-citadel",
+    "name": "ООО Цитадель"
+   },
+   {
+    "slug": "sber-biznes",
+    "name": "СБЕР Бизнес"
+   },
+   {
+    "slug": "stilsoft",
+    "name": "Стилсофт"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "hasAnswer": true
+ },
+ {
+  "id": "5d1d3287-2403-4fbb-8892-5950ba3c80c3",
+  "title": "Расскажи про обработку исключений в Python: какая конструкция и какие у неё блоки?",
+  "sourceUrl": "https://sobes.tech/bank/python/5d1d3287-2403-4fbb-8892-5950ba3c80c3",
+  "kind": "question",
+  "levelLabel": "Intern–Senior",
+  "grades": [
+   "Intern",
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 6528,
+  "companies": [
+   {
+    "slug": "arx",
+    "name": "ARX"
+   },
+   {
+    "slug": "it-one",
+    "name": "IT One"
+   },
+   {
+    "slug": "aeroflot",
+    "name": "Аэрофлот"
+   },
+   {
+    "slug": "magnit",
+    "name": "Магнит"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "hasAnswer": true
+ },
+ {
+  "id": "bd3f86f5-0f49-49b0-8004-66eb6d0e5bfb",
+  "title": "Что такое изменяемые и неизменяемые типы данных в Python? Назовите примеры и объясните разницу.",
+  "sourceUrl": "https://sobes.tech/bank/python/bd3f86f5-0f49-49b0-8004-66eb6d0e5bfb",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 6176,
+  "companies": [
+   {
+    "slug": "101hr",
+    "name": "101ХР"
+   },
+   {
+    "slug": "fabriqeue",
+    "name": "fabriqeue"
+   },
+   {
+    "slug": "okko",
+    "name": "Okko"
+   },
+   {
+    "slug": "production-it",
+    "name": "Production IT"
+   },
+   {
+    "slug": "saber-interactive",
+    "name": "Saber Interactive"
+   },
+   {
+    "slug": "balans-platforma",
+    "name": "Баланс-Платформа"
+   },
+   {
+    "slug": "lesta",
+    "name": "Леста"
+   },
+   {
+    "slug": "mts",
+    "name": "МТС"
+   },
+   {
+    "slug": "optimakros",
+    "name": "Оптимакрос"
+   },
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   },
+   {
+    "slug": "t-bank",
+    "name": "Т-Банк"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "hasAnswer": true
+ },
+ {
+  "id": "c93cd81d-f511-4cfe-8a9b-36ab1849e662",
+  "title": "Как реализуется итератор в Python?",
+  "sourceUrl": "https://sobes.tech/bank/python/c93cd81d-f511-4cfe-8a9b-36ab1849e662",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 5845,
+  "companies": [
+   {
+    "slug": "aston",
+    "name": "Aston"
+   },
+   {
+    "slug": "effective-mobile",
+    "name": "Effective Mobile"
+   },
+   {
+    "slug": "positive-technologies",
+    "name": "Positive Technologies"
+   },
+   {
+    "slug": "av-soft",
+    "name": "АВ Софт"
+   },
+   {
+    "slug": "bergman-infoteh",
+    "name": "Бергман Инфотех"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Python",
+  "hasAnswer": true
+ },
+ {
+  "id": "d2bd7b6c-136c-453e-80f1-e0fd942525df",
+  "title": "Как связаны цикл событий (event loop) и асинхронность в Node.js?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/d2bd7b6c-136c-453e-80f1-e0fd942525df",
+  "kind": "question",
+  "levelLabel": "Junior–Senior",
+  "grades": [
+   "Junior",
+   "Middle",
+   "Senior"
+  ],
+  "views": 5635,
+  "companies": [
+   {
+    "slug": "evrone",
+    "name": "Evrone"
+   },
+   {
+    "slug": "ifellow",
+    "name": "Ifellow"
+   },
+   {
+    "slug": "zuru-tech",
+    "name": "Zuru Tech"
+   },
+   {
+    "slug": "rosatom",
+    "name": "Росатом"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "hasAnswer": true
+ },
+ {
+  "id": "2590af0c-fd25-494b-b4b8-7b40535996a7",
+  "title": "Чем отличаются конструкции async/await и Promise при работе с асинхронным кодом в JavaScript?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/2590af0c-fd25-494b-b4b8-7b40535996a7",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 3285,
+  "companies": [],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "hasAnswer": true
+ },
+ {
+  "id": "82de36af-dc28-49af-8e89-937b6efb6cc2",
+  "title": "Можешь привести пример, когда в JavaScript используется замыкание для хранения данных или создания приватных методов?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/82de36af-dc28-49af-8e89-937b6efb6cc2",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 2579,
+  "companies": [
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "hasAnswer": true
+ },
+ {
+  "id": "9648f61c-d55e-4000-83a0-9a2e7c1099d7",
+  "title": "Что делает функция apply в JavaScript?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/9648f61c-d55e-4000-83a0-9a2e7c1099d7",
+  "kind": "question",
+  "levelLabel": "Junior–Middle",
+  "grades": [
+   "Junior",
+   "Middle"
+  ],
+  "views": 3149,
+  "companies": [
+   {
+    "slug": "sber",
+    "name": "СБЕР"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "hasAnswer": true
+ },
+ {
+  "id": "7c09dcf6-2e70-40af-b847-ba239fe2af6c",
+  "title": "Какие типы данных существуют в JavaScript?",
+  "sourceUrl": "https://sobes.tech/bank/nodejs/7c09dcf6-2e70-40af-b847-ba239fe2af6c",
+  "kind": "question",
+  "levelLabel": "Intern–Middle",
+  "grades": [
+   "Intern",
+   "Junior",
+   "Middle"
+  ],
+  "views": 3771,
+  "companies": [
+   {
+    "slug": "rosatom",
+    "name": "Росатом"
+   }
+  ],
+  "source": "sobes.tech",
+  "topic": "Node.js",
+  "hasAnswer": true
+ }
+]

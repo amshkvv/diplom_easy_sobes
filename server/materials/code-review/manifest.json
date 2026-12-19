@@ -1,0 +1,30 @@
+[
+ {
+  "stack": "backend",
+  "count": 5
+ },
+ {
+  "stack": "frontend",
+  "count": 6
+ },
+ {
+  "stack": "go",
+  "count": 5
+ },
+ {
+  "stack": "ios",
+  "count": 35
+ },
+ {
+  "stack": "java",
+  "count": 5
+ },
+ {
+  "stack": "nodejs",
+  "count": 5
+ },
+ {
+  "stack": "python",
+  "count": 5
+ }
+]

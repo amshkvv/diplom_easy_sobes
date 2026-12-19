@@ -1,0 +1,8 @@
+{
+  "frontend-effect-cleanup": [
+    {
+      "type": "markdown",
+      "text": "Верни отписку из эффекта и укажи `roomId` в зависимостях. Например, `useEffect(() => subscribe(roomId), [roomId])`. React вызывает cleanup прежней подписки перед выполнением эффекта для нового `roomId` и при размонтировании."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "stack": "backend",
+  "count": 52,
+  "questions": 44,
+  "livecoding": 8
+ },
+ {
+  "stack": "frontend",
+  "count": 43,
+  "questions": 36,
+  "livecoding": 7
+ },
+ {
+  "stack": "go",
+  "count": 31,
+  "questions": 24,
+  "livecoding": 7
+ },
+ {
+  "stack": "ios",
+  "count": 2992,
+  "questions": 2970,
+  "livecoding": 22
+ },
+ {
+  "stack": "java",
+  "count": 31,
+  "questions": 24,
+  "livecoding": 7
+ },
+ {
+  "stack": "nodejs",
+  "count": 31,
+  "questions": 24,
+  "livecoding": 7
+ },
+ {
+  "stack": "python",
+  "count": 31,
+  "questions": 24,
+  "livecoding": 7
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "74f3e00e-5a14-4517-804b-78ae6d82d019": [
+    {
+      "type": "paragraph",
+      "text": "Аннотация `@RestController` в Spring — это специализированный вариант `@Controller`, который упрощает создание REST API. Она объединяет в себе:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`@Controller` — указывает, что класс является контроллером для обработки HTTP-запросов.",
+        "`@ResponseBody` — автоматически сериализует возвращаемые методы объекты в JSON (или другой формат), отправляя их в тело HTTP-ответа."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "То есть, используя `@RestController`, не нужно отдельно писать `@ResponseBody` для каждого метода. Это удобно для создания API, где контроллеры возвращают данные, а не представления (views)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Пример:"
+    },
+    {
+      "type": "code",
+      "lang": "java",
+      "code": "@RestController\npublic class UserController {\n    @GetMapping(\"/users/{id}\")\n    public User getUser(@PathVariable Long id) {\n        // возвращает объект User, который автоматически преобразуется в JSON\n        return userService.findById(id);\n    }\n}"
+    }
+  ]
+}

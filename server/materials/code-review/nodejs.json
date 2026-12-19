@@ -1,0 +1,2636 @@
+[
+  {
+    "slug": "node-request-queue-drain-order",
+    "title": "Порядок обработки очереди при всплеске запросов",
+    "difficulty": "Средне",
+    "categoryLabel": "Node.js",
+    "tags": [
+      "nodejs",
+      "typescript",
+      "javascript",
+      "event-loop",
+      "stream-backpressure",
+      "request-timeouts",
+      "idempotency",
+      "async-error-handling"
+    ],
+    "statement": [
+      "Репозиторий содержит небольшой HTTP-сервис на Node.js 22 в режиме ES modules. Сервис принимает `POST /enqueue` с JSON `{ \"id\": string, \"payload\": string }` и отвечает строго в формате `OK queue= processed=`. Требуется сохранить детерминированную обработку очереди: запросы должны завершаться в порядке поступления, а ответ должен отражать состояние после постановки в очередь и возможной немедленной обработки. Среда выполнения: Node.js 22.x, ES modules, без внешних зависимостей. Планировщик и API-контракты: `createServer` из `node:http`, чтение тела через `stream`/`events`, таймаут запроса 2000 мс, идемпотентность по `id` внутри одного процесса, изоляция кэша между запросами и корректная обработка ошибок чтения потока. Для проверки используйте запуск `node src/server.js` и последовательные HTTP-запросы. Предположения: один процесс, один экземпляр сервера, файловое хранилище и БД отсутствуют."
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22.x, ES modules, no external packages, запуск `node src/server.js`"
+    ],
+    "files": [
+      {
+        "name": "src/server.js",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import { createServer } from 'node:http';"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "import { once } from 'node:events';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "const seen = new Set();"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "let queued = 0;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "let processed = 0;"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "async function readJson(req) {"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "  let body = '';"
+          },
+          {
+            "num": 10,
+            "kind": "added",
+            "code": "  req.setTimeout(2000);"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "  req.on('aborted', () => { throw new Error('aborted'); });"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "  for await (const chunk of req) body += chunk;"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  return JSON.parse(body || '{}');"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "const server = createServer(async (req, res) => {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "  if (req.method !== 'POST' || req.url !== '/enqueue') {"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    res.end('NOT_FOUND');"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    return;"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "  try {"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    const data = await readJson(req);"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    if (!data.id || typeof data.payload !== 'string') {"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "      res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "      res.end('BAD_REQUEST');"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "      return;"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 28,
+            "kind": "removed",
+            "code": "    queued += 1;"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "    if (!seen.has(data.id)) {"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "      queued += 1;"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "      seen.add(data.id);"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "      processed += 1;"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 37,
+            "kind": "added",
+            "code": "    await once(res, 'finish');"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "    res.end(`OK queue=${queued} processed=${processed}`);"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "  } catch {"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "    res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "    res.end('BAD_JSON');"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "server.listen(3000);"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/node-request-queue-drain-order"
+  },
+  {
+    "slug": "node-batch-import-status-regression",
+    "title": "Регрессия в статусе пакетного импорта событий",
+    "difficulty": "Легко",
+    "categoryLabel": "Node.js",
+    "tags": [
+      "nodejs",
+      "node.js",
+      "javascript",
+      "event loop",
+      "http",
+      "async error handling",
+      "request timeouts",
+      "review"
+    ],
+    "statement": [
+      "В сервисе на Node.js 22 (ES modules) есть HTTP-эндпоинт `POST /imports/events`, который принимает JSON вида `{ \"items\": [...] }` и возвращает один из статусов:",
+      "Допущения и контракт:",
+      "Ниже PR-дифф. После изменений появились наблюдаемые проблемы с поведением эндпоинта. Нужно провести ревью: найти независимые дефекты в `after`, объяснить последствия и предложить исправления.",
+      "Шаги воспроизведения:",
+      "Важно: оценивайте именно diff и текущее поведение после PR, не переписывая сервис целиком."
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22.x, ES modules, HTTP-сервер на `node:http`, без сторонних пакетов. Порт фиксирован: `3010`. В коде используется `AbortController`, доступный в Node.js 22. Все ответы — JSON с `content-type: application/json`."
+    ],
+    "files": [
+      {
+        "name": "src/body-reader.mjs",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "removed",
+            "code": "export function readJson(req) {"
+          },
+          {
+            "num": 1,
+            "kind": "added",
+            "code": "export function readJson(req, { timeoutMs }) {"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "  return new Promise((resolve, reject) => {"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "    let raw = '';"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "    const ac = new AbortController();"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "added",
+            "code": "    const timer = setTimeout(() => {"
+          },
+          {
+            "num": 7,
+            "kind": "added",
+            "code": "      ac.abort();"
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "      reject(Object.assign(new Error('read_timeout'), { code: 'READ_TIMEOUT' }));"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "    }, timeoutMs);"
+          },
+          {
+            "num": 10,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    req.setEncoding('utf8');"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "    req.on('data', (chunk) => {"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "      raw += chunk;"
+          },
+          {
+            "num": 8,
+            "kind": "removed",
+            "code": "    });"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "    }, { signal: ac.signal });"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "    req.on('end', () => {"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "      clearTimeout(timer);"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "      try {"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "        resolve(JSON.parse(raw || '{}'));"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "      } catch {"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "        reject(Object.assign(new Error('invalid_json'), { code: 'INVALID_JSON' }));"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "      }"
+          },
+          {
+            "num": 15,
+            "kind": "removed",
+            "code": "    });"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "    }, { signal: ac.signal });"
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    req.on('aborted', () => {"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "      clearTimeout(timer);"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "      reject(Object.assign(new Error('client_closed'), { code: 'CLIENT_CLOSED' }));"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "    });"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "    req.on('error', reject);"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "    }, { signal: ac.signal });"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 30,
+            "kind": "added",
+            "code": "    req.on('error', (err) => {"
+          },
+          {
+            "num": 31,
+            "kind": "added",
+            "code": "      clearTimeout(timer);"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "      reject(err);"
+          },
+          {
+            "num": 33,
+            "kind": "added",
+            "code": "    }, { signal: ac.signal });"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/server.mjs",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import http from 'node:http';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import { randomUUID } from 'node:crypto';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import { readJson } from './body-reader.mjs';"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "const bodyTimeoutMs = 150;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "function sendJson(res, status, payload) {"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "  res.end(JSON.stringify(payload));"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "const server = http.createServer(async (req, res) => {"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  if (req.method !== 'POST' || req.url !== '/imports/events') {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    return sendJson(res, 404, { error: 'not_found' });"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "  try {"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "    const body = await readJson(req);"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "    const body = await readJson(req, { timeoutMs: bodyTimeoutMs });"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    if (!Array.isArray(body.items)) {"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "      return sendJson(res, 400, { error: 'invalid_json' });"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "    return sendJson(res, 202, {"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "      accepted: true,"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "      importId: randomUUID()"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "    });"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "  } catch (err) {"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "    if (err && err.code === 'INVALID_JSON') {"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "      return sendJson(res, 400, { error: 'invalid_json' });"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 31,
+            "kind": "added",
+            "code": "    if (err && err.code === 'READ_TIMEOUT') {"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "      return sendJson(res, 408, { error: 'read_timeout' });"
+          },
+          {
+            "num": 33,
+            "kind": "added",
+            "code": "    }"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    if (err && err.code === 'CLIENT_CLOSED') {"
+          },
+          {
+            "num": 32,
+            "kind": "removed",
+            "code": "      res.destroy();"
+          },
+          {
+            "num": 33,
+            "kind": "removed",
+            "code": "      return;"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "      return sendJson(res, 499, { error: 'client_closed' });"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "    return sendJson(res, 500, { error: 'internal_error' });"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "server.listen(3010);"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "console.log('listening on http://localhost:3010');"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/node-batch-import-status-regression"
+  },
+  {
+    "slug": "node-slow-confirmation-timeout-review",
+    "title": "Регрессия в подтверждении медленных операций",
+    "difficulty": "Сложно",
+    "categoryLabel": "Node.js",
+    "tags": [
+      "nodejs",
+      "typescript",
+      "javascript",
+      "request timeouts",
+      "idempotency",
+      "async error handling",
+      "event loop",
+      "code review"
+    ],
+    "statement": [
+      "Нужно провести code review небольшого HTTP-сервиса подтверждения операций. После недавнего изменения появились жалобы: при медленном выполнении часть запросов иногда завершается не тем HTTP-статусом, а повторная попытка того же клиента может получить результат, не соответствующий фактическому состоянию первой попытки.",
+      "Проверьте изменения и найдите ровно две независимые причины регрессии.",
+      "Функциональные требования:",
+      "Что проверить при воспроизведении:",
+      "Предположения и ограничения:"
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22.11.0, ES modules, `node:http`, `node:timers/promises` не используется. Запуск: `node server.mjs`. API-контракт: только `POST /confirm` с `Content-Type: application/json` и обязательным заголовком `Idempotency-Key`. Все таймеры работают в одном event loop процесса."
+    ],
+    "files": [
+      {
+        "name": "server.mjs",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import http from 'node:http';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "const completed = new Map();"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "let lastResult = null;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "function readJson(req) {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "  return new Promise((resolve, reject) => {"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    let body = '';"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    req.setEncoding('utf8');"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    req.on('data', (chunk) => {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "      body += chunk;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "    });"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    req.on('end', () => {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "      try {"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "        resolve(JSON.parse(body || '{}'));"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "      } catch {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "        reject(new Error('bad_json'));"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "      }"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    });"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    req.on('error', reject);"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "function sendJson(res, status, payload) {"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "  if (res.writableEnded) return;"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "  res.end(JSON.stringify(payload));"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "function confirmOperation(operationId, delayMs) {"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "  return new Promise((resolve) => {"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "    setTimeout(() => {"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "      resolve({ ok: true, operationId, confirmedAt: Date.now() });"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    }, delayMs);"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "const server = http.createServer(async (req, res) => {"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "  if (req.method !== 'POST' || req.url !== '/confirm') {"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "    sendJson(res, 404, { ok: false, code: 'not_found' });"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "    return;"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "  const key = req.headers['idempotency-key'];"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "  if (!key || Array.isArray(key)) {"
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "    sendJson(res, 400, { ok: false, code: 'missing_idempotency_key' });"
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "    return;"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "  if (completed.has(key)) {"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "    sendJson(res, 200, completed.get(key));"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": "    return;"
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 54,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 55,
+            "kind": "context",
+            "code": "  let payload;"
+          },
+          {
+            "num": 56,
+            "kind": "context",
+            "code": "  try {"
+          },
+          {
+            "num": 57,
+            "kind": "context",
+            "code": "    payload = await readJson(req);"
+          },
+          {
+            "num": 58,
+            "kind": "context",
+            "code": "  } catch {"
+          },
+          {
+            "num": 59,
+            "kind": "context",
+            "code": "    sendJson(res, 400, { ok: false, code: 'bad_json' });"
+          },
+          {
+            "num": 60,
+            "kind": "context",
+            "code": "    return;"
+          },
+          {
+            "num": 61,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 62,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 63,
+            "kind": "context",
+            "code": "  const { operationId, delayMs } = payload;"
+          },
+          {
+            "num": 64,
+            "kind": "added",
+            "code": "  let timedOut = false;"
+          },
+          {
+            "num": 65,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 66,
+            "kind": "added",
+            "code": "  setTimeout(() => {"
+          },
+          {
+            "num": 67,
+            "kind": "added",
+            "code": "    timedOut = true;"
+          },
+          {
+            "num": 68,
+            "kind": "added",
+            "code": "    sendJson(res, 504, { ok: false, code: 'timeout' });"
+          },
+          {
+            "num": 69,
+            "kind": "added",
+            "code": "  }, 100);"
+          },
+          {
+            "num": 70,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 71,
+            "kind": "context",
+            "code": "  const result = await confirmOperation(operationId, delayMs);"
+          },
+          {
+            "num": 64,
+            "kind": "removed",
+            "code": "  completed.set(key, result);"
+          },
+          {
+            "num": 65,
+            "kind": "removed",
+            "code": "  sendJson(res, 200, result);"
+          },
+          {
+            "num": 72,
+            "kind": "added",
+            "code": "  lastResult = result;"
+          },
+          {
+            "num": 73,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 74,
+            "kind": "added",
+            "code": "  if (!timedOut) {"
+          },
+          {
+            "num": 75,
+            "kind": "added",
+            "code": "    completed.set(key, result);"
+          },
+          {
+            "num": 76,
+            "kind": "added",
+            "code": "    sendJson(res, 200, result);"
+          },
+          {
+            "num": 77,
+            "kind": "added",
+            "code": "    return;"
+          },
+          {
+            "num": 78,
+            "kind": "added",
+            "code": "  }"
+          },
+          {
+            "num": 79,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 80,
+            "kind": "added",
+            "code": "  if (lastResult) {"
+          },
+          {
+            "num": 81,
+            "kind": "added",
+            "code": "    completed.set(key, lastResult);"
+          },
+          {
+            "num": 82,
+            "kind": "added",
+            "code": "  }"
+          },
+          {
+            "num": 83,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 84,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 85,
+            "kind": "context",
+            "code": "server.listen(3000);"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/node-slow-confirmation-timeout-review"
+  },
+  {
+    "slug": "node-operation-confirmation-replay",
+    "title": "Регрессия в повторном подтверждении операций",
+    "difficulty": "Легко",
+    "categoryLabel": "Node.js",
+    "tags": [
+      "nodejs",
+      "javascript",
+      "http",
+      "idempotency",
+      "async-error-handling",
+      "request-timeouts",
+      "review"
+    ],
+    "statement": [
+      "Есть небольшой HTTP-сервис подтверждения операций. Он принимает `POST /confirm` с JSON-телом вида `{ \"id\": string, \"delayMs\": number }` и должен работать в Node.js 22 в режиме ES modules без сторонних зависимостей. Запуск проверок: `node --test`.",
+      "Контракт:",
+      "Ниже показан фрагмент PR. После изменений появились две независимые регрессии. Нужно провести review: найти причины, последствия и предложить исправления.",
+      "Шаги воспроизведения:",
+      "Допущения среды:"
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22.x, ES modules, запуск тестов через `node --test`, без TypeScript-транспиляции и без внешних пакетов."
+    ],
+    "files": [
+      {
+        "name": "src/server.js",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import http from 'node:http';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "const confirmed = new Set();"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "let lastConfirmedId = null;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "function readJson(req) {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "  return new Promise((resolve, reject) => {"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    let body = '';"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    req.setEncoding('utf8');"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    req.on('data', (chunk) => {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "      body += chunk;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "    });"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    req.on('end', () => {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "      try {"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "        resolve(JSON.parse(body || '{}'));"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "      } catch (error) {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "        reject(error);"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "      }"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    });"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    req.on('error', reject);"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "function confirmOperation(id, delayMs) {"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "  return new Promise((resolve) => {"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "    setTimeout(() => {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "      confirmed.add(id);"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "      lastConfirmedId = id;"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "      resolve({ status: 'confirmed', id });"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    }, delayMs);"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "removed",
+            "code": "function withTimeout(promise, ms, id) {"
+          },
+          {
+            "num": 34,
+            "kind": "added",
+            "code": "function withTimeout(promise, ms) {"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "  return new Promise((resolve, reject) => {"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "    const timer = setTimeout(() => {"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "      const error = new Error('timeout');"
+          },
+          {
+            "num": 36,
+            "kind": "removed",
+            "code": "      error.code = 'ETIMEDOUT';"
+          },
+          {
+            "num": 37,
+            "kind": "removed",
+            "code": "      error.id = id;"
+          },
+          {
+            "num": 38,
+            "kind": "removed",
+            "code": "      reject(error);"
+          },
+          {
+            "num": 37,
+            "kind": "added",
+            "code": "      reject(new Error('timeout'));"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "    }, ms);"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "    promise.then("
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "      (value) => {"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "        clearTimeout(timer);"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "        resolve(value);"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "      },"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "      (error) => {"
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "        clearTimeout(timer);"
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "        reject(error);"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": "      }"
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "    );"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "export function createServer() {"
+          },
+          {
+            "num": 54,
+            "kind": "context",
+            "code": "  return http.createServer(async (req, res) => {"
+          },
+          {
+            "num": 55,
+            "kind": "context",
+            "code": "    if (req.method !== 'POST' || req.url !== '/confirm') {"
+          },
+          {
+            "num": 56,
+            "kind": "context",
+            "code": "      res.writeHead(404).end();"
+          },
+          {
+            "num": 57,
+            "kind": "context",
+            "code": "      return;"
+          },
+          {
+            "num": 58,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 59,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 60,
+            "kind": "context",
+            "code": "    const { id, delayMs } = await readJson(req);"
+          },
+          {
+            "num": 61,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 63,
+            "kind": "removed",
+            "code": "    if (confirmed.has(id)) {"
+          },
+          {
+            "num": 62,
+            "kind": "added",
+            "code": "    if (confirmed.has(id) || lastConfirmedId === id) {"
+          },
+          {
+            "num": 63,
+            "kind": "context",
+            "code": "      res.writeHead(200, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 64,
+            "kind": "context",
+            "code": "      res.end(JSON.stringify({ status: 'cached', id }));"
+          },
+          {
+            "num": 65,
+            "kind": "context",
+            "code": "      return;"
+          },
+          {
+            "num": 66,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 67,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 68,
+            "kind": "context",
+            "code": "    try {"
+          },
+          {
+            "num": 70,
+            "kind": "removed",
+            "code": "      const result = await withTimeout(confirmOperation(id, delayMs), 40, id);"
+          },
+          {
+            "num": 69,
+            "kind": "added",
+            "code": "      const result = await withTimeout(confirmOperation(id, delayMs), 40);"
+          },
+          {
+            "num": 70,
+            "kind": "context",
+            "code": "      res.writeHead(201, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 71,
+            "kind": "context",
+            "code": "      res.end(JSON.stringify(result));"
+          },
+          {
+            "num": 73,
+            "kind": "removed",
+            "code": "    } catch (error) {"
+          },
+          {
+            "num": 74,
+            "kind": "removed",
+            "code": "      if (error && error.code === 'ETIMEDOUT') {"
+          },
+          {
+            "num": 75,
+            "kind": "removed",
+            "code": "        res.writeHead(504, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 76,
+            "kind": "removed",
+            "code": "        res.end(JSON.stringify({ error: 'timeout', id }));"
+          },
+          {
+            "num": 77,
+            "kind": "removed",
+            "code": "        return;"
+          },
+          {
+            "num": 78,
+            "kind": "removed",
+            "code": "      }"
+          },
+          {
+            "num": 79,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 72,
+            "kind": "added",
+            "code": "    } catch {"
+          },
+          {
+            "num": 73,
+            "kind": "context",
+            "code": "      res.writeHead(500, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 74,
+            "kind": "context",
+            "code": "      res.end(JSON.stringify({ error: 'internal', id }));"
+          },
+          {
+            "num": 75,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 76,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 77,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "test/server.test.js",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import test from 'node:test';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import assert from 'node:assert/strict';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import { createServer } from '../src/server.js';"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "async function postJson(server, path, payload) {"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  const address = server.address();"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "  const response = await fetch(`http://127.0.0.1:${address.port}${path}`, {"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    method: 'POST',"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    headers: { 'content-type': 'application/json' },"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    body: JSON.stringify(payload)"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  return {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    status: response.status,"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    body: await response.json()"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "  };"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "test('повтор после успешного подтверждения возвращает cached', async () => {"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "  const server = createServer();"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  await new Promise((resolve) => server.listen(0, resolve));"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "  try {"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    const first = await postJson(server, '/confirm', { id: 'op-1', delayMs: 5 });"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    const second = await postJson(server, '/confirm', { id: 'op-1', delayMs: 5 });"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "    assert.equal(first.status, 201);"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "    assert.deepEqual(first.body, { status: 'confirmed', id: 'op-1' });"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "    assert.equal(second.status, 200);"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    assert.deepEqual(second.body, { status: 'cached', id: 'op-1' });"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "  } finally {"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "    await new Promise((resolve) => server.close(resolve));"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "test('таймаут возвращает 504 и не кеширует id', async () => {"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "  const server = createServer();"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "  await new Promise((resolve) => server.listen(0, resolve));"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "  try {"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "    const slow = await postJson(server, '/confirm', { id: 'slow-1', delayMs: 80 });"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "    const retry = await postJson(server, '/confirm', { id: 'slow-1', delayMs: 5 });"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "    assert.equal(slow.status, 504);"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "    assert.deepEqual(slow.body, { error: 'timeout', id: 'slow-1' });"
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "    assert.equal(retry.status, 201);"
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "    assert.deepEqual(retry.body, { status: 'confirmed', id: 'slow-1' });"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": "  } finally {"
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "    await new Promise((resolve) => server.close(resolve));"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 52,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 53,
+            "kind": "added",
+            "code": "test('другой id не должен зависеть от предыдущего состояния', async () => {"
+          },
+          {
+            "num": 54,
+            "kind": "added",
+            "code": "  const server = createServer();"
+          },
+          {
+            "num": 55,
+            "kind": "added",
+            "code": "  await new Promise((resolve) => server.listen(0, resolve));"
+          },
+          {
+            "num": 56,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 57,
+            "kind": "added",
+            "code": "  try {"
+          },
+          {
+            "num": 58,
+            "kind": "added",
+            "code": "    const first = await postJson(server, '/confirm', { id: 'alpha', delayMs: 5 });"
+          },
+          {
+            "num": 59,
+            "kind": "added",
+            "code": "    const second = await postJson(server, '/confirm', { id: 'beta', delayMs: 5 });"
+          },
+          {
+            "num": 60,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 61,
+            "kind": "added",
+            "code": "    assert.equal(first.status, 201);"
+          },
+          {
+            "num": 62,
+            "kind": "added",
+            "code": "    assert.equal(second.status, 201);"
+          },
+          {
+            "num": 63,
+            "kind": "added",
+            "code": "    assert.deepEqual(second.body, { status: 'confirmed', id: 'beta' });"
+          },
+          {
+            "num": 64,
+            "kind": "added",
+            "code": "  } finally {"
+          },
+          {
+            "num": 65,
+            "kind": "added",
+            "code": "    await new Promise((resolve) => server.close(resolve));"
+          },
+          {
+            "num": 66,
+            "kind": "added",
+            "code": "  }"
+          },
+          {
+            "num": 67,
+            "kind": "added",
+            "code": "});"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/node-operation-confirmation-replay"
+  },
+  {
+    "slug": "node-request-timeout-cache-leak-review",
+    "title": "Просрочка запроса и изоляция результатов между ключами",
+    "difficulty": "Средне",
+    "categoryLabel": "Node.js",
+    "tags": [
+      "nodejs",
+      "async-error-handling",
+      "request-timeouts",
+      "idempotency",
+      "cache-isolation",
+      "event-loop"
+    ],
+    "statement": [
+      "Нужно исправить поведение мини-сервиса подтверждения операций. Среда: Node.js 22.x, ES modules, запуск через `node --test` и `node src/server.mjs`. Протокол: POST `/confirm` принимает JSON `{ \"key\": string, \"payload\": string }` и должен отвечать JSON `{ \"ok\": boolean, \"cached\": boolean, \"reason\"?: string }`. Требования: 1) запросы с одинаковым `key` должны переиспользовать только свой результат; 2) если обработка занимает больше 40 мс, нужно вернуть `504` с `{ \"ok\": false, \"reason\": \"timeout\" }`; 3) если внутренняя операция падает, нужно вернуть `500` с `{ \"ok\": false, \"reason\": \"internal\" }`; 4) одиночный запрос не должен оставлять глобальное состояние, влияющее на другой `key`; 5) сервер должен корректно завершать ответ при любой ошибке, не теряя связь между `req` и `res`. Предполагается, что входной JSON валиден, тело запроса не превышает 1 КБ, дополнительных зависимостей нет."
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22.11.0, ES modules, built-in `http` and `node:test`, запуск в одном процессе без внешней БД или кэша."
+    ],
+    "files": [
+      {
+        "name": "src/server.mjs",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import http from 'node:http';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "removed",
+            "code": "let lastResult = null;"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "const cache = new Map();"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "const TIMEOUT_MS = 40;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "function delay(ms) {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "  return new Promise((resolve) => setTimeout(resolve, ms));"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "async function processConfirm(body) {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "  await delay(body.payload.length > 5 ? 50 : 10);"
+          },
+          {
+            "num": 11,
+            "kind": "removed",
+            "code": "  if (body.payload === 'fail') {"
+          },
+          {
+            "num": 12,
+            "kind": "removed",
+            "code": "    throw new Error('boom');"
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "  }"
+          },
+          {
+            "num": 14,
+            "kind": "removed",
+            "code": "  return { ok: true, cached: false };"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "  if (body.payload === 'fail') throw new Error('boom');"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "  return { ok: true };"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "export function createServer() {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "  return http.createServer(async (req, res) => {"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "    if (req.method !== 'POST' || req.url !== '/confirm') {"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "      res.writeHead(404, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "      res.end(JSON.stringify({ ok: false, reason: 'not_found' }));"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "      return;"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    let raw = '';"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    for await (const chunk of req) raw += chunk;"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "    const body = JSON.parse(raw);"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 29,
+            "kind": "removed",
+            "code": "    try {"
+          },
+          {
+            "num": 30,
+            "kind": "removed",
+            "code": "      if (lastResult && lastResult.key === body.key) {"
+          },
+          {
+            "num": 31,
+            "kind": "removed",
+            "code": "        res.writeHead(200, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 32,
+            "kind": "removed",
+            "code": "        res.end(JSON.stringify({ ...lastResult.value, cached: true }));"
+          },
+          {
+            "num": 33,
+            "kind": "removed",
+            "code": "        return;"
+          },
+          {
+            "num": 34,
+            "kind": "removed",
+            "code": "      }"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "    const cached = cache.get(body.key);"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "    if (cached) {"
+          },
+          {
+            "num": 30,
+            "kind": "added",
+            "code": "      res.writeHead(200, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 31,
+            "kind": "added",
+            "code": "      res.end(JSON.stringify({ ...cached, cached: true }));"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "      return;"
+          },
+          {
+            "num": 33,
+            "kind": "added",
+            "code": "    }"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 36,
+            "kind": "removed",
+            "code": "      const value = await processConfirm(body);"
+          },
+          {
+            "num": 37,
+            "kind": "removed",
+            "code": "      lastResult = { key: body.key, value };"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "    const timeout = new Promise((_, reject) => {"
+          },
+          {
+            "num": 36,
+            "kind": "added",
+            "code": "      setTimeout(() => reject(new Error('timeout')), TIMEOUT_MS);"
+          },
+          {
+            "num": 37,
+            "kind": "added",
+            "code": "    });"
+          },
+          {
+            "num": 38,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 39,
+            "kind": "added",
+            "code": "    try {"
+          },
+          {
+            "num": 40,
+            "kind": "added",
+            "code": "      const value = await Promise.race([processConfirm(body), timeout]);"
+          },
+          {
+            "num": 41,
+            "kind": "added",
+            "code": "      cache.set(body.key, value);"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "      res.writeHead(200, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 39,
+            "kind": "removed",
+            "code": "      res.end(JSON.stringify(value));"
+          },
+          {
+            "num": 43,
+            "kind": "added",
+            "code": "      res.end(JSON.stringify({ ...value, cached: false }));"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "    } catch (err) {"
+          },
+          {
+            "num": 41,
+            "kind": "removed",
+            "code": "      res.writeHead(500, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 42,
+            "kind": "removed",
+            "code": "      res.end(JSON.stringify({ ok: false, reason: 'internal' }));"
+          },
+          {
+            "num": 45,
+            "kind": "added",
+            "code": "      const reason = err && err.message === 'timeout' ? 'timeout' : 'internal';"
+          },
+          {
+            "num": 46,
+            "kind": "added",
+            "code": "      const status = reason === 'timeout' ? 504 : 500;"
+          },
+          {
+            "num": 47,
+            "kind": "added",
+            "code": "      res.writeHead(status, { 'content-type': 'application/json' });"
+          },
+          {
+            "num": 48,
+            "kind": "added",
+            "code": "      res.end(JSON.stringify({ ok: false, reason }));"
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "if (process.argv[1] === new URL(import.meta.url).pathname) {"
+          },
+          {
+            "num": 54,
+            "kind": "context",
+            "code": "  createServer().listen(3000);"
+          },
+          {
+            "num": 55,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "test/server.test.mjs",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import test from 'node:test';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import assert from 'node:assert/strict';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import { createServer } from '../src/server.mjs';"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "removed",
+            "code": "test('basic success', async () => {"
+          },
+          {
+            "num": 6,
+            "kind": "removed",
+            "code": "  const server = createServer();"
+          },
+          {
+            "num": 7,
+            "kind": "removed",
+            "code": "  await new Promise((resolve) => server.listen(0, resolve));"
+          },
+          {
+            "num": 8,
+            "kind": "removed",
+            "code": "  const { port } = server.address();"
+          },
+          {
+            "num": 5,
+            "kind": "added",
+            "code": "async function request(port, body) {"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  const res = await fetch(`http://127.0.0.1:${port}/confirm`, {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    method: 'POST',"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    headers: { 'content-type': 'application/json' },"
+          },
+          {
+            "num": 12,
+            "kind": "removed",
+            "code": "    body: JSON.stringify({ key: 'a', payload: 'hi' })"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "    body: JSON.stringify(body)"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 14,
+            "kind": "removed",
+            "code": "  const json = await res.json();"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "  return { status: res.status, json: await res.json() };"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "}"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "test('basic success', async () => {"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": "  const server = createServer();"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "  await new Promise((resolve) => server.listen(0, resolve));"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "  const { port } = server.address();"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "  const res = await request(port, { key: 'a', payload: 'hi' });"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "  assert.equal(res.status, 200);"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "  assert.equal(json.ok, true);"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "  assert.equal(res.json.ok, true);"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  server.close();"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": "test('timeout and cache isolation', async () => {"
+          },
+          {
+            "num": 25,
+            "kind": "added",
+            "code": "  const server = createServer();"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "  await new Promise((resolve) => server.listen(0, resolve));"
+          },
+          {
+            "num": 27,
+            "kind": "added",
+            "code": "  const { port } = server.address();"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "  const slow = await request(port, { key: 'x', payload: 'long-payload' });"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "  const other = await request(port, { key: 'y', payload: 'hi' });"
+          },
+          {
+            "num": 30,
+            "kind": "added",
+            "code": "  assert.equal(slow.status, 504);"
+          },
+          {
+            "num": 31,
+            "kind": "added",
+            "code": "  assert.equal(slow.json.reason, 'timeout');"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "  assert.equal(other.status, 200);"
+          },
+          {
+            "num": 33,
+            "kind": "added",
+            "code": "  assert.equal(other.json.cached, false);"
+          },
+          {
+            "num": 34,
+            "kind": "added",
+            "code": "  server.close();"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "});"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/node-request-timeout-cache-leak-review"
+  }
+]

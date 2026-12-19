@@ -1,0 +1,4281 @@
+{
+  "stack": "ios",
+  "version": "1.2.1",
+  "levels": [
+    "Junior",
+    "Middle",
+    "Senior"
+  ],
+  "principal": {
+    "available": false,
+    "reason": "Для отдельной диагностики Principal требуется экспертная проверка рубрики."
+  },
+  "topics": [
+    {
+      "id": "language",
+      "label": "Swift и runtime",
+      "scope": "core",
+      "aliases": [
+        "Swift",
+        "язык и runtime",
+        "Optionals",
+        "Generics",
+        "диспетчеризация"
+      ]
+    },
+    {
+      "id": "oop",
+      "label": "ООП",
+      "scope": "core",
+      "aliases": [
+        "ООП",
+        "объектно-ориентированное программирование",
+        "инкапсуляция",
+        "полиморфизм",
+        "наследование"
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "Память",
+      "scope": "core",
+      "aliases": [
+        "Память",
+        "ARC",
+        "weak",
+        "unowned",
+        "retain cycle",
+        "управление памятью"
+      ]
+    },
+    {
+      "id": "collections",
+      "label": "Коллекции и алгоритмы",
+      "scope": "core",
+      "aliases": [
+        "Коллекции",
+        "Алгоритмы и структуры данных",
+        "Hashable",
+        "Array",
+        "Set",
+        "Dictionary",
+        "алгоритмы"
+      ]
+    },
+    {
+      "id": "concurrency",
+      "label": "Конкурентность",
+      "scope": "core",
+      "aliases": [
+        "Многопоточность",
+        "конкурентность",
+        "async/await",
+        "Task",
+        "actor",
+        "Sendable",
+        "structured concurrency"
+      ]
+    },
+    {
+      "id": "platform",
+      "label": "Платформа и UI",
+      "scope": "core",
+      "aliases": [
+        "UIKit",
+        "платформа и UI",
+        "жизненный цикл",
+        "UI"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Сеть и данные",
+      "scope": "core",
+      "aliases": [
+        "Сеть",
+        "сеть и данные",
+        "HTTP",
+        "URLSession",
+        "кэширование"
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "Архитектура",
+      "scope": "core",
+      "aliases": [
+        "Архитектура и паттерны",
+        "архитектура",
+        "DI",
+        "модульные границы"
+      ]
+    },
+    {
+      "id": "reliability",
+      "label": "Отладка и тестирование",
+      "scope": "core",
+      "aliases": [
+        "Инструменты и сборка",
+        "Тестирование",
+        "отладка",
+        "производительность",
+        "тесты",
+        "Instruments",
+        "XCTest"
+      ]
+    },
+    {
+      "id": "core-data",
+      "label": "Core Data",
+      "scope": "claimed",
+      "aliases": [
+        "CoreData",
+        "NSManagedObjectContext",
+        "Core Data"
+      ]
+    },
+    {
+      "id": "fastlane",
+      "label": "Fastlane",
+      "scope": "optional",
+      "aliases": [
+        "fastlane",
+        "Fastlane"
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "Практический код",
+      "scope": "core",
+      "aliases": [
+        "Практика",
+        "Практический код"
+      ]
+    },
+    {
+      "id": "swiftui",
+      "label": "SwiftUI",
+      "scope": "claimed",
+      "aliases": [
+        "SwiftUI",
+        "State",
+        "Binding"
+      ]
+    },
+    {
+      "id": "code-review",
+      "label": "Код-ревью",
+      "scope": "optional",
+      "aliases": []
+    },
+    {
+      "id": "debugging",
+      "label": "Отладка",
+      "scope": "optional",
+      "aliases": []
+    },
+    {
+      "id": "technical-design",
+      "label": "Проектирование модуля",
+      "scope": "optional",
+      "aliases": []
+    }
+  ],
+  "cards": [
+    {
+      "id": "ios.language.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "language",
+      "topic": "Swift и runtime",
+      "subtopic": "optionals",
+      "title": "Чем отличается отсутствие значения от пустого значения и как безопасно работать с обоими?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-optionals",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-optionals",
+        "title": "Что такое optional? Как он устроен?"
+      },
+      "reference": {
+        "text": "Отделяет nil от присутствующего пустого значения. Распаковывает Optional с обработкой случая отсутствия. Сохраняет различие пустой строки и nil в вызывающем коде.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.language.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Отделяет nil от присутствующего пустого значения.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.language.junior.application",
+          "version": "1.0.0",
+          "text": "Распаковывает Optional с обработкой случая отсутствия.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.language.junior.probe",
+          "version": "1.0.0",
+          "text": "Сохраняет различие пустой строки и nil в вызывающем коде.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.language.junior.depth",
+          "version": "1.0.0",
+          "text": "Проверяет поведение на небольшом примере.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Возьми один и тот же пример. Как код, который вызвал твою функцию, отличит nil от пустой строки?",
+      "followUps": [
+        "Возьми один и тот же пример. Как код, который вызвал твою функцию, отличит nil от пустой строки?"
+      ],
+      "commonMistakes": [
+        "Выдаёт особенность наблюдаемого примера за гарантию языка."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное объяснение через конкретные типы и реализацию метода."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "В Swift значение типа String? может быть nil или пустой строкой. В чём разница и как обработать оба случая, прежде чем использовать строку?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.language.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "language",
+      "topic": "Swift и runtime",
+      "subtopic": "generics",
+      "title": "Метод принимает объекты через протокол. Когда стоит сделать метод обобщённым и что при этом знает компилятор?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-generics",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-generics",
+        "title": "Что такое Generics?"
+      },
+      "reference": {
+        "text": "Связывает конкретный тип параметра с ограничениями generic-функции. Объясняет сохранение связи типов по сравнению со стиранием типа. Показывает связь результата и параметра через associatedtype.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.language.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Связывает конкретный тип параметра с ограничениями generic-функции.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.language.middle.application",
+          "version": "1.0.0",
+          "text": "Объясняет сохранение связи типов по сравнению со стиранием типа.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.language.middle.probe",
+          "version": "1.0.0",
+          "text": "Показывает связь результата и параметра через associatedtype.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.language.middle.depth",
+          "version": "1.0.0",
+          "text": "Проверяет поведение на небольшом примере.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Допустим, у протокола есть связанный тип Output. Как сохранить связь между типом переданного объекта и типом возвращаемого значения?",
+      "followUps": [
+        "Допустим, у протокола есть связанный тип Output. Как сохранить связь между типом переданного объекта и типом возвращаемого значения?"
+      ],
+      "commonMistakes": [
+        "Выдаёт особенность наблюдаемого примера за гарантию языка."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное объяснение через конкретные типы и реализацию метода."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Функция принимает значение, тип которого соответствует протоколу P. Когда выбрать параметр вида T: P, а когда достаточно any P? Что в обоих случаях компилятор знает о типе аргумента и результате?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.language.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "language",
+      "topic": "Swift и runtime",
+      "subtopic": "extension-dispatch",
+      "title": "В расширении протокола объявили метод. Что определяет реализацию, если вызвать его через протокольное значение?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-extension-dispatch",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-extension-dispatch",
+        "title": "Какая диспетчеризация используется для экстеншенов в Swift?"
+      },
+      "reference": {
+        "text": "Различает требование протокола и метод только из расширения. Объясняет выбор реализации в двух этих случаях на примере. Обосновывает совместимый способ изменения контракта для существующих клиентов.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.language.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Различает требование протокола и метод только из расширения.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.language.senior.application",
+          "version": "1.0.0",
+          "text": "Объясняет выбор реализации в двух этих случаях на примере.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.language.senior.probe",
+          "version": "1.0.0",
+          "text": "Обосновывает совместимый способ изменения контракта для существующих клиентов.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.language.senior.depth",
+          "version": "1.0.0",
+          "text": "Проверяет поведение на небольшом примере.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Допустим, в выпущенной библиотеке метод был только в расширении протокола. Как изменить API, чтобы существующие клиенты продолжили работать как раньше?",
+      "followUps": [
+        "Допустим, в выпущенной библиотеке метод был только в расширении протокола. Как изменить API, чтобы существующие клиенты продолжили работать как раньше?"
+      ],
+      "commonMistakes": [
+        "Выдаёт особенность наблюдаемого примера за гарантию языка."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное объяснение через конкретные типы и реализацию метода."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "У протокола и конкретного типа есть метод с одинаковым именем. Как при вызове через значение протокольного типа меняется выбор реализации, если метод объявлен в самом протоколе или только в его расширении? Покажи на примере.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.oop.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "oop",
+      "topic": "ООП",
+      "subtopic": "oop-principles",
+      "title": "Как скрыть состояние объекта и разрешить разным объектам отвечать на один вызов по-разному?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-oop-principles",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-oop-principles",
+        "title": "Принципы ООП и как они реализуются в iOS"
+      },
+      "reference": {
+        "text": "Объясняет инкапсуляцию на конкретном состоянии объекта. Показывает полиморфизм на двух реализациях общего интерфейса. Связывает ограничение доступа с сохранением инварианта.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.oop.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Объясняет инкапсуляцию на конкретном состоянии объекта.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.oop.junior.application",
+          "version": "1.0.0",
+          "text": "Показывает полиморфизм на двух реализациях общего интерфейса.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.oop.junior.probe",
+          "version": "1.0.0",
+          "text": "Связывает ограничение доступа с сохранением инварианта.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.oop.junior.depth",
+          "version": "1.0.0",
+          "text": "Указывает ограничение выбранной модели объектов.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Какие данные в твоём примере нельзя менять напрямую и какое правило объекта это защищает?",
+      "followUps": [
+        "Какие данные в твоём примере нельзя менять напрямую и какое правило объекта это защищает?"
+      ],
+      "commonMistakes": [
+        "Называет принцип без объяснения его эффекта для клиента."
+      ],
+      "acceptedAlternatives": [
+        "Пример на классах или протоколах с явной подстановкой поведения."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "У двух объектов есть общая операция, но они выполняют её по-разному. Как открыть эту операцию для вызывающего кода и при этом защитить внутреннее состояние каждого объекта? Приведи пример.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.oop.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "oop",
+      "topic": "ООП",
+      "subtopic": "inheritance-vs-composition",
+      "title": "Два экрана разделяют поведение. Как выбрать между наследованием и композицией?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-inheritance-vs-composition",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-inheritance-vs-composition",
+        "title": "Чем наследование отличается от композиции?"
+      },
+      "reference": {
+        "text": "Проверяет пригодность отношения подстановки для наследования. Показывает делегирование общей обязанности отдельному объекту. Называет конкретное изменение требований, меняющее выбор.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.oop.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Проверяет пригодность отношения подстановки для наследования.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.oop.middle.application",
+          "version": "1.0.0",
+          "text": "Показывает делегирование общей обязанности отдельному объекту.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.oop.middle.probe",
+          "version": "1.0.0",
+          "text": "Называет конкретное изменение требований, меняющее выбор.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.oop.middle.depth",
+          "version": "1.0.0",
+          "text": "Указывает ограничение выбранной модели объектов.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Какое изменение требований заставило бы тебя пересмотреть этот выбор?",
+      "followUps": [
+        "Какое изменение требований заставило бы тебя пересмотреть этот выбор?"
+      ],
+      "commonMistakes": [
+        "Называет принцип без объяснения его эффекта для клиента."
+      ],
+      "acceptedAlternatives": [
+        "Пример на классах или протоколах с явной подстановкой поведения."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Два экрана используют одну и ту же логику. Как решить, вынести ли её в общий базовый класс или передать отдельному объекту? Объясни выбор на примере.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.oop.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "oop",
+      "topic": "ООП",
+      "subtopic": "solid-liskov",
+      "title": "Наследник усилил предусловие метода. Как это обнаружить и изменить публичный контракт?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-solid-liskov",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-solid-liskov",
+        "title": "Принципы SOLID. Буква L"
+      },
+      "reference": {
+        "text": "Строит контрпример для клиента базового типа. Предлагает контракт, который сохраняет ожидаемое поведение клиентов. Предлагает общие контрактные тесты на пограничных сценариях.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.oop.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Строит контрпример для клиента базового типа.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.oop.senior.application",
+          "version": "1.0.0",
+          "text": "Предлагает контракт, который сохраняет ожидаемое поведение клиентов.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.oop.senior.probe",
+          "version": "1.0.0",
+          "text": "Предлагает общие контрактные тесты на пограничных сценариях.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.oop.senior.depth",
+          "version": "1.0.0",
+          "text": "Указывает ограничение выбранной модели объектов.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Какие общие тесты ты запустишь для базовой и производных реализаций, чтобы проверить поведение на границах допустимых значений?",
+      "followUps": [
+        "Какие общие тесты ты запустишь для базовой и производных реализаций, чтобы проверить поведение на границах допустимых значений?"
+      ],
+      "commonMistakes": [
+        "Называет принцип без объяснения его эффекта для клиента."
+      ],
+      "acceptedAlternatives": [
+        "Пример на классах или протоколах с явной подстановкой поведения."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Метод базового класса принимает значение, которое один из подклассов отклоняет. Покажи, как это может сломать вызов через базовый тип. Как бы ты изменил контракт метода?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.memory.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "memory",
+      "topic": "Память",
+      "subtopic": "arc",
+      "title": "Почему объект продолжает жить после закрытия экрана и при каком условии он освобождается?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-arc",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-arc",
+        "title": "Как работает управление памятью в Swift (ARC)"
+      },
+      "reference": {
+        "text": "Связывает время жизни экземпляра с наличием сильных ссылок. Показывает конкретный путь удержания объекта после закрытия. Предлагает наблюдаемую проверку освобождения экземпляра.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.memory.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Связывает время жизни экземпляра с наличием сильных ссылок.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.memory.junior.application",
+          "version": "1.0.0",
+          "text": "Показывает конкретный путь удержания объекта после закрытия.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.memory.junior.probe",
+          "version": "1.0.0",
+          "text": "Предлагает наблюдаемую проверку освобождения экземпляра.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.memory.junior.depth",
+          "version": "1.0.0",
+          "text": "Объясняет границы вывода из снимка памяти.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как бы ты проверил, освободился ли объект после закрытия экрана?",
+      "followUps": [
+        "Как бы ты проверил, освободился ли объект после закрытия экрана?"
+      ],
+      "commonMistakes": [
+        "Считает любое длительное удержание утечкой."
+      ],
+      "acceptedAlternatives": [
+        "Допустимы граф объектов, контроль deinit и наблюдения Instruments при объяснении владельца."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Экран закрыли, но связанный с ним объект остался в памяти. Покажи на примере, кто может продолжать его удерживать и когда объект освободится.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.memory.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "memory",
+      "topic": "Память",
+      "subtopic": "weak-vs-unowned",
+      "title": "Владелец передаёт замыкание другому объекту. Когда захват слабый, а когда допустим unowned?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-weak-vs-unowned",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-weak-vs-unowned",
+        "title": "Разница между weak и unowned"
+      },
+      "reference": {
+        "text": "Связывает weak с возможным исчезновением объекта. Обосновывает безопасность unowned через гарантированное время жизни. Объясняет сбой при доступе через обычный unowned после освобождения.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.memory.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Связывает weak с возможным исчезновением объекта.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.memory.middle.application",
+          "version": "1.0.0",
+          "text": "Обосновывает безопасность unowned через гарантированное время жизни.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.memory.middle.probe",
+          "version": "1.0.0",
+          "text": "Объясняет сбой при доступе через обычный unowned после освобождения.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.memory.middle.depth",
+          "version": "1.0.0",
+          "text": "Объясняет границы вывода из снимка памяти.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Что произойдёт при вызове замыкания с обычным unowned, если захваченный объект уже освободился?",
+      "followUps": [
+        "Что произойдёт при вызове замыкания с обычным unowned, если захваченный объект уже освободился?"
+      ],
+      "commonMistakes": [
+        "Считает любое длительное удержание утечкой."
+      ],
+      "acceptedAlternatives": [
+        "Допустимы граф объектов, контроль deinit и наблюдения Instruments при объяснении владельца."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Один объект создаёт замыкание и передаёт его другому объекту. Замыкание обращается к первому объекту. В каких случаях выбрать weak, а в каких безопасно использовать unowned?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.memory.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "memory",
+      "topic": "Память",
+      "subtopic": "memory-leaks",
+      "title": "Экран всё ещё удерживается после нескольких открытий. Как доказать причину и выбрать исправление?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-memory-leaks",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-memory-leaks",
+        "title": "Расскажи, что такое утечка памяти. Как их найти?"
+      },
+      "reference": {
+        "text": "Предлагает воспроизвести рост числа живых объектов. Находит путь удержания от владельца и объясняет, почему он переживает экран. Различает цикл и допустимое внешнее владение по наблюдаемому графу и проверяет результат исправления.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.memory.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Предлагает воспроизвести рост числа живых объектов.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.memory.senior.application",
+          "version": "1.0.0",
+          "text": "Находит путь удержания от владельца и объясняет, почему он переживает экран.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.memory.senior.probe",
+          "version": "1.0.0",
+          "text": "Различает цикл и допустимое внешнее владение по наблюдаемому графу и проверяет результат исправления.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.memory.senior.depth",
+          "version": "1.0.0",
+          "text": "Объясняет границы вывода из снимка памяти.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Что ты будешь искать в графе памяти, чтобы отличить цикл сильных ссылок от намеренного хранения объекта в кэше?",
+      "followUps": [
+        "Что ты будешь искать в графе памяти, чтобы отличить цикл сильных ссылок от намеренного хранения объекта в кэше?"
+      ],
+      "commonMistakes": [
+        "Считает любое длительное удержание утечкой."
+      ],
+      "acceptedAlternatives": [
+        "Допустимы граф объектов, контроль deinit и наблюдения Instruments при объяснении владельца."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "После нескольких открытий и закрытий экрана в памяти остаются его экземпляры. Как воспроизвести это, найти владельца, который удерживает экран, и проверить исправление?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.collections.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "collections",
+      "topic": "Коллекции и алгоритмы",
+      "subtopic": "array-vs-set-search",
+      "title": "В списке нужно многократно проверять наличие значения. Как выбрать Array или Set?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-array-vs-set-search",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-array-vs-set-search",
+        "title": "Что работает быстрее: проверка наличия элемента в Array или в Set? Какая сложность? За счет чего достигается ускорение в Set?"
+      },
+      "reference": {
+        "text": "Указывает линейный худший случай поиска произвольного значения в несортированном Array. Обосновывает ожидаемое постоянное время поиска в Set при подходящем хешировании. Учитывает затраты на подготовку относительно числа запросов.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.collections.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Указывает линейный худший случай поиска произвольного значения в несортированном Array.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.collections.junior.application",
+          "version": "1.0.0",
+          "text": "Обосновывает ожидаемое постоянное время поиска в Set при подходящем хешировании.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.collections.junior.probe",
+          "version": "1.0.0",
+          "text": "Учитывает затраты на подготовку относительно числа запросов.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.collections.junior.depth",
+          "version": "1.0.0",
+          "text": "Указывает затраты памяти и цену подготовки данных.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если проверка нужна всего несколько раз, когда перевод массива в множество окажется лишней работой?",
+      "followUps": [
+        "Если проверка нужна всего несколько раз, когда перевод массива в множество окажется лишней работой?"
+      ],
+      "commonMistakes": [
+        "Утверждает гарантированное постоянное время хеш-поиска при любых ключах."
+      ],
+      "acceptedAlternatives": [
+        "Другая структура допустима с корректным объяснением сложности для данной нагрузки."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Есть список значений, и приложению часто нужно отвечать, есть ли в нём конкретное значение. В каких случаях выберешь Array, а в каких Set? Сравни стоимость поиска.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.collections.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "collections",
+      "topic": "Коллекции и алгоритмы",
+      "subtopic": "hashable-equatable",
+      "title": "Ключ словаря использует только часть полей. Как согласовать равенство и хеширование?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-hashable-equatable",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-hashable-equatable",
+        "title": "Какая связь между Hashable и Equatable"
+      },
+      "reference": {
+        "text": "Объясняет, что равные ключи обязаны иметь одинаковый хеш. Объясняет, почему одинаковые хеши ещё не означают равенства. Предсказывает нарушение поиска и выбирает стабильное представление ключа.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.collections.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Объясняет, что равные ключи обязаны иметь одинаковый хеш.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.collections.middle.application",
+          "version": "1.0.0",
+          "text": "Объясняет, почему одинаковые хеши ещё не означают равенства.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.collections.middle.probe",
+          "version": "1.0.0",
+          "text": "Предсказывает нарушение поиска и выбирает стабильное представление ключа.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.collections.middle.depth",
+          "version": "1.0.0",
+          "text": "Указывает затраты памяти и цену подготовки данных.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Что произойдёт с поиском, если после вставки ключа изменить поле, от которого зависит его хеш? Как бы ты сделал такой ключ стабильным?",
+      "followUps": [
+        "Что произойдёт с поиском, если после вставки ключа изменить поле, от которого зависит его хеш? Как бы ты сделал такой ключ стабильным?"
+      ],
+      "commonMistakes": [
+        "Утверждает гарантированное постоянное время хеш-поиска при любых ключах."
+      ],
+      "acceptedAlternatives": [
+        "Другая структура допустима с корректным объяснением сложности для данной нагрузки."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Два ключа Dictionary считаются равными, если у них совпадает только часть полей. Как согласовать реализацию == и hash(into:)? Что означает совпадение хешей?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.collections.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "collections",
+      "topic": "Коллекции и алгоритмы",
+      "subtopic": "collisions-search-complexity",
+      "title": "Хеш-таблица перестала быстро искать элементы после изменения ключей. Как исследовать деградацию и выбрать альтернативу?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-collisions-search-complexity",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-collisions-search-complexity",
+        "title": "Про коллизии и сложность поиска"
+      },
+      "reference": {
+        "text": "Объясняет влияние коллизий на стоимость разрешения совпадений. Различает ожидаемую и худшую сложность поиска. Сравнивает альтернативу на измеримой нагрузке и учитывает её память и гарантии.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.collections.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Объясняет влияние коллизий на стоимость разрешения совпадений.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.collections.senior.application",
+          "version": "1.0.0",
+          "text": "Различает ожидаемую и худшую сложность поиска.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.collections.senior.probe",
+          "version": "1.0.0",
+          "text": "Сравнивает альтернативу на измеримой нагрузке и учитывает её память и гарантии.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.collections.senior.depth",
+          "version": "1.0.0",
+          "text": "Указывает затраты памяти и цену подготовки данных.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "На какой реальной нагрузке сравнишь хеш-таблицу и альтернативу? Какие показатели времени и памяти повлияют на выбор?",
+      "followUps": [
+        "На какой реальной нагрузке сравнишь хеш-таблицу и альтернативу? Какие показатели времени и памяти повлияют на выбор?"
+      ],
+      "commonMistakes": [
+        "Утверждает гарантированное постоянное время хеш-поиска при любых ключах."
+      ],
+      "acceptedAlternatives": [
+        "Другая структура допустима с корректным объяснением сложности для данной нагрузки."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "После изменения реализации ключей поиск в хеш-таблице стал медленнее. Как проверить, связана ли задержка с коллизиями, и решить, стоит ли менять структуру данных?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.concurrency.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "concurrency",
+      "topic": "Конкурентность",
+      "subtopic": "async-await",
+      "title": "Как загрузить данные для экрана, продолжая обрабатывать ввод пользователя?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-async-await",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-async-await",
+        "title": "Async/await"
+      },
+      "reference": {
+        "text": "Выносит ожидание результата из блокирующего пути интерфейса. Обновляет состояние интерфейса с подходящей изоляцией. Различает точку приостановки и исполнение вычисления на конкретном исполнителе.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.concurrency.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Выносит ожидание результата из блокирующего пути интерфейса.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.concurrency.junior.application",
+          "version": "1.0.0",
+          "text": "Обновляет состояние интерфейса с подходящей изоляцией.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.concurrency.junior.probe",
+          "version": "1.0.0",
+          "text": "Различает точку приостановки и исполнение вычисления на конкретном исполнителе.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.concurrency.junior.depth",
+          "version": "1.0.0",
+          "text": "Описывает ограничения выбранной модели изоляции.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если внутри async-функции есть тяжёлое вычисление, достаточно ли самого async, чтобы оно не заблокировало интерфейс? Почему?",
+      "followUps": [
+        "Если внутри async-функции есть тяжёлое вычисление, достаточно ли самого async, чтобы оно не заблокировало интерфейс? Почему?"
+      ],
+      "commonMistakes": [
+        "Считает каждую асинхронную операцию атомарной целиком."
+      ],
+      "acceptedAlternatives": [
+        "Допустимы сериализация, изоляция actor или явный протокол состояний с разбором ожиданий."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Экран загружает данные из сети, а пользователь в это время продолжает нажимать кнопки или прокручивать список. Как организовать загрузку и обновить экран, когда данные придут?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.concurrency.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "concurrency",
+      "topic": "Конкурентность",
+      "subtopic": "cooperative-cancellation",
+      "title": "Пользователь закрывает экран во время длительной операции. Как закончить работу и обработать отмену?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-cooperative-cancellation",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-cooperative-cancellation",
+        "title": "Что такое кооперативная отмена задач в Swift Concurrency?"
+      },
+      "reference": {
+        "text": "Различает запрос отмены и фактическую остановку операции. Указывает точку проверки отмены и путь уборки ресурсов. Проверяет принадлежность результата текущей операции перед публикацией.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.concurrency.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Различает запрос отмены и фактическую остановку операции.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.concurrency.middle.application",
+          "version": "1.0.0",
+          "text": "Указывает точку проверки отмены и путь уборки ресурсов.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.concurrency.middle.probe",
+          "version": "1.0.0",
+          "text": "Проверяет принадлежность результата текущей операции перед публикацией.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.concurrency.middle.depth",
+          "version": "1.0.0",
+          "text": "Описывает ограничения выбранной модели изоляции.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если пользователь сразу снова откроет экран, как проверить, что результат старой операции не перезапишет данные новой?",
+      "followUps": [
+        "Если пользователь сразу снова откроет экран, как проверить, что результат старой операции не перезапишет данные новой?"
+      ],
+      "commonMistakes": [
+        "Считает каждую асинхронную операцию атомарной целиком."
+      ],
+      "acceptedAlternatives": [
+        "Допустимы сериализация, изоляция actor или явный протокол состояний с разбором ожиданий."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Пользователь закрывает экран, пока выполняется длительная операция. Как запросить отмену, где её проверить и что сделать с ресурсами и результатом операции?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.concurrency.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "concurrency",
+      "topic": "Конкурентность",
+      "subtopic": "actor-reentrancy",
+      "title": "Actor проверяет остаток, затем ждёт сеть и списывает средства. Сохранится ли инвариант и как его обеспечить?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-actor-reentrancy",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-actor-reentrancy",
+        "title": "Что такое реентерабельность (reentrancy) у акторов и какие проблемы она порождает?"
+      },
+      "reference": {
+        "text": "Показывает чередование двух вызовов вокруг await. Предлагает сохраняющее инвариант резервирование или повторную проверку. Разбирает откат или завершение резерва ровно один раз при отмене и повторе.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.concurrency.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Показывает чередование двух вызовов вокруг await.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.concurrency.senior.application",
+          "version": "1.0.0",
+          "text": "Предлагает сохраняющее инвариант резервирование или повторную проверку.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.concurrency.senior.probe",
+          "version": "1.0.0",
+          "text": "Разбирает откат или завершение резерва ровно один раз при отмене и повторе.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.concurrency.senior.depth",
+          "version": "1.0.0",
+          "text": "Описывает ограничения выбранной модели изоляции.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Допустим, приложение резервирует сумму перед запросом. Что произойдёт с резервом при отмене или повторе запроса? Как не обработать его дважды?",
+      "followUps": [
+        "Допустим, приложение резервирует сумму перед запросом. Что произойдёт с резервом при отмене или повторе запроса? Как не обработать его дважды?"
+      ],
+      "commonMistakes": [
+        "Считает каждую асинхронную операцию атомарной целиком."
+      ],
+      "acceptedAlternatives": [
+        "Допустимы сериализация, изоляция actor или явный протокол состояний с разбором ожиданий."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Актор проверяет, хватает ли денег на счёте, ждёт ответа сети через await, а затем списывает сумму. Два вызова могут начаться почти одновременно. Покажи, как они могут чередоваться, и объясни, как сохранить корректный остаток.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.platform.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "platform",
+      "topic": "Платформа и UI",
+      "subtopic": "vc-lifecycle",
+      "title": "Где настроить представление один раз и где обновлять его при повторном появлении?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-vc-lifecycle",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-vc-lifecycle",
+        "title": "Какие методы жизненного цикла UIViewController ты знаешь?"
+      },
+      "reference": {
+        "text": "Различает загрузку представления и повторные появления. Объясняет последствия повторной настройки для состояния или подписок. Называет наблюдаемую проверку на переходе туда и обратно.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.platform.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Различает загрузку представления и повторные появления.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.platform.junior.application",
+          "version": "1.0.0",
+          "text": "Объясняет последствия повторной настройки для состояния или подписок.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.platform.junior.probe",
+          "version": "1.0.0",
+          "text": "Называет наблюдаемую проверку на переходе туда и обратно.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.platform.junior.depth",
+          "version": "1.0.0",
+          "text": "Разделяет идентичность состояния и отображения.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как проверишь при уходе с экрана и возвращении на него, что данные обновились, а первоначальная настройка не повторилась?",
+      "followUps": [
+        "Как проверишь при уходе с экрана и возвращении на него, что данные обновились, а первоначальная настройка не повторилась?"
+      ],
+      "commonMistakes": [
+        "Отождествляет показ экрана с единственным созданием представления."
+      ],
+      "acceptedAlternatives": [
+        "Принимаются решения на UIKit или SwiftUI с проверяемым жизненным циклом."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "В UIKit экран появляется, пользователь уходит на другой экран и возвращается. Где один раз настроить представление, а где обновлять данные при каждом появлении? Почему это важно?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.platform.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "platform",
+      "topic": "Платформа и UI",
+      "subtopic": "table-and-collection-view",
+      "title": "Ячейку переиспользовали до загрузки изображения. Как исключить чужую картинку?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-table-and-collection-view",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-table-and-collection-view",
+        "title": "TableView и CollectionView"
+      },
+      "reference": {
+        "text": "Различает идентичность модели и экземпляр ячейки. Проверяет принадлежность результата актуальной модели перед отображением. Предлагает согласованный жизненный цикл запроса для разных подписчиков.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.platform.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Различает идентичность модели и экземпляр ячейки.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.platform.middle.application",
+          "version": "1.0.0",
+          "text": "Проверяет принадлежность результата актуальной модели перед отображением.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.platform.middle.probe",
+          "version": "1.0.0",
+          "text": "Предлагает согласованный жизненный цикл запроса для разных подписчиков.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.platform.middle.depth",
+          "version": "1.0.0",
+          "text": "Разделяет идентичность состояния и отображения.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если двум ячейкам нужна одна картинка одновременно, как организуешь запросы и что сделаешь, когда одной ячейке картинка больше не нужна?",
+      "followUps": [
+        "Если двум ячейкам нужна одна картинка одновременно, как организуешь запросы и что сделаешь, когда одной ячейке картинка больше не нужна?"
+      ],
+      "commonMistakes": [
+        "Отождествляет показ экрана с единственным созданием представления."
+      ],
+      "acceptedAlternatives": [
+        "Принимаются решения на UIKit или SwiftUI с проверяемым жизненным циклом."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Ячейка списка начала загружать картинку для записи A. Пользователь прокрутил список, и та же ячейка уже показывает запись B. Как сделать так, чтобы поздний ответ для A не появился в ячейке B?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.platform.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "platform",
+      "topic": "Платформа и UI",
+      "subtopic": "feed-lag-debugging",
+      "title": "Лента теряет кадры при прокрутке. Как определить причину и выбрать изменение?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-feed-lag-debugging",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-feed-lag-debugging",
+        "title": "Дано приложение с неизвестной кодовой базой. Доступ к коду у тебя есть. Ты впервые открываешь проект. Ты его билдишь, запускаешь и начинаешь скроллить. Приложение представляет из себя новостную ленту. Состоит из ячеек разной высоты. В ячейке может быть картинка, может не быть картинки, может быть текст динамической высоты разной. Ты им пользуешься и понимаешь, что оно жутко тормозит. С чего бы ты начал и как бы ты подошел к процессу дебага этого приложения?"
+      },
+      "reference": {
+        "text": "Локализует работу, которая превышает доступный бюджет кадра. Сопоставляет наблюдаемую задержку с измерениями на воспроизводимой прокрутке. Сравнивает распределение времени кадров на сопоставимом сценарии до и после изменения.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.platform.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Локализует работу, которая превышает доступный бюджет кадра.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.platform.senior.application",
+          "version": "1.0.0",
+          "text": "Сопоставляет наблюдаемую задержку с измерениями на воспроизводимой прокрутке.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.platform.senior.probe",
+          "version": "1.0.0",
+          "text": "Сравнивает распределение времени кадров на сопоставимом сценарии до и после изменения.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.platform.senior.depth",
+          "version": "1.0.0",
+          "text": "Разделяет идентичность состояния и отображения.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как сравнишь время кадров до и после исправления с разными наборами данных и на разных устройствах?",
+      "followUps": [
+        "Как сравнишь время кадров до и после исправления с разными наборами данных и на разных устройствах?"
+      ],
+      "commonMistakes": [
+        "Отождествляет показ экрана с единственным созданием представления."
+      ],
+      "acceptedAlternatives": [
+        "Принимаются решения на UIKit или SwiftUI с проверяемым жизненным циклом."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "На прокрутке ленты интерфейс заметно дёргается. Как воспроизвести просадки кадров, найти работу, которая задерживает их отрисовку, и выбрать, что изменить?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.network.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "network",
+      "topic": "Сеть и данные",
+      "subtopic": "url-vs-urlrequest",
+      "title": "Как отправить HTTP-запрос и определить, можно ли обработать полученные данные?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-url-vs-urlrequest",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-url-vs-urlrequest",
+        "title": "Что такое URL и URLRequest? В чём их отличие?"
+      },
+      "reference": {
+        "text": "Описывает настройку адреса и HTTP-метода. Проверяет ошибку транспорта и код ответа до декодирования. Отделяет ошибку декодирования от сетевой ошибки.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.network.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Описывает настройку адреса и HTTP-метода.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.network.junior.application",
+          "version": "1.0.0",
+          "text": "Проверяет ошибку транспорта и код ответа до декодирования.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.network.junior.probe",
+          "version": "1.0.0",
+          "text": "Отделяет ошибку декодирования от сетевой ошибки.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.network.junior.depth",
+          "version": "1.0.0",
+          "text": "Объясняет ограничения повторов или хранения ответа.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если сеть сработала и сервер ответил, но JSON не разобрался, как отличишь эту ошибку от сетевой и сообщишь о ней вызывающему коду?",
+      "followUps": [
+        "Если сеть сработала и сервер ответил, но JSON не разобрался, как отличишь эту ошибку от сетевой и сообщишь о ней вызывающему коду?"
+      ],
+      "commonMistakes": [
+        "Считает успешным ответ с любым HTTP-статусом."
+      ],
+      "acceptedAlternatives": [
+        "Корректный транспортный адаптер допустим вместо прямого вызова URLSession."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Приложение получает список записей по HTTP и читает ответ как JSON. Как собрать запрос и какие проверки сделать перед обработкой ответа?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.network.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "network",
+      "topic": "Сеть и данные",
+      "subtopic": "caching",
+      "title": "Когда можно показать закэшированный ответ, а когда его нужно перепроверить?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-caching",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-caching",
+        "title": "Как можем кешировать данные"
+      },
+      "reference": {
+        "text": "Учитывает свежесть или валидаторы ответа. Выбирает поведение при недоступности сети с учётом требований продукта. Изолирует часы или транспорт для воспроизводимой проверки.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.network.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Учитывает свежесть или валидаторы ответа.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.network.middle.application",
+          "version": "1.0.0",
+          "text": "Выбирает поведение при недоступности сети с учётом требований продукта.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.network.middle.probe",
+          "version": "1.0.0",
+          "text": "Изолирует часы или транспорт для воспроизводимой проверки.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.network.middle.depth",
+          "version": "1.0.0",
+          "text": "Объясняет ограничения повторов или хранения ответа.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как протестируешь переход от свежего сохранённого ответа к устаревшему, чтобы результат теста не зависел от текущего времени или реальной сети?",
+      "followUps": [
+        "Как протестируешь переход от свежего сохранённого ответа к устаревшему, чтобы результат теста не зависел от текущего времени или реальной сети?"
+      ],
+      "commonMistakes": [
+        "Считает успешным ответ с любым HTTP-статусом."
+      ],
+      "acceptedAlternatives": [
+        "Корректный транспортный адаптер допустим вместо прямого вызова URLSession."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "У приложения есть сохранённый ответ сервера. Когда его можно показать сразу, когда нужно запросить свежие данные и как действовать без интернета?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.network.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "network",
+      "topic": "Сеть и данные",
+      "subtopic": "network-layer",
+      "title": "Клиент повторил запрос после тайм-аута. Как обеспечить корректность записи и выяснить итог операции?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-network-layer",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-network-layer",
+        "title": "Что такое сетевой слой приложения и как его можно реализовать?"
+      },
+      "reference": {
+        "text": "Различает отсутствие ответа и отсутствие эффекта на сервере. Объясняет способ идентификации и дедупликации повторной записи. Определяет устойчивую идентичность операции и поведение при конфликте версий.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.network.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Различает отсутствие ответа и отсутствие эффекта на сервере.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.network.senior.application",
+          "version": "1.0.0",
+          "text": "Объясняет способ идентификации и дедупликации повторной записи.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.network.senior.probe",
+          "version": "1.0.0",
+          "text": "Определяет устойчивую идентичность операции и поведение при конфликте версий.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.network.senior.depth",
+          "version": "1.0.0",
+          "text": "Объясняет ограничения повторов или хранения ответа.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "После восстановления сети клиент отправляет накопленные изменения. Как отличишь повтор той же операции от новой и обработаешь конфликт версий?",
+      "followUps": [
+        "После восстановления сети клиент отправляет накопленные изменения. Как отличишь повтор той же операции от новой и обработаешь конфликт версий?"
+      ],
+      "commonMistakes": [
+        "Считает успешным ответ с любым HTTP-статусом."
+      ],
+      "acceptedAlternatives": [
+        "Корректный транспортный адаптер допустим вместо прямого вызова URLSession."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Клиент отправил запрос на изменение данных и не получил ответ до тайм-аута. Сервер мог уже сохранить изменение. Как безопасно повторить запрос и выяснить его результат?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.architecture.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "architecture",
+      "topic": "Архитектура",
+      "subtopic": "separating-logic",
+      "title": "Как разделить отрисовку, правила и получение данных на небольшом экране?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-separating-logic",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-separating-logic",
+        "title": "Как разделять логику в коде"
+      },
+      "reference": {
+        "text": "Выделяет хотя бы две ответственности с конкретными границами. Показывает, как одно изменение поведения затрагивает выделенную часть. Вызывает логику через изолируемый вход и наблюдаемый выход.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.architecture.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Выделяет хотя бы две ответственности с конкретными границами.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.architecture.junior.application",
+          "version": "1.0.0",
+          "text": "Показывает, как одно изменение поведения затрагивает выделенную часть.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.architecture.junior.probe",
+          "version": "1.0.0",
+          "text": "Вызывает логику через изолируемый вход и наблюдаемый выход.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.architecture.junior.depth",
+          "version": "1.0.0",
+          "text": "Называет стоимость выбранной границы для клиента.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как протестируешь само правило отдельно от экрана? Что передашь на вход и какой результат проверишь?",
+      "followUps": [
+        "Как протестируешь само правило отдельно от экрана? Что передашь на вход и какой результат проверишь?"
+      ],
+      "commonMistakes": [
+        "Подменяет объяснение архитектуры названием паттерна."
+      ],
+      "acceptedAlternatives": [
+        "Принимаются протокол, замыкание или явный объект зависимости с сопоставимыми контрактами."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Небольшой экран загружает данные, применяет к ним правило и показывает результат. Как разделишь эти обязанности? Покажи на примере, где изменишь код, если изменится правило.",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.architecture.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "architecture",
+      "topic": "Архитектура",
+      "subtopic": "dependency-injection",
+      "title": "Как построить небольшой модуль, чтобы заменить сеть локальным источником при тестировании?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-dependency-injection",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-dependency-injection",
+        "title": "Что такое Dependency Injection"
+      },
+      "reference": {
+        "text": "Выделяет границу источника данных в точке использования. Передаёт реализацию через явную зависимость. Привязывает сборку объекта и владение зависимостью к явной границе.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.architecture.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Выделяет границу источника данных в точке использования.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.architecture.middle.application",
+          "version": "1.0.0",
+          "text": "Передаёт реализацию через явную зависимость.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.architecture.middle.probe",
+          "version": "1.0.0",
+          "text": "Привязывает сборку объекта и владение зависимостью к явной границе.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.architecture.middle.depth",
+          "version": "1.0.0",
+          "text": "Называет стоимость выбранной границы для клиента.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "В какой части приложения создашь сетевой источник, кто будет им владеть и когда его нужно освободить?",
+      "followUps": [
+        "В какой части приложения создашь сетевой источник, кто будет им владеть и когда его нужно освободить?"
+      ],
+      "commonMistakes": [
+        "Подменяет объяснение архитектуры названием паттерна."
+      ],
+      "acceptedAlternatives": [
+        "Принимаются протокол, замыкание или явный объект зависимости с сопоставимыми контрактами."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Модуль в приложении получает данные из сети. В тесте этот же модуль должен читать их из локального источника. Как устроишь границу между модулем и источником и передашь нужную реализацию?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.architecture.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "architecture",
+      "topic": "Архитектура",
+      "subtopic": "architecture-selection",
+      "title": "Команда выделяет модуль из большого приложения. Как выбрать границы, провести миграцию и оценить её цену?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-architecture-selection",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-architecture-selection",
+        "title": "Какие критерии выбора архитектуры при разработке приложения или фичи?"
+      },
+      "reference": {
+        "text": "Называет контракты и направление зависимости между частями. Сравнивает альтернативы по стоимости изменений и сопровождения. Описывает поэтапный переход с наблюдаемым критерием успеха и обратимости.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.architecture.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Называет контракты и направление зависимости между частями.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.architecture.senior.application",
+          "version": "1.0.0",
+          "text": "Сравнивает альтернативы по стоимости изменений и сопровождения.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.architecture.senior.probe",
+          "version": "1.0.0",
+          "text": "Описывает поэтапный переход с наблюдаемым критерием успеха и обратимости.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.architecture.senior.depth",
+          "version": "1.0.0",
+          "text": "Называет стоимость выбранной границы для клиента.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как переведёшь одну реальную задачу на новую границу, проверишь пользу изменения и вернёшься к прежней схеме при необходимости?",
+      "followUps": [
+        "Как переведёшь одну реальную задачу на новую границу, проверишь пользу изменения и вернёшься к прежней схеме при необходимости?"
+      ],
+      "commonMistakes": [
+        "Подменяет объяснение архитектуры названием паттерна."
+      ],
+      "acceptedAlternatives": [
+        "Принимаются протокол, замыкание или явный объект зависимости с сопоставимыми контрактами."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Команда выделяет часть большого приложения в отдельный модуль. Как определить, за что он отвечает и от каких частей зависит? Как сравнить варианты разделения по усилиям на внедрение и сопровождение?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.reliability.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "reliability",
+      "topic": "Отладка и тестирование",
+      "subtopic": "unit-test-structure",
+      "title": "Как оформить воспроизводимый тест для ошибки на границе диапазона?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-unit-test-structure",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-unit-test-structure",
+        "title": "Назовите три основных блока unit-теста"
+      },
+      "reference": {
+        "text": "Определяет конкретный вход и ожидаемое поведение на границе. Показывает проверку, которая падает до исправления. Изолирует изменяемое состояние теста.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.reliability.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Определяет конкретный вход и ожидаемое поведение на границе.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.reliability.junior.application",
+          "version": "1.0.0",
+          "text": "Показывает проверку, которая падает до исправления.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.reliability.junior.probe",
+          "version": "1.0.0",
+          "text": "Изолирует изменяемое состояние теста.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.reliability.junior.depth",
+          "version": "1.0.0",
+          "text": "Выявляет ограничение или систематическую ошибку измерения.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как устроишь подготовку данных в тесте, чтобы он давал тот же результат независимо от порядка запуска соседних тестов?",
+      "followUps": [
+        "Как устроишь подготовку данных в тесте, чтобы он давал тот же результат независимо от порядка запуска соседних тестов?"
+      ],
+      "commonMistakes": [
+        "Меняет код до фиксации исходной ошибки или исходной метрики."
+      ],
+      "acceptedAlternatives": [
+        "Другой инструмент подходит, если наблюдение проверяет ту же гипотезу."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "После обновления функция стала отклонять значение на верхней границе допустимого диапазона. Как написать тест, который воспроизведёт ошибку до исправления и проверит правильный результат после?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.reliability.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "reliability",
+      "topic": "Отладка и тестирование",
+      "subtopic": "bug-investigation",
+      "title": "Сбой проявляется лишь у части пользователей. Как сузить причину и проверить исправление?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-bug-investigation",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-bug-investigation",
+        "title": "Что делать, если пришел баг (смотреть логи, аналитику, воспроизводить, дебажить)."
+      },
+      "reference": {
+        "text": "Получает воспроизводимый сценарий или проверяемую гипотезу по диагностическим данным. Предлагает контролируемое изменение и сравнение результатов. Отделяет корреляцию от проверяемого механизма сбоя.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.reliability.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Получает воспроизводимый сценарий или проверяемую гипотезу по диагностическим данным.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.reliability.middle.application",
+          "version": "1.0.0",
+          "text": "Предлагает контролируемое изменение и сравнение результатов.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.reliability.middle.probe",
+          "version": "1.0.0",
+          "text": "Отделяет корреляцию от проверяемого механизма сбоя.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.reliability.middle.depth",
+          "version": "1.0.0",
+          "text": "Выявляет ограничение или систематическую ошибку измерения.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "В отчётах о сбое часто встречается одно и то же событие. Как проверишь, вызывает ли оно сбой или просто часто происходит рядом с ним?",
+      "followUps": [
+        "В отчётах о сбое часто встречается одно и то же событие. Как проверишь, вызывает ли оно сбой или просто часто происходит рядом с ним?"
+      ],
+      "commonMistakes": [
+        "Меняет код до фиксации исходной ошибки или исходной метрики."
+      ],
+      "acceptedAlternatives": [
+        "Другой инструмент подходит, если наблюдение проверяет ту же гипотезу."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Приложение падает только у части пользователей. Какие данные соберёшь, как выдвинешь проверяемую версию причины и как проверишь, помогло ли исправление?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.reliability.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "reliability",
+      "topic": "Отладка и тестирование",
+      "subtopic": "optimize-launch-time",
+      "title": "Время старта выросло после релиза. Как локализовать затраты и проверить эффект оптимизации?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "core",
+      "bankId": "fucksobes-optimize-launch-time",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-optimize-launch-time",
+        "title": "Как вы оптимизируете время запуска программы?"
+      },
+      "reference": {
+        "text": "Измеряет сопоставимые типы запуска до изменения. Локализует задержку на критическом пути и связывает её с механизмом. Сравнивает хвост распределения и определяет допустимый компромисс на реальных устройствах.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.reliability.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Измеряет сопоставимые типы запуска до изменения.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.reliability.senior.application",
+          "version": "1.0.0",
+          "text": "Локализует задержку на критическом пути и связывает её с механизмом.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.reliability.senior.probe",
+          "version": "1.0.0",
+          "text": "Сравнивает хвост распределения и определяет допустимый компромисс на реальных устройствах.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.reliability.senior.depth",
+          "version": "1.0.0",
+          "text": "Выявляет ограничение или систематическую ошибку измерения.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "После исправления типичный запуск стал быстрее, но самые медленные запуски замедлились. Как решишь, подходит ли такой результат для выпуска?",
+      "followUps": [
+        "После исправления типичный запуск стал быстрее, но самые медленные запуски замедлились. Как решишь, подходит ли такой результат для выпуска?"
+      ],
+      "commonMistakes": [
+        "Меняет код до фиксации исходной ошибки или исходной метрики."
+      ],
+      "acceptedAlternatives": [
+        "Другой инструмент подходит, если наблюдение проверяет ту же гипотезу."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "После релиза приложение стало дольше запускаться. Как сравнить запуски на одинаковых условиях, найти задержку на пути до первого экрана и проверить эффект оптимизации?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.core-data.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "core-data",
+      "topic": "Core Data",
+      "subtopic": "core-data-what",
+      "title": "Как связаны модель, контекст и сохранение в Core Data?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "claimed",
+      "bankId": "fucksobes-core-data-what",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-core-data-what",
+        "title": "Что такое Core Data? Когда и для чего её используют?"
+      },
+      "reference": {
+        "text": "Различает описание сущности и экземпляр управляемого объекта. Объясняет назначение контекста и сохранения изменений. Различает перенос изменений в родительский контекст и сохранение в хранилище.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.core-data.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Различает описание сущности и экземпляр управляемого объекта.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.core-data.junior.application",
+          "version": "1.0.0",
+          "text": "Объясняет назначение контекста и сохранения изменений.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.core-data.junior.probe",
+          "version": "1.0.0",
+          "text": "Различает перенос изменений в родительский контекст и сохранение в хранилище.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.core-data.junior.depth",
+          "version": "1.0.0",
+          "text": "Называет конкретный отказ и проверку восстановления.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Что происходит при сохранении дочернего контекста? Как понять, дошли ли изменения до постоянного хранилища?",
+      "followUps": [
+        "Что происходит при сохранении дочернего контекста? Как понять, дошли ли изменения до постоянного хранилища?"
+      ],
+      "commonMistakes": [
+        "Передаёт экземпляр NSManagedObject между очередями без смены контекста."
+      ],
+      "acceptedAlternatives": [
+        "Подходит любой согласованный стек контейнеров и контекстов Core Data."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Данные об одной записи хранятся через Core Data. Где описана её структура, где живёт объект, с которым работает код, и в какой момент изменения сохраняются?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.core-data.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "core-data",
+      "topic": "Core Data",
+      "subtopic": "core-data-thread-safety",
+      "title": "Как передать объект из фоновой загрузки на экран?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "claimed",
+      "bankId": "fucksobes-core-data-thread-safety",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-core-data-thread-safety",
+        "title": "Гарантирует ли CoreData потокобезопасность?"
+      },
+      "reference": {
+        "text": "Соблюдает принадлежность управляемых объектов контексту и его очереди. Передаёт идентификатор и получает объект в нужном контексте. Учитывает доступность постоянного идентификатора и видимость изменений.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.core-data.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Соблюдает принадлежность управляемых объектов контексту и его очереди.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.core-data.middle.application",
+          "version": "1.0.0",
+          "text": "Передаёт идентификатор и получает объект в нужном контексте.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.core-data.middle.probe",
+          "version": "1.0.0",
+          "text": "Учитывает доступность постоянного идентификатора и видимость изменений.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.core-data.middle.depth",
+          "version": "1.0.0",
+          "text": "Называет конкретный отказ и проверку восстановления.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если фоновый контекст только создал запись и ещё не сохранил её, как это повлияет на идентификатор и на то, что увидит экран?",
+      "followUps": [
+        "Если фоновый контекст только создал запись и ещё не сохранил её, как это повлияет на идентификатор и на то, что увидит экран?"
+      ],
+      "commonMistakes": [
+        "Передаёт экземпляр NSManagedObject между очередями без смены контекста."
+      ],
+      "acceptedAlternatives": [
+        "Подходит любой согласованный стек контейнеров и контекстов Core Data."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Фоновая загрузка создаёт или обновляет запись Core Data. Как передать эту запись на экран, который работает со своим контекстом?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.core-data.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "core-data",
+      "topic": "Core Data",
+      "subtopic": "data-migration",
+      "title": "Меняется модель хранилища у уже установленных приложений. Как спланировать безопасную миграцию?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "claimed",
+      "bankId": "fucksobes-data-migration",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-data-migration",
+        "title": "Что такое миграция базы данных?"
+      },
+      "reference": {
+        "text": "Определяет версии источника и назначения и возможность лёгкой миграции. Проверяет миграцию на реальных по структуре старых данных. Предлагает восстановимый переход с контролем целостности и сохранности данных.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.core-data.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Определяет версии источника и назначения и возможность лёгкой миграции.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.core-data.senior.application",
+          "version": "1.0.0",
+          "text": "Проверяет миграцию на реальных по структуре старых данных.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.core-data.senior.probe",
+          "version": "1.0.0",
+          "text": "Предлагает восстановимый переход с контролем целостности и сохранности данных.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.core-data.senior.depth",
+          "version": "1.0.0",
+          "text": "Называет конкретный отказ и проверку восстановления.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как сохранишь данные и дашь приложению восстановиться, если миграцию прервали или встретилась неподдерживаемая версия базы?",
+      "followUps": [
+        "Как сохранишь данные и дашь приложению восстановиться, если миграцию прервали или встретилась неподдерживаемая версия базы?"
+      ],
+      "commonMistakes": [
+        "Передаёт экземпляр NSManagedObject между очередями без смены контекста."
+      ],
+      "acceptedAlternatives": [
+        "Подходит любой согласованный стек контейнеров и контекстов Core Data."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Новая версия приложения меняет модель Core Data. На устройствах уже есть базы прежних версий. Как определить, какие миграции нужны, и проверить их на данных, похожих на пользовательские?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.fastlane.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "fastlane",
+      "topic": "Fastlane",
+      "subtopic": "ci-cd",
+      "title": "Что нужно передать автоматизации, чтобы собрать тестовый архив iOS?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "optional",
+      "bankId": "fucksobes-ci-cd",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-ci-cd",
+        "title": "Расскажи про CI/CD (зачем нужен, какие инструменты есть)"
+      },
+      "reference": {
+        "text": "Описывает назначение lane и запускаемых шагов. Различает сборку артефакта и его публикацию. Связывает код завершения стадии с итогом запуска.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.fastlane.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Описывает назначение lane и запускаемых шагов.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.fastlane.junior.application",
+          "version": "1.0.0",
+          "text": "Различает сборку артефакта и его публикацию.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.fastlane.junior.probe",
+          "version": "1.0.0",
+          "text": "Связывает код завершения стадии с итогом запуска.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.fastlane.junior.depth",
+          "version": "1.0.0",
+          "text": "Определяет проверку корректности полученного артефакта.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как автоматический запуск сборки узнает о её сбое и сообщит, на каком этапе он произошёл?",
+      "followUps": [
+        "Как автоматический запуск сборки узнает о её сбое и сообщит, на каком этапе он произошёл?"
+      ],
+      "commonMistakes": [
+        "Принимает наличие сборки за доказательство успешного релиза."
+      ],
+      "acceptedAlternatives": [
+        "Принимается lane из встроенных действий или вызов xcodebuild из Fastfile."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Нужно собрать архив iOS-приложения для тестирования с помощью Fastlane. Что укажешь в настройках, какие шаги опишешь и что должно получиться на выходе?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.fastlane.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "fastlane",
+      "topic": "Fastlane",
+      "subtopic": "provisioning-profile",
+      "title": "Как настроить подпись сборки в CI при помощи Fastlane?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "optional",
+      "bankId": "fucksobes-provisioning-profile",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-provisioning-profile",
+        "title": "Что такое provisioning profile?"
+      },
+      "reference": {
+        "text": "Объясняет соответствие идентификатора приложения, сертификата и профиля. Ограничивает доступ к материалам подписи на CI. Предлагает проверяемую процедуру обновления и проверки подписи.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.fastlane.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Объясняет соответствие идентификатора приложения, сертификата и профиля.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.fastlane.middle.application",
+          "version": "1.0.0",
+          "text": "Ограничивает доступ к материалам подписи на CI.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.fastlane.middle.probe",
+          "version": "1.0.0",
+          "text": "Предлагает проверяемую процедуру обновления и проверки подписи.",
+          "required": false,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.fastlane.middle.depth",
+          "version": "1.0.0",
+          "text": "Определяет проверку корректности полученного артефакта.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как обновишь истёкший профиль подписи и проверишь, что следующая сборка использует новый профиль?",
+      "followUps": [
+        "Как обновишь истёкший профиль подписи и проверишь, что следующая сборка использует новый профиль?"
+      ],
+      "commonMistakes": [
+        "Принимает наличие сборки за доказательство успешного релиза."
+      ],
+      "acceptedAlternatives": [
+        "Принимается lane из встроенных действий или вызов xcodebuild из Fastfile."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "CI собирает и подписывает iOS-приложение через Fastlane. Какие данные и материалы для подписи нужны? Как проверишь, что они относятся именно к этому приложению и доступны только нужным сборкам?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.fastlane.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "fastlane",
+      "topic": "Fastlane",
+      "subtopic": "distribute-build",
+      "title": "Две параллельные сборки Fastlane готовят релиз. Как исключить путаницу при публикации?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "optional",
+      "bankId": "fucksobes-distribute-build",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-distribute-build",
+        "title": "Как распространить билд в App Store Connect и TestFlight?"
+      },
+      "reference": {
+        "text": "Связывает публикуемый артефакт с ревизией и номером сборки. Устраняет конкуренцию за идентификатор релиза и права публикации. Проверяет состояние уже загруженного артефакта перед повторной публикацией.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.fastlane.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Связывает публикуемый артефакт с ревизией и номером сборки.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.fastlane.senior.application",
+          "version": "1.0.0",
+          "text": "Устраняет конкуренцию за идентификатор релиза и права публикации.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.fastlane.senior.probe",
+          "version": "1.0.0",
+          "text": "Проверяет состояние уже загруженного артефакта перед повторной публикацией.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.fastlane.senior.depth",
+          "version": "1.0.0",
+          "text": "Определяет проверку корректности полученного артефакта.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Если архив уже загружен, но запуск прервался до публикации, как выяснишь его состояние и продолжишь выпуск без повторной загрузки?",
+      "followUps": [
+        "Если архив уже загружен, но запуск прервался до публикации, как выяснишь его состояние и продолжишь выпуск без повторной загрузки?"
+      ],
+      "commonMistakes": [
+        "Принимает наличие сборки за доказательство успешного релиза."
+      ],
+      "acceptedAlternatives": [
+        "Принимается lane из встроенных действий или вызов xcodebuild из Fastfile."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Две сборки Fastlane одновременно готовят релиз одного приложения. Как связать опубликованный архив с нужной версией кода и номером сборки и предотвратить конфликт публикаций?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.practice.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "practice",
+      "topic": "Практический код",
+      "subtopic": "9fdf3ac5-dccf-4ee2-9edc-25650f9cca67",
+      "title": "Реализуй на Swift кэш строк с записью по ключу и чтением необязательного значения.",
+      "body": "Реализуй на Swift кэш строк с записью по ключу и чтением необязательного значения.",
+      "kind": "live",
+      "type": "live",
+      "scope": "core",
+      "bankId": "9fdf3ac5-dccf-4ee2-9edc-25650f9cca67",
+      "source": {
+        "name": "sobes.tech",
+        "id": "9fdf3ac5-dccf-4ee2-9edc-25650f9cca67",
+        "title": "Написать in-memory кэш с интерфейсом Set/Get"
+      },
+      "reference": {
+        "text": "Корректно различает отсутствующий ключ и сохранённую пустую строку. Повторная запись заменяет значение и не затрагивает остальные ключи. Предлагает граничные тесты и объясняет ожидаемую сложность поиска.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.practice.junior.mechanism",
+          "version": "1.0.0",
+          "text": "Корректно различает отсутствующий ключ и сохранённую пустую строку.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.junior.application",
+          "version": "1.0.0",
+          "text": "Повторная запись заменяет значение и не затрагивает остальные ключи.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.junior.probe",
+          "version": "1.0.0",
+          "text": "Предлагает граничные тесты и объясняет ожидаемую сложность поиска.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.practice.junior.depth",
+          "version": "1.0.0",
+          "text": "Обосновывает цену реализации по времени и памяти.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Какими тестами проверишь чтение отсутствующего ключа, сохранённой пустой строки и повторную запись? От чего зависит время поиска?",
+      "followUps": [
+        "Какими тестами проверишь чтение отсутствующего ключа, сохранённой пустой строки и повторную запись? От чего зависит время поиска?"
+      ],
+      "commonMistakes": [
+        "Принимает успешный единичный пример за покрытие границ задачи."
+      ],
+      "acceptedAlternatives": [
+        "Любая реализация с теми же наблюдаемыми гарантиями допустима при доказательстве поведения."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "similarBankId": "13a3abf5-a084-47c5-a310-6505eec7e24b",
+      "candidatePrompt": {
+        "title": "Реализуй кэш строк на Swift",
+        "body": "Сделай две операции: сохранить строку по ключу и прочитать строку по ключу. Чтение должно возвращать String?: ключ может отсутствовать, а сохранённая строка может быть пустой. Повторная запись по тому же ключу заменяет его значение. Покажи реализацию."
+      }
+    },
+    {
+      "id": "ios.practice.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "practice",
+      "topic": "Практический код",
+      "subtopic": "d8134ac7-a9aa-4739-817f-24c7a6cfd45e",
+      "title": "Напиши тесты generic-кэша для записи, удаления и асинхронного чтения. Покажи, как тест узнаёт о завершении.",
+      "body": "Напиши тесты generic-кэша для записи, удаления и асинхронного чтения. Покажи, как тест узнаёт о завершении.",
+      "kind": "live",
+      "type": "live",
+      "scope": "core",
+      "bankId": "d8134ac7-a9aa-4739-817f-24c7a6cfd45e",
+      "source": {
+        "name": "sobes.tech",
+        "id": "d8134ac7-a9aa-4739-817f-24c7a6cfd45e",
+        "title": "Что проверить тестами у generic-кэша"
+      },
+      "reference": {
+        "text": "Проверяет значения после записи и удаления раздельными наблюдаемыми утверждениями. Дожидается ответа без произвольного ожидания и проверяет значение в callback. Предлагает ограничение ожидания и проверку кратности вызовов.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.practice.middle.mechanism",
+          "version": "1.0.0",
+          "text": "Проверяет значения после записи и удаления раздельными наблюдаемыми утверждениями.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.middle.application",
+          "version": "1.0.0",
+          "text": "Дожидается ответа без произвольного ожидания и проверяет значение в callback.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.middle.probe",
+          "version": "1.0.0",
+          "text": "Предлагает ограничение ожидания и проверку кратности вызовов.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.practice.middle.depth",
+          "version": "1.0.0",
+          "text": "Обосновывает цену реализации по времени и памяти.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Как тест заметит, что обработчик чтения вызвали дважды или не вызвали вовсе?",
+      "followUps": [
+        "Как тест заметит, что обработчик чтения вызвали дважды или не вызвали вовсе?"
+      ],
+      "commonMistakes": [
+        "Принимает успешный единичный пример за покрытие границ задачи."
+      ],
+      "acceptedAlternatives": [
+        "Любая реализация с теми же наблюдаемыми гарантиями допустима при доказательстве поведения."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "similarBankId": "dd2712f9-5152-4601-845a-6b5f8079ccc7",
+      "candidatePrompt": {
+        "title": "Напиши тесты кэша с асинхронным чтением",
+        "body": "Представь обобщённый кэш с тремя операциями: записать значение по ключу, удалить запись и прочитать значение асинхронно через обработчик завершения. Напиши тесты на Swift для записи, удаления и асинхронного чтения. Покажи, как тест дожидается ответа и проверяет полученное значение."
+      }
+    },
+    {
+      "id": "ios.practice.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "practice",
+      "topic": "Практический код",
+      "subtopic": "9a226e57-3688-4bd5-9230-da35ee0b191b",
+      "title": "Спроектируй потокобезопасный generic-кэш с синхронным чтением, записью и асинхронным callback. Покажи реализацию и оцени конкуренцию.",
+      "body": "Спроектируй потокобезопасный generic-кэш с синхронным чтением, записью и асинхронным callback. Покажи реализацию и оцени конкуренцию.",
+      "kind": "live",
+      "type": "live",
+      "scope": "core",
+      "bankId": "9a226e57-3688-4bd5-9230-da35ee0b191b",
+      "source": {
+        "name": "sobes.tech",
+        "id": "9a226e57-3688-4bd5-9230-da35ee0b191b",
+        "title": "Потокобезопасность generic-кэша"
+      },
+      "reference": {
+        "text": "Синхронизирует все обращения к разделяемому хранилищу и объясняет порядок чтений и записей. Вызывает внешний код за пределами критической секции или доказывает безопасность выбранной альтернативы. Разбирает повторный вход и предлагает воспроизводимую проверку на зависание или потерю записи.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.practice.senior.mechanism",
+          "version": "1.0.0",
+          "text": "Синхронизирует все обращения к разделяемому хранилищу и объясняет порядок чтений и записей.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.senior.application",
+          "version": "1.0.0",
+          "text": "Вызывает внешний код за пределами критической секции или доказывает безопасность выбранной альтернативы.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.senior.probe",
+          "version": "1.0.0",
+          "text": "Разбирает повторный вход и предлагает воспроизводимую проверку на зависание или потерю записи.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        },
+        {
+          "id": "ios.practice.senior.depth",
+          "version": "1.0.0",
+          "text": "Обосновывает цену реализации по времени и памяти.",
+          "required": false,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        }
+      ],
+      "followup": "Что произойдёт, если обработчик чтения сразу вызовет запись в тот же кэш? Как проверишь, что запись не потеряется и вызов не зависнет?",
+      "followUps": [
+        "Что произойдёт, если обработчик чтения сразу вызовет запись в тот же кэш? Как проверишь, что запись не потеряется и вызов не зависнет?"
+      ],
+      "commonMistakes": [
+        "Принимает успешный единичный пример за покрытие границ задачи."
+      ],
+      "acceptedAlternatives": [
+        "Любая реализация с теми же наблюдаемыми гарантиями допустима при доказательстве поведения."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "similarBankId": "539764f2-a8cc-4c0f-8160-ed0266f66b57",
+      "candidatePrompt": {
+        "title": "Реализуй кэш для одновременного доступа",
+        "body": "На Swift реализуй обобщённый кэш, к которому одновременно обращаются несколько задач. Нужны запись, синхронное чтение и асинхронное чтение с обработчиком завершения. Покажи реализацию и объясни, как упорядочены чтения и записи при одновременных вызовах."
+      }
+    },
+    {
+      "id": "ios.swiftui.junior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Junior",
+      "topicId": "swiftui",
+      "topic": "SwiftUI",
+      "subtopic": "state",
+      "title": "Экран показывает счётчик. Где хранить локальное состояние и когда обновится отображение?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "claimed",
+      "bankId": "fucksobes-swiftui-ui-update",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-swiftui-ui-update",
+        "title": "Как происходит обновление UI в SwiftUI"
+      },
+      "reference": {
+        "text": "Объясняет, что значение State хранится SwiftUI для конкретной идентичности представления. Различает локальное состояние и передачу доступа к состоянию, которым владеет родитель. Объясняет, как Binding читает и изменяет состояние владельца без второго источника истины.",
+        "url": "https://developer.apple.com/documentation/swiftui/state",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.swiftui.junior.state",
+          "version": "1.0.0",
+          "text": "Объясняет, что значение State хранится SwiftUI для конкретной идентичности представления.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.swiftui.junior.ownership",
+          "version": "1.0.0",
+          "text": "Различает локальное состояние и передачу доступа к состоянию, которым владеет родитель.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.swiftui.junior.binding",
+          "version": "1.0.0",
+          "text": "Объясняет, как Binding читает и изменяет состояние владельца без второго источника истины.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        }
+      ],
+      "followup": "Если значение счётчика хранится у родительского экрана, как дочерний экран сможет читать и изменять то же значение?",
+      "followUps": [
+        "Если значение счётчика хранится у родительского экрана, как дочерний экран сможет читать и изменять то же значение?"
+      ],
+      "commonMistakes": [
+        "Приравнивает повторное вычисление body к смене идентичности представления."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное решение с явным владельцем состояния и проверяемым условием."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "В SwiftUI экран показывает счётчик с кнопкой увеличения. Где хранить значение счётчика, если оно нужно только этому экрану, и когда SwiftUI обновит отображение?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.swiftui.middle",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "swiftui",
+      "topic": "SwiftUI",
+      "subtopic": "identity",
+      "title": "В SwiftUI состояние строки списка переехало к другой модели после перестановки. Как проверить идентичность?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "claimed",
+      "bankId": "fucksobes-how-views-work",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-how-views-work",
+        "title": "Как view работают в SwiftUI?"
+      },
+      "reference": {
+        "text": "Связывает сохранение локального состояния с идентичностью строки между обновлениями. Использует устойчивый уникальный идентификатор модели, а не изменяющуюся позицию. Описывает, как протестировать перестановку и удаление с сохранением состояния оставшихся строк.",
+        "url": "https://developer.apple.com/documentation/swiftui/view/id(_:)",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.swiftui.middle.lifetime",
+          "version": "1.0.0",
+          "text": "Связывает сохранение локального состояния с идентичностью строки между обновлениями.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.swiftui.middle.identity",
+          "version": "1.0.0",
+          "text": "Использует устойчивый уникальный идентификатор модели, а не изменяющуюся позицию.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.swiftui.middle.reorder",
+          "version": "1.0.0",
+          "text": "Описывает, как протестировать перестановку и удаление с сохранением состояния оставшихся строк.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        }
+      ],
+      "followup": "Почему позиция в массиве может не подойти как идентификатор? Как проверишь перемещение и удаление строки с сохранением состояния остальных?",
+      "followUps": [
+        "Почему позиция в массиве может не подойти как идентификатор? Как проверишь перемещение и удаление строки с сохранением состояния остальных?"
+      ],
+      "commonMistakes": [
+        "Приравнивает повторное вычисление body к смене идентичности представления."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное решение с явным владельцем состояния и проверяемым условием."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "Каждая строка списка SwiftUI хранит своё состояние. После перестановки элементов состояние одной строки оказалось у другой записи. Почему это могло произойти и по какому признаку SwiftUI должен различать строки?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.swiftui.senior",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "swiftui",
+      "topic": "SwiftUI",
+      "subtopic": "async-work",
+      "title": "В SwiftUI при быстрой смене фильтра экран иногда показывает ответ для прошлого фильтра. Как устроишь загрузку?",
+      "body": "",
+      "kind": "theory",
+      "type": "theory",
+      "scope": "claimed",
+      "bankId": "fucksobes-swiftui-ui-update",
+      "source": {
+        "name": "fucksobes",
+        "id": "fucksobes-swiftui-ui-update",
+        "title": "Как происходит обновление UI в SwiftUI"
+      },
+      "reference": {
+        "text": "Привязывает работу к жизненному циклу представления и изменению фильтра через task(id:) или эквивалент. Различает запрос отмены и фактическую остановку старой операции. Защищает запись результата, проверяя актуальный фильтр или поколение запроса, и описывает тест с ответами в обратном порядке.",
+        "url": "https://developer.apple.com/tutorials/instruments/executing-work-asynchronously",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.swiftui.senior.lifetime",
+          "version": "1.0.0",
+          "text": "Привязывает работу к жизненному циклу представления и изменению фильтра через task(id:) или эквивалент.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.swiftui.senior.cancellation",
+          "version": "1.0.0",
+          "text": "Различает запрос отмены и фактическую остановку старой операции.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.swiftui.senior.stale-result",
+          "version": "1.0.0",
+          "text": "Защищает запись результата, проверяя актуальный фильтр или поколение запроса, и описывает тест с ответами в обратном порядке.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        }
+      ],
+      "followup": "Что защитит экран, если старая операция вернёт данные после отмены? Как проверишь это тестом, в котором ответы приходят в обратном порядке?",
+      "followUps": [
+        "Что защитит экран, если старая операция вернёт данные после отмены? Как проверишь это тестом, в котором ответы приходят в обратном порядке?"
+      ],
+      "commonMistakes": [
+        "Приравнивает повторное вычисление body к смене идентичности представления."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное решение с явным владельцем состояния и проверяемым условием."
+      ],
+      "files": [],
+      "environment": [],
+      "technical": true,
+      "candidatePrompt": {
+        "title": "При быстрой смене фильтра экран SwiftUI иногда показывает данные для предыдущего фильтра. Как привязать загрузку к появлению экрана и выбранному фильтру и что делать с предыдущей операцией?",
+        "body": ""
+      }
+    },
+    {
+      "id": "ios.practice.code-review",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Senior",
+      "topicId": "code-review",
+      "topic": "Код-ревью",
+      "subtopic": "ios-cancellation-status-overwrite",
+      "title": "Проведи код-ревью загрузки статуса. Покажи, при каком порядке событий появляется неверный результат.",
+      "body": "Короткий экран запускает асинхронную загрузку статуса по идентификатору и сохраняет итоговую строку в модели. После недавнего упрощения отмена предыдущей задачи больше не защищает экран от позднего результата старого запроса.",
+      "kind": "review",
+      "type": "review",
+      "scope": "optional",
+      "bankId": "ios-cancellation-status-overwrite",
+      "source": {
+        "name": "Банк easy-sobes",
+        "id": "ios-cancellation-status-overwrite",
+        "title": "Статус запроса иногда перезаписывается неактуальным результатом",
+        "url": "https://sobes.tech/code-trainer/ios-cancellation-status-overwrite"
+      },
+      "reference": {
+        "text": "Находит место записи устаревшего результата и объясняет, почему одного запроса отмены недостаточно. Предлагает защиту записи для актуального запроса и указывает, где она применяется. Описывает управляемый порядок выдачи ответов в тесте и конкретное ожидаемое состояние.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.practice.code-review.condition",
+          "version": "1.0.0",
+          "text": "Находит место записи устаревшего результата и объясняет, почему одного запроса отмены недостаточно.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.code-review.resolution",
+          "version": "1.0.0",
+          "text": "Предлагает защиту записи для актуального запроса и указывает, где она применяется.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.code-review.verification",
+          "version": "1.0.0",
+          "text": "Описывает управляемый порядок выдачи ответов в тесте и конкретное ожидаемое состояние.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        }
+      ],
+      "followup": "Как в тесте заставишь ответ для запроса A прийти после ответа для B? Какой статус должен остаться на экране?",
+      "followUps": [
+        "Как в тесте заставишь ответ для запроса A прийти после ответа для B? Какой статус должен остаться на экране?"
+      ],
+      "commonMistakes": [
+        "Полагается на задержки по времени вместо проверки конкретного порядка событий."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное решение с проверяемым порядком событий и тем же результатом."
+      ],
+      "files": [
+        {
+          "name": "Sources/main.swift",
+          "lines": [
+            {
+              "num": 1,
+              "kind": "context",
+              "code": "import Foundation"
+            },
+            {
+              "num": 2,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 3,
+              "kind": "context",
+              "code": "actor MockStatusService {"
+            },
+            {
+              "num": 4,
+              "kind": "context",
+              "code": "func fetch(id: String) async -> String {"
+            },
+            {
+              "num": 5,
+              "kind": "context",
+              "code": "if id == \"A\" {"
+            },
+            {
+              "num": 6,
+              "kind": "context",
+              "code": "await Task.yield()"
+            },
+            {
+              "num": 7,
+              "kind": "context",
+              "code": "return \"old-A\""
+            },
+            {
+              "num": 8,
+              "kind": "context",
+              "code": "} else {"
+            },
+            {
+              "num": 9,
+              "kind": "context",
+              "code": "return \"new-B\""
+            },
+            {
+              "num": 10,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 11,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 12,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 13,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 14,
+              "kind": "context",
+              "code": "@MainActor"
+            },
+            {
+              "num": 15,
+              "kind": "context",
+              "code": "final class ScreenModel {"
+            },
+            {
+              "num": 16,
+              "kind": "context",
+              "code": "private let service: MockStatusService"
+            },
+            {
+              "num": 17,
+              "kind": "context",
+              "code": "private var task: Task<Void, Never>?"
+            },
+            {
+              "num": 18,
+              "kind": "context",
+              "code": "private(set) var statusText = \"idle\""
+            },
+            {
+              "num": 19,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 20,
+              "kind": "context",
+              "code": "init(service: MockStatusService) {"
+            },
+            {
+              "num": 21,
+              "kind": "context",
+              "code": "self.service = service"
+            },
+            {
+              "num": 22,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 23,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 24,
+              "kind": "context",
+              "code": "func load(id: String) {"
+            },
+            {
+              "num": 25,
+              "kind": "context",
+              "code": "task?.cancel()"
+            },
+            {
+              "num": 26,
+              "kind": "context",
+              "code": "task = Task {"
+            },
+            {
+              "num": 27,
+              "kind": "context",
+              "code": "let value = await service.fetch(id: id)"
+            },
+            {
+              "num": 28,
+              "kind": "context",
+              "code": "statusText = value"
+            },
+            {
+              "num": 29,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 30,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 31,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 32,
+              "kind": "context",
+              "code": "func waitForCurrentTask() async {"
+            },
+            {
+              "num": 33,
+              "kind": "context",
+              "code": "await task?.value"
+            },
+            {
+              "num": 34,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 35,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 36,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 37,
+              "kind": "context",
+              "code": "@main"
+            },
+            {
+              "num": 38,
+              "kind": "context",
+              "code": "struct App {"
+            },
+            {
+              "num": 39,
+              "kind": "context",
+              "code": "static func main() async {"
+            },
+            {
+              "num": 40,
+              "kind": "context",
+              "code": "let service = MockStatusService()"
+            },
+            {
+              "num": 41,
+              "kind": "context",
+              "code": "let model = await ScreenModel(service: service)"
+            },
+            {
+              "num": 42,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 43,
+              "kind": "context",
+              "code": "await model.load(id: \"A\")"
+            },
+            {
+              "num": 44,
+              "kind": "context",
+              "code": "await model.load(id: \"B\")"
+            },
+            {
+              "num": 45,
+              "kind": "context",
+              "code": "await Task.yield()"
+            },
+            {
+              "num": 46,
+              "kind": "context",
+              "code": "await model.waitForCurrentTask()"
+            },
+            {
+              "num": 47,
+              "kind": "context",
+              "code": "await Task.yield()"
+            },
+            {
+              "num": 48,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 49,
+              "kind": "context",
+              "code": "let final = await model.statusText"
+            },
+            {
+              "num": 50,
+              "kind": "context",
+              "code": "print(\"final:\\(final)\")"
+            },
+            {
+              "num": 51,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 52,
+              "kind": "context",
+              "code": "}"
+            }
+          ]
+        }
+      ],
+      "environment": [
+        "Swift 6",
+        "Swift language mode: `swift-6`",
+        "Execution mode: консольная программа, без SwiftUI и UIKit",
+        "Concurrency: `@MainActor` для модели экрана, `Task` для активной загрузки",
+        "Платформа: достаточно Swift Foundation",
+        "Команда запуска: `swift run` или эквивалентная сборка исполняемого Swift-пакета"
+      ],
+      "technical": true,
+      "similarBankId": "ios-search-header-suggestions",
+      "similarKind": "review",
+      "candidatePrompt": {
+        "title": "Разбери ошибку при загрузке статуса",
+        "body": "Экран асинхронно загружает статус выбранной записи. Иногда пользователь уже выбрал B, а экран снова показывает статус A. Посмотри приложенный файл: назови место записи неверного статуса, приведи порядок событий, при котором это происходит, и предложи исправление."
+      }
+    },
+    {
+      "id": "ios.practice.debugging",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "debugging",
+      "topic": "Отладка",
+      "subtopic": "ios-feed-row-state-mismatch",
+      "title": "Воспроизведи сбой при переиспользовании строки и предложи способ найти источник неверного состояния.",
+      "body": "Небольшой экран ленты показывает сводку для выбранной записи и должен пересчитывать её при смене элемента строки.",
+      "kind": "review",
+      "type": "review",
+      "scope": "optional",
+      "bankId": "ios-feed-row-state-mismatch",
+      "source": {
+        "name": "Банк easy-sobes",
+        "id": "ios-feed-row-state-mismatch",
+        "title": "Состояние строки списка не совпадает с текущим элементом",
+        "url": "https://sobes.tech/code-trainer/ios-feed-row-state-mismatch"
+      },
+      "reference": {
+        "text": "Описывает последовательность действий и ожидаемое состояние до воспроизведения. Выбирает наблюдение за идентификатором текущей записи и состоянием, которое попадает на экран. Предлагает проверку двух последовательных обновлений и объясняет, по какому признаку распознает регрессию.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.practice.debugging.condition",
+          "version": "1.0.0",
+          "text": "Описывает последовательность действий и ожидаемое состояние до воспроизведения.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.debugging.resolution",
+          "version": "1.0.0",
+          "text": "Выбирает наблюдение за идентификатором текущей записи и состоянием, которое попадает на экран.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.debugging.verification",
+          "version": "1.0.0",
+          "text": "Предлагает проверку двух последовательных обновлений и объясняет, по какому признаку распознает регрессию.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        }
+      ],
+      "followup": "Как проверишь исправление двумя быстрыми сменами записи? Что ожидаешь увидеть на экране после последней смены?",
+      "followUps": [
+        "Как проверишь исправление двумя быстрыми сменами записи? Что ожидаешь увидеть на экране после последней смены?"
+      ],
+      "commonMistakes": [
+        "Полагается на задержки по времени вместо проверки конкретного порядка событий."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное решение с проверяемым порядком событий и тем же результатом."
+      ],
+      "files": [
+        {
+          "name": "Sources/FeedRow.swift",
+          "lines": [
+            {
+              "num": 1,
+              "kind": "context",
+              "code": "import SwiftUI"
+            },
+            {
+              "num": 2,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 3,
+              "kind": "context",
+              "code": "struct FeedItem: Equatable {"
+            },
+            {
+              "num": 4,
+              "kind": "context",
+              "code": "let id: String"
+            },
+            {
+              "num": 5,
+              "kind": "context",
+              "code": "let title: String"
+            },
+            {
+              "num": 6,
+              "kind": "context",
+              "code": "let updatedAt: Date"
+            },
+            {
+              "num": 7,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 8,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 9,
+              "kind": "context",
+              "code": "@MainActor"
+            },
+            {
+              "num": 10,
+              "kind": "context",
+              "code": "final class SummaryStore {"
+            },
+            {
+              "num": 11,
+              "kind": "context",
+              "code": "func summary(for id: String) async -> String {"
+            },
+            {
+              "num": 12,
+              "kind": "context",
+              "code": "\"Summary for \\(id)\""
+            },
+            {
+              "num": 13,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 14,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 15,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 16,
+              "kind": "context",
+              "code": "struct FeedRow: View {"
+            },
+            {
+              "num": 17,
+              "kind": "context",
+              "code": "let item: FeedItem"
+            },
+            {
+              "num": 18,
+              "kind": "context",
+              "code": "let store: SummaryStore"
+            },
+            {
+              "num": 19,
+              "kind": "context",
+              "code": "@State private var summary: String = \"Loading…\""
+            },
+            {
+              "num": 20,
+              "kind": "context",
+              "code": "@State private var formattedDate: String = \"\""
+            },
+            {
+              "num": 21,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 22,
+              "kind": "context",
+              "code": "var body: some View {"
+            },
+            {
+              "num": 23,
+              "kind": "context",
+              "code": "VStack(alignment: .leading, spacing: 4) {"
+            },
+            {
+              "num": 24,
+              "kind": "context",
+              "code": "Text(item.title)"
+            },
+            {
+              "num": 25,
+              "kind": "context",
+              "code": "Text(formattedDate)"
+            },
+            {
+              "num": 26,
+              "kind": "context",
+              "code": ".font(.caption)"
+            },
+            {
+              "num": 27,
+              "kind": "context",
+              "code": "Text(summary)"
+            },
+            {
+              "num": 28,
+              "kind": "context",
+              "code": ".font(.callout)"
+            },
+            {
+              "num": 29,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 30,
+              "kind": "removed",
+              "code": ".task {"
+            },
+            {
+              "num": 30,
+              "kind": "added",
+              "code": ".task(id: item.title) {"
+            },
+            {
+              "num": 31,
+              "kind": "context",
+              "code": "formattedDate = item.updatedAt.formatted(date: .abbreviated, time: .omitted)"
+            },
+            {
+              "num": 32,
+              "kind": "context",
+              "code": "summary = await store.summary(for: item.id)"
+            },
+            {
+              "num": 33,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 34,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 35,
+              "kind": "context",
+              "code": "}"
+            }
+          ]
+        }
+      ],
+      "environment": [
+        "Swift 6 language mode",
+        "iOS 18 SDK",
+        "SwiftUI",
+        "Запуск в simulator не требуется; задача проверяется по коду",
+        "Допускается использование только стандартной библиотеки и SwiftUI",
+        "`SummaryStore` и модели должны быть детерминированными mock-реализациями без сети"
+      ],
+      "technical": true,
+      "similarBankId": "ios-ios-collection-snapshot-summary",
+      "similarKind": "review",
+      "candidatePrompt": {
+        "title": "Разбери сбой при смене записи в строке",
+        "body": "Строка списка показывает сводку выбранной записи. После смены записи сводка иногда остаётся прежней. Посмотри приложенный файл. Опиши, как воспроизвести сбой и какие значения ты проверишь, чтобы понять, где прежние данные попадают на экран."
+      }
+    },
+    {
+      "id": "ios.practice.technical-design",
+      "version": "1.0.1",
+      "stack": "ios",
+      "level": "Middle",
+      "topicId": "technical-design",
+      "topic": "Проектирование модуля",
+      "subtopic": "ios-draft-auto-save-status",
+      "title": "Спроектируй небольшой модуль автосохранения черновика для задачи. Объясни границы, изменения состояния и обработку ошибок.",
+      "body": "Небольшой экран редактирования заметки показывает статус автосохранения. После недавнего PR пользователи жалуются на странное поведение: при быстром закрытии экрана иногда меняется состояние уже после ухода со страницы, а при повторном открытии можно увидеть лишние записи в журнале сохранений.",
+      "kind": "review",
+      "type": "review",
+      "scope": "optional",
+      "bankId": "ios-draft-auto-save-status",
+      "source": {
+        "name": "Банк easy-sobes",
+        "id": "ios-draft-auto-save-status",
+        "title": "Статус автосохранения черновика",
+        "url": "https://sobes.tech/code-trainer/ios-draft-auto-save-status"
+      },
+      "reference": {
+        "text": "Разделяет интерфейс редактора, логику сохранения и хранилище. Определяет, какая версия черновика считается сохранённой при успешном и неуспешном запросе. Описывает проверяемый порядок двух изменений и показывает, как обнаружить потерю последнего изменения.",
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "rubric": [
+        {
+          "id": "ios.practice.technical-design.condition",
+          "version": "1.0.0",
+          "text": "Разделяет интерфейс редактора, логику сохранения и хранилище.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.technical-design.resolution",
+          "version": "1.0.0",
+          "text": "Определяет, какая версия черновика считается сохранённой при успешном и неуспешном запросе.",
+          "required": true,
+          "requiresFollowup": false,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на задание"
+        },
+        {
+          "id": "ios.practice.technical-design.verification",
+          "version": "1.0.0",
+          "text": "Описывает проверяемый порядок двух изменений и показывает, как обнаружить потерю последнего изменения.",
+          "required": true,
+          "requiresFollowup": true,
+          "weight": 1,
+          "evidenceRule": "Дословная цитата из ответа на уточнение"
+        }
+      ],
+      "followup": "Пользователь дважды меняет черновик, пока идёт сохранение. Как проверишь, что в хранилище осталось последнее изменение, даже если ответы пришли в другом порядке?",
+      "followUps": [
+        "Пользователь дважды меняет черновик, пока идёт сохранение. Как проверишь, что в хранилище осталось последнее изменение, даже если ответы пришли в другом порядке?"
+      ],
+      "commonMistakes": [
+        "Полагается на задержки по времени вместо проверки конкретного порядка событий."
+      ],
+      "acceptedAlternatives": [
+        "Засчитать эквивалентное решение с проверяемым порядком событий и тем же результатом."
+      ],
+      "files": [
+        {
+          "name": "DraftEditorViewModel.swift",
+          "lines": [
+            {
+              "num": 1,
+              "kind": "context",
+              "code": "import Foundation"
+            },
+            {
+              "num": 2,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 3,
+              "kind": "context",
+              "code": "protocol DraftSaving: Sendable {"
+            },
+            {
+              "num": 4,
+              "kind": "context",
+              "code": "func save(_ text: String) async throws"
+            },
+            {
+              "num": 5,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 6,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 7,
+              "kind": "context",
+              "code": "@MainActor"
+            },
+            {
+              "num": 8,
+              "kind": "context",
+              "code": "final class DraftEditorViewModel {"
+            },
+            {
+              "num": 9,
+              "kind": "context",
+              "code": "enum Status: Equatable {"
+            },
+            {
+              "num": 10,
+              "kind": "context",
+              "code": "case idle"
+            },
+            {
+              "num": 11,
+              "kind": "context",
+              "code": "case saving"
+            },
+            {
+              "num": 12,
+              "kind": "context",
+              "code": "case saved"
+            },
+            {
+              "num": 13,
+              "kind": "context",
+              "code": "case failed"
+            },
+            {
+              "num": 14,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 15,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 16,
+              "kind": "context",
+              "code": "private let saver: DraftSaving"
+            },
+            {
+              "num": 17,
+              "kind": "context",
+              "code": "private var saveTask: Task<Void, Never>?"
+            },
+            {
+              "num": 18,
+              "kind": "context",
+              "code": "private(set) var status: Status = .idle"
+            },
+            {
+              "num": 19,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 20,
+              "kind": "context",
+              "code": "init(saver: DraftSaving) {"
+            },
+            {
+              "num": 21,
+              "kind": "context",
+              "code": "self.saver = saver"
+            },
+            {
+              "num": 22,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 23,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 24,
+              "kind": "context",
+              "code": "func update(text: String) {"
+            },
+            {
+              "num": 25,
+              "kind": "context",
+              "code": "saveTask?.cancel()"
+            },
+            {
+              "num": 26,
+              "kind": "context",
+              "code": "status = .saving"
+            },
+            {
+              "num": 27,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 28,
+              "kind": "context",
+              "code": "saveTask = Task { [saver] in"
+            },
+            {
+              "num": 29,
+              "kind": "context",
+              "code": "do {"
+            },
+            {
+              "num": 30,
+              "kind": "context",
+              "code": "try await Task.sleep(for: .milliseconds(150))"
+            },
+            {
+              "num": 31,
+              "kind": "removed",
+              "code": "try Task.checkCancellation()"
+            },
+            {
+              "num": 31,
+              "kind": "context",
+              "code": "try await saver.save(text)"
+            },
+            {
+              "num": 32,
+              "kind": "context",
+              "code": "status = .saved"
+            },
+            {
+              "num": 34,
+              "kind": "removed",
+              "code": "} catch is CancellationError {"
+            },
+            {
+              "num": 33,
+              "kind": "context",
+              "code": "} catch {"
+            },
+            {
+              "num": 34,
+              "kind": "context",
+              "code": "status = .failed"
+            },
+            {
+              "num": 35,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 36,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 37,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 38,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 39,
+              "kind": "context",
+              "code": "func close() {"
+            },
+            {
+              "num": 42,
+              "kind": "removed",
+              "code": "saveTask?.cancel()"
+            },
+            {
+              "num": 40,
+              "kind": "context",
+              "code": "saveTask = nil"
+            },
+            {
+              "num": 41,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 42,
+              "kind": "context",
+              "code": "}"
+            }
+          ]
+        },
+        {
+          "name": "DraftSaverSpy.swift",
+          "lines": [
+            {
+              "num": 1,
+              "kind": "context",
+              "code": "import Foundation"
+            },
+            {
+              "num": 2,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 3,
+              "kind": "context",
+              "code": "actor DraftSaverSpy: DraftSaving {"
+            },
+            {
+              "num": 4,
+              "kind": "context",
+              "code": "private(set) var savedTexts: [String] = []"
+            },
+            {
+              "num": 5,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 6,
+              "kind": "context",
+              "code": "func save(_ text: String) async throws {"
+            },
+            {
+              "num": 7,
+              "kind": "context",
+              "code": "savedTexts.append(text)"
+            },
+            {
+              "num": 8,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 9,
+              "kind": "context",
+              "code": ""
+            },
+            {
+              "num": 10,
+              "kind": "context",
+              "code": "func snapshot() -> [String] {"
+            },
+            {
+              "num": 11,
+              "kind": "context",
+              "code": "savedTexts"
+            },
+            {
+              "num": 12,
+              "kind": "context",
+              "code": "}"
+            },
+            {
+              "num": 13,
+              "kind": "context",
+              "code": "}"
+            }
+          ]
+        }
+      ],
+      "environment": [
+        "Swift 6",
+        "Swift language mode: `Swift 6`",
+        "iOS target assumptions: код уровня ViewModel, без реального UI, совместим с iOS 18 SDK",
+        "Concurrency: `@MainActor` для `DraftEditorViewModel`, `Task.sleep` для детерминированной задержки",
+        "Запуск: unit-тест или playground с `async`-контекстом",
+        "Внешние зависимости отсутствуют"
+      ],
+      "technical": true,
+      "similarBankId": "ios-profile-editor-preferences-state",
+      "similarKind": "review",
+      "candidatePrompt": {
+        "title": "Спроектируй автосохранение черновика",
+        "body": "Редактор заметки показывает статус автосохранения. Иногда статус меняется уже после закрытия экрана, а при повторном открытии в журнале сохранений появляются дубликаты. Посмотри приложенные файлы. Объясни, кто отвечает за интерфейс, сохранение и хранение данных, и какую версию черновика нужно считать сохранённой при успешном и неуспешном запросе."
+      }
+    }
+  ]
+}

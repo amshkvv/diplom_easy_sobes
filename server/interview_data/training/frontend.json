@@ -1,0 +1,495 @@
+[
+  {
+    "digest": "ccaec98d972d04bec534c56ab44730998c110bd0703e6ad31f0b02d756f7f81e",
+    "card": {
+      "key": "question:frontend-const-object",
+      "question": "Что произойдёт при выполнении const config = { theme: 'light' }; config.theme = 'dark';?",
+      "options": [
+        {
+          "text": "Возникнет TypeError при присваивании свойству.",
+          "correct": false,
+          "explanation": "Присваивание идёт свойству объекта. Оно доступно для записи."
+        },
+        {
+          "text": "Свойство theme станет равно 'dark'.",
+          "correct": true,
+          "explanation": "const защищает привязку переменной. Свойство объекта можно изменить."
+        },
+        {
+          "text": "Значение theme останется 'light'.",
+          "correct": false,
+          "explanation": "Обычные свойства объектного литерала принимают новое значение."
+        },
+        {
+          "text": "Присваивание создаст отдельный объект с темой 'dark'.",
+          "correct": false,
+          "explanation": "Присваивание свойству меняет тот же объект."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "64998f9387a85d0a9f150ed84d196fe5bb62726dc5bf372e1fe4c4458d12f986",
+    "card": {
+      "key": "question:frontend-strict-object-equality",
+      "question": "Чему равно a === b, если объявить const a = { id: 1 }; const b = { id: 1 };?",
+      "options": [
+        {
+          "text": "true, потому что значения обоих свойств id совпадают.",
+          "correct": false,
+          "explanation": "Строгое сравнение объектов не обходит их свойства."
+        },
+        {
+          "text": "true, потому что литералы имеют одну и ту же форму.",
+          "correct": false,
+          "explanation": "Одинаковый набор свойств не делает объекты идентичными."
+        },
+        {
+          "text": "Возникнет TypeError, потому что === требует примитивы.",
+          "correct": false,
+          "explanation": "Оператор принимает объекты и сравнивает их идентичность."
+        },
+        {
+          "text": "false, потому что литералы создают разные объекты.",
+          "correct": true,
+          "explanation": "В выражении два отдельно созданных объекта."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "a45855fc09a45a686afd400d27ac7d98a1601afd112882a9a4d36442febf9192",
+    "card": {
+      "key": "question:frontend-loop-closure",
+      "question": "В for (let i = 0; i < 3; i++) в массив fns добавляют по () => i за итерацию. Что вернут эти функции, если вызвать их по порядку после цикла?",
+      "options": [
+        {
+          "text": "0, 1, 2.",
+          "correct": true,
+          "explanation": "Каждая функция захватила привязку своей итерации."
+        },
+        {
+          "text": "3, 3, 3.",
+          "correct": false,
+          "explanation": "Это поведение общей привязки var, а не let в заголовке этого цикла."
+        },
+        {
+          "text": "2, 2, 2.",
+          "correct": false,
+          "explanation": "Функции не делят привязку последней итерации."
+        },
+        {
+          "text": "Все вызовы дадут ReferenceError.",
+          "correct": false,
+          "explanation": "Замыкания сохраняют доступ к привязкам после выхода из цикла."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "b680c68fc17b2fa0f67a0d2192d9a01e6d6193ef190e56f390f68360c90a9669",
+    "card": {
+      "key": "question:frontend-microtask-order",
+      "question": "Что выведет браузер в текущей задаче и после неё, если код последовательно выполнит setTimeout(() => console.log('T'), 0); queueMicrotask(() => console.log('M')); console.log('S');?",
+      "options": [
+        {
+          "text": "T, M, S.",
+          "correct": false,
+          "explanation": "Таймер с нулевой задержкой не прерывает синхронный код."
+        },
+        {
+          "text": "S, T, M.",
+          "correct": false,
+          "explanation": "Очередь микрозадач обрабатывается до задачи таймера."
+        },
+        {
+          "text": "S, M, T.",
+          "correct": true,
+          "explanation": "Сперва выполняется синхронный код, затем микрозадача и задача таймера."
+        },
+        {
+          "text": "M, S, T.",
+          "correct": false,
+          "explanation": "queueMicrotask ставит функцию в очередь и не исполняет её сразу."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "6b43be29cb1d19a6889fe79676e805dc317a9dabd3cb69c7276c5aeac29b5d8f",
+    "card": {
+      "key": "question:frontend-fetch-http-error",
+      "question": "Браузер получил от своего сервера обычный HTTP-ответ 404 на вызов fetch('/items/42'). Как обнаружить этот ответ?",
+      "options": [
+        {
+          "text": "Проверить response.status или response.ok после await fetch(...).",
+          "correct": true,
+          "explanation": "HTTP 404 приходит как объект ответа со статусом 404."
+        },
+        {
+          "text": "Обработать 404 только в catch вокруг await fetch(...).",
+          "correct": false,
+          "explanation": "Сам по себе HTTP-статус 404 не отклоняет промис."
+        },
+        {
+          "text": "Определить 404 по исключению из response.json().",
+          "correct": false,
+          "explanation": "Разбор зависит от тела. У ответа 404 тоже может быть валидный JSON."
+        },
+        {
+          "text": "Проверить, равно ли значение await fetch(...) числу 404.",
+          "correct": false,
+          "explanation": "Операция возвращает Response. Код находится в его свойстве status."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "9c1c5b2b5a02717c015e953d75bb5fe2c5ed50bd9c7cbf69ee8c362c724ace43",
+    "card": {
+      "key": "question:frontend-fetch-abort",
+      "question": "Как отменить уже начатый fetch, который ещё ждёт ответа, если запрос был создан с signal: controller.signal?",
+      "options": [
+        {
+          "text": "Создать новый AbortController и вызвать у него abort().",
+          "correct": false,
+          "explanation": "У нового объекта свой сигнал. Он не связан с уже созданным запросом."
+        },
+        {
+          "text": "Вызвать clearTimeout() для таймера, который начал запрос.",
+          "correct": false,
+          "explanation": "Очистка таймера не останавливает запрос, уже запущенный его функцией."
+        },
+        {
+          "text": "Перестать ожидать промис, чтобы браузер отменил запрос.",
+          "correct": false,
+          "explanation": "Ожидание промиса и жизненный цикл запроса управляются отдельно."
+        },
+        {
+          "text": "Вызвать controller.abort() у контроллера этого запроса.",
+          "correct": true,
+          "explanation": "Связанный сигнал сообщит fetch об отмене."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "53e294973c0c5f58691912ff92b41b51d60d86a004a6340ebd5df9d66af9e73d",
+    "card": {
+      "key": "question:frontend-delegated-click",
+      "question": "Обработчик click висит на списке. Нужно найти вложенную кнопку button[data-action], даже если пользователь кликнул по span внутри неё. Как это сделать для обычных HTML-элементов?",
+      "options": [
+        {
+          "text": "Проверить event.target.matches('button[data-action]').",
+          "correct": false,
+          "explanation": "При клике по вложенному span проверка совпадения самого target вернёт false."
+        },
+        {
+          "text": "Найти event.target.closest('button[data-action]') и проверить, что кнопка внутри списка.",
+          "correct": true,
+          "explanation": "closest проверяет сам элемент и его предков. Проверка границ исключает кнопку вне списка."
+        },
+        {
+          "text": "Искать кнопку через event.currentTarget.querySelector('button[data-action]').",
+          "correct": false,
+          "explanation": "Так найдётся первая подходящая кнопка в списке, независимо от места клика."
+        },
+        {
+          "text": "Использовать event.currentTarget как нажатую кнопку.",
+          "correct": false,
+          "explanation": "currentTarget здесь список, на котором установили обработчик."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "67d3befdf843ca6532a6240c3e1a86fe458987d28f379ccdea4d71474026d14f",
+    "card": {
+      "key": "question:frontend-input-label",
+      "question": "Как связать видимую подпись «Почта» с полем <input id=\"email\" name=\"email\" type=\"email\">, если подпись стоит рядом с полем и не оборачивает его?",
+      "options": [
+        {
+          "text": "Поставить рядом <span id=\"label-email\">Почта</span>.",
+          "correct": false,
+          "explanation": "Соседство и id подписи сами по себе не связывают её с полем."
+        },
+        {
+          "text": "Добавить полю placeholder=\"Почта\" и оставить подпись обычным текстом.",
+          "correct": false,
+          "explanation": "Placeholder не связывает видимый текст рядом с полем с этим полем."
+        },
+        {
+          "text": "Написать <label for=\"email\">Почта</label>.",
+          "correct": true,
+          "explanation": "for совпадает с id поля, поэтому браузер связывает эти элементы."
+        },
+        {
+          "text": "Написать <label name=\"email\">Почта</label>.",
+          "correct": false,
+          "explanation": "Явную связь задаёт атрибут for. name не выполняет эту роль."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "808c13a66d467580fdd31461b3c20b51d8ac8083449b06658ab49da807c03c01",
+    "card": {
+      "key": "question:frontend-form-button-type",
+      "question": "В HTML-форме есть <button>Показать подсказку</button>. Кнопка должна открывать подсказку без отправки формы. Как объявить её в разметке?",
+      "options": [
+        {
+          "text": "Указать type=\"button\".",
+          "correct": true,
+          "explanation": "Такая кнопка не инициирует отправку формы своим действием по умолчанию."
+        },
+        {
+          "text": "Указать type=\"reset\".",
+          "correct": false,
+          "explanation": "Эта кнопка сбрасывает значения полей."
+        },
+        {
+          "text": "Добавить форме novalidate.",
+          "correct": false,
+          "explanation": "Атрибут отключает проверку при отправке. Отправка остаётся."
+        },
+        {
+          "text": "Добавить кнопке role=\"button\" и оставить type пустым.",
+          "correct": false,
+          "explanation": "role не меняет поведение кнопки при отправке формы."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "4d608170206bfd125dd64db510190284e100e9d73c3eaeba1c8cd581a0306514",
+    "card": {
+      "key": "question:frontend-state-updaters",
+      "question": "Счётчик React хранится в useState, сейчас count === 0. Как внутри одного обработчика клика увеличить значение на два двумя последовательными вызовами setCount?",
+      "options": [
+        {
+          "text": "Дважды вызвать setCount(count + 1).",
+          "correct": false,
+          "explanation": "Оба вызова вычисляют 0 + 1 по снимку одного рендера."
+        },
+        {
+          "text": "Выполнить await setCount(count + 1) и снова setCount(count + 1).",
+          "correct": false,
+          "explanation": "Функция обновления не возвращает промис рендера. count в замыкании остаётся прежним."
+        },
+        {
+          "text": "Дважды вызвать setCount(value => value + 1).",
+          "correct": true,
+          "explanation": "Вторая функция получит результат первой и вернёт 2."
+        },
+        {
+          "text": "Дважды вызвать setCount(value => value++).",
+          "correct": false,
+          "explanation": "Постфиксный инкремент возвращает прежнее значение value."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "83e6213c801d8f7b7278a075471acd008ea5b1b7fde55844216fb18c2c99157b",
+    "card": {
+      "key": "question:frontend-stable-keys",
+      "question": "В редактируемом списке каждый элемент имеет уникальный постоянный id. Какой key поможет React сохранить локальное состояние строки при сортировке списка?",
+      "options": [
+        {
+          "text": "Текущий индекс строки в отсортированном массиве.",
+          "correct": false,
+          "explanation": "После сортировки тот же индекс может принадлежать другой записи."
+        },
+        {
+          "text": "Постоянный id записи.",
+          "correct": true,
+          "explanation": "Ключ сохраняет идентичность строки при её перемещении."
+        },
+        {
+          "text": "crypto.randomUUID() при каждом рендере строки.",
+          "correct": false,
+          "explanation": "Новый ключ заставляет React заново создать строку и сбросить её состояние."
+        },
+        {
+          "text": "Текущий редактируемый текст строки.",
+          "correct": false,
+          "explanation": "При редактировании ключ меняется. Одинаковый текст также может дать дубликаты ключей."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "46c3308b3c2d492424f7dd951b499038c4043b2b8c533f1a336757d5ceec2066",
+    "card": {
+      "key": "question:frontend-effect-cleanup",
+      "question": "Эффект React подписывается на комнату через subscribe(roomId), а эта функция возвращает отписку. Где вызвать отписку при изменении roomId или удалении компонента?",
+      "options": [
+        {
+          "text": "Вызвать отписку сразу после subscribe(roomId) в теле эффекта.",
+          "correct": false,
+          "explanation": "Подписка завершится сразу после создания."
+        },
+        {
+          "text": "Оставить пустой список зависимостей и вернуть отписку из эффекта.",
+          "correct": false,
+          "explanation": "Cleanup при размонтировании сработает, но эффект не переключится на новую комнату."
+        },
+        {
+          "text": "Подписываться при каждом рендере и хранить только последнюю отписку.",
+          "correct": false,
+          "explanation": "Старые подписки останутся активными. Рендер может выполняться несколько раз."
+        },
+        {
+          "text": "Вернуть отписку из эффекта и указать [roomId].",
+          "correct": true,
+          "explanation": "React выполнит cleanup перед новой подпиской и при размонтировании."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "1f8d3414b3620c00f420fedf515b8edb3f4539f27154002775920396de298e95",
+    "card": {
+      "key": "question:985d3472-f09d-498b-a085-13bf6045e28c",
+      "question": "Какое ограничение действует для Web Workers?",
+      "options": [
+        {
+          "text": "Нет прямого доступа к DOM, а также к объектам window и document.",
+          "correct": true,
+          "explanation": "Верно: Worker работает в фоновом потоке и не может напрямую обращаться к DOM, window и document."
+        },
+        {
+          "text": "Worker может напрямую менять элементы страницы через document.getElementById.",
+          "correct": false,
+          "explanation": "Ошибка: у Worker нет доступа к document, поэтому DOM изменяется только основным потоком."
+        },
+        {
+          "text": "Dedicated Worker, созданный одной вкладкой, доступен всем вкладкам того же источника.",
+          "correct": false,
+          "explanation": "Ошибка: такой доступ у Shared Worker, а Dedicated Worker привязан к странице, которая его создала."
+        },
+        {
+          "text": "Обмен данными выполняется прямым вызовом функций основного потока.",
+          "correct": false,
+          "explanation": "Ошибка: общение происходит асинхронно через postMessage() и обработчик onmessage."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "c4ee5ff9df5d2b95589f7439625d9445cc6bd8a340d1a4e132eb1aa5f51a980e",
+    "card": {
+      "key": "question:9b361c75-3f7c-441a-b686-e28b439482cb",
+      "question": "Что произойдёт с элементом с position: absolute, если у него нет позиционированного предка?",
+      "options": [
+        {
+          "text": "Его положение определяется относительно начального блока, а сам элемент выводится из нормального потока.",
+          "correct": true,
+          "explanation": "Верно: при отсутствии позиционированного предка используется начальный блок, а элемент удаляется из потока."
+        },
+        {
+          "text": "Элемент остается в нормальном потоке и сдвигается на top и left от своего исходного места.",
+          "correct": false,
+          "explanation": "Ошибка: так работает position: relative, где место в потоке сохраняется."
+        },
+        {
+          "text": "Элемент всегда позиционируется относительно окна просмотра независимо от предков.",
+          "correct": false,
+          "explanation": "Ошибка: так работает position: fixed; absolute при прокрутке страницы смещается вместе с документом."
+        },
+        {
+          "text": "Свойства top и left игнорируются, и элемент занимает место по умолчанию.",
+          "correct": false,
+          "explanation": "Ошибка: для absolute свойства top, right, bottom и left применяются к положению элемента."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "4f212932521eb1d29524e6aab1515d84589f9b8c3882468065f4cb5b5a0cf781",
+    "card": {
+      "key": "question:53f580ca-509e-46b3-a871-dc185b1e0039",
+      "question": "Какое утверждение о localStorage верно по сравнению с cookies?",
+      "options": [
+        {
+          "text": "localStorage не отправляется автоматически с каждым HTTP-запросом, в отличие от cookies.",
+          "correct": true,
+          "explanation": "Верно: данные localStorage не передаются на сервер автоматически, а cookies передаются с каждым запросом к своему домену."
+        },
+        {
+          "text": "localStorage автоматически удаляется при закрытии вкладки, как sessionStorage.",
+          "correct": false,
+          "explanation": "Ошибка: localStorage хранит данные бессрочно, пока их не удалят явно; так работает sessionStorage."
+        },
+        {
+          "text": "Размер localStorage ограничен примерно 4 КБ, как у cookies.",
+          "correct": false,
+          "explanation": "Ошибка: у cookies около 4 КБ, а у localStorage обычно около 5-10 МБ в зависимости от браузера."
+        },
+        {
+          "text": "Сервер может читать localStorage через заголовок Cookie.",
+          "correct": false,
+          "explanation": "Ошибка: localStorage доступен только на стороне клиента и не передаётся в заголовках запроса."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "145ee7ad98d0c1a2cafa3f3a4f53189e1588f72cfda3efaa3cb4f443b0799688",
+    "card": {
+      "key": "question:b6556ba2-ec63-4174-91ed-111d92d44b7d",
+      "question": "Какое отличие между interface и type в TypeScript верно?",
+      "options": [
+        {
+          "text": "interface поддерживает declaration merging: объявления с одинаковым именем объединяются.",
+          "correct": true,
+          "explanation": "Верно: это особенность interface, которую не имеет type."
+        },
+        {
+          "text": "type нельзя использовать для описания объектов.",
+          "correct": false,
+          "explanation": "Ошибка: type может описывать объекты, а также объединения, пересечения и примитивы."
+        },
+        {
+          "text": "interface может описывать объединение вида string | number.",
+          "correct": false,
+          "explanation": "Ошибка: объединения задаются через type, interface описывает структуру объектов."
+        },
+        {
+          "text": "type нельзя комбинировать с другими типами через оператор &.",
+          "correct": false,
+          "explanation": "Ошибка: пересечения через & как раз типичное применение type."
+        }
+      ]
+    }
+  },
+  {
+    "digest": "749257410d01edd507ab4c07184cf872f8563eb262ce75655ddd7092f5b66fd2",
+    "card": {
+      "key": "question:9a6683f4-a1fa-4424-a7ba-609e8fdb54a2",
+      "question": "Какой тип получит переменная let r = identity(123), если identity объявлена как function identity<T>(arg: T): T?",
+      "options": [
+        {
+          "text": "number, так как TypeScript выводит T из типа аргумента.",
+          "correct": true,
+          "explanation": "Верно: при вызове без явного типа T выводится из аргумента, поэтому результат имеет тип number."
+        },
+        {
+          "text": "any, так как дженерик без явного типа по умолчанию становится any.",
+          "correct": false,
+          "explanation": "Ошибка: TypeScript выводит тип из аргумента, а не использует any."
+        },
+        {
+          "text": "unknown, так как тип аргумента заранее неизвестен.",
+          "correct": false,
+          "explanation": "Ошибка: тип аргумента известен при вызове, поэтому выводится конкретный тип."
+        },
+        {
+          "text": "T, так как параметр типа остаётся буквальным именем.",
+          "correct": false,
+          "explanation": "Ошибка: T является параметром типа, который заменяется конкретным типом при вызове."
+        }
+      ]
+    }
+  }
+]

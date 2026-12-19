@@ -1,0 +1,2038 @@
+[
+  {
+    "id": "cef11c32-bf6a-4cec-bddd-4df6a39cf9e5",
+    "title": "Какие области области видимости (scope) существуют в Spring Framework?",
+    "sourceUrl": "https://sobes.tech/bank/java/cef11c32-bf6a-4cec-bddd-4df6a39cf9e5",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 15820,
+    "companies": [
+      {
+        "slug": "aiins",
+        "name": "aiins"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "eclipse",
+        "name": "Eclipse"
+      },
+      {
+        "slug": "eraga-infosystem",
+        "name": "eRaga Infosystem"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "prime",
+        "name": "Prime"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "red-collar",
+        "name": "Red Collar"
+      },
+      {
+        "slug": "right-line",
+        "name": "Right Line"
+      },
+      {
+        "slug": "stroki",
+        "name": "Stroki"
+      },
+      {
+        "slug": "uzum",
+        "name": "Uzum"
+      },
+      {
+        "slug": "workme",
+        "name": "Workme"
+      },
+      {
+        "slug": "ylab",
+        "name": "ylab"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "akselerator-vozmozhnostej",
+        "name": "Акселератор возможностей"
+      },
+      {
+        "slug": "bank-rossiya",
+        "name": "Банк Россия"
+      },
+      {
+        "slug": "vi6-servises",
+        "name": "Ви6 Сервисес"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "metallinvestbank",
+        "name": "МеталлИнвестБанк"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "tetrasoft",
+        "name": "Тетрасофт"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "be870158-762d-4c3e-8ef1-60251bcc7bb5",
+    "title": "Как правильно спроектировать immutable-класс?",
+    "sourceUrl": "https://sobes.tech/bank/java/be870158-762d-4c3e-8ef1-60251bcc7bb5",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 13902,
+    "companies": [
+      {
+        "slug": "618",
+        "name": ".618"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "datanomika",
+        "name": "Datanomika"
+      },
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "jsa-group",
+        "name": "JSA Group"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "bank-rossiya",
+        "name": "Банк Россия"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "step-lodzhik",
+        "name": "степ лоджик"
+      },
+      {
+        "slug": "chesnyy-znak",
+        "name": "чесный знак"
+      },
+      {
+        "slug": "ekzon",
+        "name": "экзон"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "71a81207-6662-4663-b463-7b313e6e6800",
+    "title": "Какие способы внедрения зависимостей (Dependency Injection) существуют в Spring?",
+    "sourceUrl": "https://sobes.tech/bank/java/71a81207-6662-4663-b463-7b313e6e6800",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 12308,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "datanomika",
+        "name": "Datanomika"
+      },
+      {
+        "slug": "dns",
+        "name": "DNS"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "firecode",
+        "name": "Firecode"
+      },
+      {
+        "slug": "octo",
+        "name": "Octo"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "workme",
+        "name": "Workme"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "gosznak",
+        "name": "госзнак"
+      },
+      {
+        "slug": "lanit",
+        "name": "Ланит"
+      },
+      {
+        "slug": "metallinvestbank",
+        "name": "МеталлИнвестБанк"
+      },
+      {
+        "slug": "ooo-antara",
+        "name": "ООО Антара"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-korpus",
+        "name": "СБЕР Корпус"
+      },
+      {
+        "slug": "sovkombank",
+        "name": "Совкомбанк"
+      },
+      {
+        "slug": "ekzon",
+        "name": "экзон"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "5e68828b-12c2-40e3-b659-9f4eedd2875e",
+    "title": "Чем отличаются аннотации @Component, @Service и @Repository в Spring?",
+    "sourceUrl": "https://sobes.tech/bank/java/5e68828b-12c2-40e3-b659-9f4eedd2875e",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 12007,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "bell-integrator",
+        "name": "Bell Integrator"
+      },
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "eraga-infosystem",
+        "name": "eRaga Infosystem"
+      },
+      {
+        "slug": "kode",
+        "name": "KODE"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "red-collar",
+        "name": "Red Collar"
+      },
+      {
+        "slug": "right-line",
+        "name": "Right Line"
+      },
+      {
+        "slug": "sberdevices",
+        "name": "SberDevices"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "vi6-servises",
+        "name": "Ви6 Сервисес"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "ooo-renyu",
+        "name": "ООО Ренью"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "64b2faca-e61b-4720-84b7-81bb3f1e2589",
+    "title": "[имя] спросил: Расскажи про иерархию исключений в Java.",
+    "sourceUrl": "https://sobes.tech/bank/java/64b2faca-e61b-4720-84b7-81bb3f1e2589",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 11768,
+    "companies": [
+      {
+        "slug": "datanomika",
+        "name": "Datanomika"
+      },
+      {
+        "slug": "farzoom",
+        "name": "FarZoom"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "kode",
+        "name": "KODE"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "sberdevices",
+        "name": "SberDevices"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "lotsiya",
+        "name": "Лоция"
+      },
+      {
+        "slug": "mirapolis",
+        "name": "Мираполис"
+      },
+      {
+        "slug": "ooo-dinamika",
+        "name": "ООО Динамика"
+      },
+      {
+        "slug": "ooo-renyu",
+        "name": "ООО Ренью"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "serbskaya-kompaniya",
+        "name": "сербская компания"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "c7848ff1-33af-4e20-ae8e-8145c819272d",
+    "title": "Как оценивается эффективность операций в структуре данных HashMap с точки зрения алгоритмической сложности?",
+    "sourceUrl": "https://sobes.tech/bank/java/c7848ff1-33af-4e20-ae8e-8145c819272d",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 11589,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "bell-integrator",
+        "name": "Bell Integrator"
+      },
+      {
+        "slug": "eclipse",
+        "name": "Eclipse"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "revolut",
+        "name": "Revolut"
+      },
+      {
+        "slug": "sberdevices",
+        "name": "SberDevices"
+      },
+      {
+        "slug": "stroki",
+        "name": "Stroki"
+      },
+      {
+        "slug": "tiqum",
+        "name": "Tiqum"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "bank-rossiya",
+        "name": "Банк Россия"
+      },
+      {
+        "slug": "gosuslugi",
+        "name": "Госуслуги"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "mirapolis",
+        "name": "Мираполис"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-pay",
+        "name": "СБЕР Pay"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      },
+      {
+        "slug": "tetrasoft",
+        "name": "Тетрасофт"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "8617e1f7-ae8d-4141-aa76-c7b17cb947e2",
+    "title": "Как проводилась оптимизация SQL-запросов? Что побуждает оптимизировать запрос и как это делается?",
+    "sourceUrl": "https://sobes.tech/bank/java/8617e1f7-ae8d-4141-aa76-c7b17cb947e2",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 10755,
+    "companies": [
+      {
+        "slug": "amexdev",
+        "name": "AmexDev"
+      },
+      {
+        "slug": "brainway-ltd",
+        "name": "Brainway LTD"
+      },
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "ecom",
+        "name": "Ecom"
+      },
+      {
+        "slug": "heads-and-hands",
+        "name": "Heads and Hands"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "itfb",
+        "name": "ITFB"
+      },
+      {
+        "slug": "nordclan",
+        "name": "NordClan"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "paynet",
+        "name": "PAYNET"
+      },
+      {
+        "slug": "pdm",
+        "name": "pdm"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "secreate",
+        "name": "Secreate"
+      },
+      {
+        "slug": "simbirsoft",
+        "name": "Simbirsoft"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "ao-natsionalnaya-sistema-platezhnykh-kart",
+        "name": "АО Национальная система платежных карт"
+      },
+      {
+        "slug": "gazprombank",
+        "name": "Газпромбанк"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "ip-ganus-aleksandr-andreevich",
+        "name": "ИП Ганус Александр Андреевич"
+      },
+      {
+        "slug": "konsaltika",
+        "name": "Консалтика"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "rzhd",
+        "name": "РЖД"
+      },
+      {
+        "slug": "rostelekom",
+        "name": "Ростелеком"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-korpus",
+        "name": "СБЕР Корпус"
+      },
+      {
+        "slug": "severstal-ifokom",
+        "name": "Северсталь-Ифоком"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      },
+      {
+        "slug": "transneft",
+        "name": "Транснефть"
+      },
+      {
+        "slug": "uralsib",
+        "name": "Уралсиб"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "ec5ce812-f857-4350-b204-bfeb069320b3",
+    "title": "Какие уровни изоляции транзакций существуют?",
+    "sourceUrl": "https://sobes.tech/bank/java/ec5ce812-f857-4350-b204-bfeb069320b3",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 10559,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "eclipse",
+        "name": "Eclipse"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "prime",
+        "name": "Prime"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "bilajn",
+        "name": "Билайн"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "lotsiya",
+        "name": "Лоция"
+      },
+      {
+        "slug": "lutsiya",
+        "name": "луция"
+      },
+      {
+        "slug": "metallinvestbank",
+        "name": "МеталлИнвестБанк"
+      },
+      {
+        "slug": "nebolshaya-kompaniya",
+        "name": "Небольшая компания"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-korpus",
+        "name": "СБЕР Корпус"
+      },
+      {
+        "slug": "sber-pravo",
+        "name": "Сбер Право"
+      },
+      {
+        "slug": "uralsib",
+        "name": "Уралсиб"
+      },
+      {
+        "slug": "format-koda",
+        "name": "Формат кода"
+      },
+      {
+        "slug": "fsk",
+        "name": "ФСК"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "eef976b5-722d-4b90-b05f-dbfd0f088879",
+    "title": "Для чего служит ключевое слово volatile?",
+    "sourceUrl": "https://sobes.tech/bank/java/eef976b5-722d-4b90-b05f-dbfd0f088879",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 10234,
+    "companies": [
+      {
+        "slug": "01tech",
+        "name": "01.tech"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "bell-integrator",
+        "name": "Bell Integrator"
+      },
+      {
+        "slug": "bss",
+        "name": "BSS"
+      },
+      {
+        "slug": "eraga-infosystem",
+        "name": "eRaga Infosystem"
+      },
+      {
+        "slug": "firecode",
+        "name": "Firecode"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "simbirsoft",
+        "name": "Simbirsoft"
+      },
+      {
+        "slug": "stroki",
+        "name": "Stroki"
+      },
+      {
+        "slug": "ylab",
+        "name": "ylab"
+      },
+      {
+        "slug": "akselerator-vozmozhnostej",
+        "name": "Акселератор возможностей"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "bars-grupp",
+        "name": "БАРС групп"
+      },
+      {
+        "slug": "drajv-klik",
+        "name": "Драйв Клик"
+      },
+      {
+        "slug": "lotsiya",
+        "name": "Лоция"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "praym-peyments",
+        "name": "прайм пейментс"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-pay",
+        "name": "СБЕР Pay"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "6797203b-d4e1-4a32-8b30-88c971cafefb",
+    "title": "Какие подходы использует Spring для управления множественными кандидатами при внедрении зависимостей?",
+    "sourceUrl": "https://sobes.tech/bank/java/6797203b-d4e1-4a32-8b30-88c971cafefb",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 9716,
+    "companies": [
+      {
+        "slug": "dns",
+        "name": "DNS"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "itfb",
+        "name": "ITFB"
+      },
+      {
+        "slug": "right-line",
+        "name": "Right Line"
+      },
+      {
+        "slug": "surf",
+        "name": "Surf"
+      },
+      {
+        "slug": "ylab",
+        "name": "ylab"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "lanit",
+        "name": "Ланит"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "ooo-antara",
+        "name": "ООО Антара"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "rtlabs",
+        "name": "РТЛабс"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "uralsib",
+        "name": "Уралсиб"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "66d1fde6-b3bf-4da5-b2ee-a0bf0fad8154",
+    "title": "Какие коллекции в Java ты знаешь? Какая иерархия коллекций?",
+    "sourceUrl": "https://sobes.tech/bank/java/66d1fde6-b3bf-4da5-b2ee-a0bf0fad8154",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 9532,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "octo",
+        "name": "Octo"
+      },
+      {
+        "slug": "sberdevices",
+        "name": "SberDevices"
+      },
+      {
+        "slug": "a-dengi",
+        "name": "А Деньги"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "bank-rossiya",
+        "name": "Банк Россия"
+      },
+      {
+        "slug": "vi6-servises",
+        "name": "Ви6 Сервисес"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "ip-ganus-aleksandr-andreevich",
+        "name": "ИП Ганус Александр Андреевич"
+      },
+      {
+        "slug": "ooo-renyu",
+        "name": "ООО Ренью"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "rzhd",
+        "name": "РЖД"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-pay",
+        "name": "СБЕР Pay"
+      },
+      {
+        "slug": "format-koda",
+        "name": "Формат кода"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "5a334222-5859-4840-a4ef-74f385e4e79d",
+    "title": "Чем отличаются аннотации @Bean и @Service в Spring Framework?",
+    "sourceUrl": "https://sobes.tech/bank/java/5a334222-5859-4840-a4ef-74f385e4e79d",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 8636,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "eclipse",
+        "name": "Eclipse"
+      },
+      {
+        "slug": "farzoom",
+        "name": "FarZoom"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "it-smart",
+        "name": "IT Smart"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "vtb",
+        "name": "ВТБ"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-korpus",
+        "name": "СБЕР Корпус"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "0e4e8c51-68c6-46fa-8068-63d648d3f39b",
+    "title": "Как передаются параметры в методы в Java — по ссылке или по значению?",
+    "sourceUrl": "https://sobes.tech/bank/java/0e4e8c51-68c6-46fa-8068-63d648d3f39b",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 7934,
+    "companies": [
+      {
+        "slug": "eclipse",
+        "name": "Eclipse"
+      },
+      {
+        "slug": "farzoom",
+        "name": "FarZoom"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "lotsiya",
+        "name": "Лоция"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "ec4ef362-cc1b-41af-87d2-dd203b4f33dc",
+    "title": "Что такое StringBuilder и чем отличается от String и StringBuffer?",
+    "sourceUrl": "https://sobes.tech/bank/java/ec4ef362-cc1b-41af-87d2-dd203b4f33dc",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7899,
+    "companies": [
+      {
+        "slug": "cdti",
+        "name": "cdti"
+      },
+      {
+        "slug": "prime",
+        "name": "Prime"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "ooo-skvad",
+        "name": "ООО СКВАД"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "74f3e00e-5a14-4517-804b-78ae6d82d019",
+    "title": "Объясните, что означает аннотация @RestController в контексте разработки REST API в Spring",
+    "sourceUrl": "https://sobes.tech/bank/java/74f3e00e-5a14-4517-804b-78ae6d82d019",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 7797,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "eraga-infosystem",
+        "name": "eRaga Infosystem"
+      },
+      {
+        "slug": "itfb",
+        "name": "ITFB"
+      },
+      {
+        "slug": "red-collar",
+        "name": "Red Collar"
+      },
+      {
+        "slug": "secreate",
+        "name": "Secreate"
+      },
+      {
+        "slug": "vi6-servises",
+        "name": "Ви6 Сервисес"
+      },
+      {
+        "slug": "vtb",
+        "name": "ВТБ"
+      },
+      {
+        "slug": "gosuslugi",
+        "name": "Госуслуги"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "metallinvestbank",
+        "name": "МеталлИнвестБанк"
+      },
+      {
+        "slug": "ooo-skvad",
+        "name": "ООО СКВАД"
+      },
+      {
+        "slug": "rostelekom",
+        "name": "Ростелеком"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "HTTP API",
+    "hasAnswer": true
+  },
+  {
+    "id": "ccea6c81-9330-41c0-8426-f7bc19da05e1",
+    "title": "Можно ли возвращать одинаковое значение в методе hashCode() для всех объектов, и является ли это правильным подходом?",
+    "sourceUrl": "https://sobes.tech/bank/java/ccea6c81-9330-41c0-8426-f7bc19da05e1",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7797,
+    "companies": [
+      {
+        "slug": "01tech",
+        "name": "01.tech"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "datanomika",
+        "name": "Datanomika"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "vi6-servises",
+        "name": "Ви6 Сервисес"
+      },
+      {
+        "slug": "napoleon",
+        "name": "наполеон"
+      },
+      {
+        "slug": "rtlabs",
+        "name": "РТЛабс"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-biznes",
+        "name": "СБЕР Бизнес"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "ce4a1386-98ef-46c9-bb60-89a23685d939",
+    "title": "Как связаны методы equals и hashCode в Java и почему важно их правильно реализовывать вместе?",
+    "sourceUrl": "https://sobes.tech/bank/java/ce4a1386-98ef-46c9-bb60-89a23685d939",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 7759,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "eraga-infosystem",
+        "name": "eRaga Infosystem"
+      },
+      {
+        "slug": "ibs",
+        "name": "IBS"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "itfb",
+        "name": "ITFB"
+      },
+      {
+        "slug": "nordclan",
+        "name": "NordClan"
+      },
+      {
+        "slug": "one-to-work",
+        "name": "One To Work"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "revolut",
+        "name": "Revolut"
+      },
+      {
+        "slug": "right-line",
+        "name": "Right Line"
+      },
+      {
+        "slug": "stroki",
+        "name": "Stroki"
+      },
+      {
+        "slug": "akselerator-vozmozhnostej",
+        "name": "Акселератор возможностей"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "vi6-servises",
+        "name": "Ви6 Сервисес"
+      },
+      {
+        "slug": "vtb",
+        "name": "ВТБ"
+      },
+      {
+        "slug": "drajv-klik",
+        "name": "Драйв Клик"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "mvideo",
+        "name": "МВидео"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "peredovye-platezhnye-resheniya",
+        "name": "Передовые Платежные Решения"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "top-kejs",
+        "name": "ТОП КЕЙС"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "c5184eae-a67a-4bb6-ad29-eb27d5a7a22a",
+    "title": "Четыре состояния сущностей в Hibernate — объясните, как это связано с необходимостью вызова save().",
+    "sourceUrl": "https://sobes.tech/bank/java/c5184eae-a67a-4bb6-ad29-eb27d5a7a22a",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7552,
+    "companies": [
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "ssp-soft",
+        "name": "SSP Soft"
+      },
+      {
+        "slug": "akselerator-vozmozhnostej",
+        "name": "Акселератор возможностей"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "tehnokratiya",
+        "name": "Технократия"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "bbe6e892-5bd6-4c97-bf0d-30f061d0abb4",
+    "title": "Расскажи про оптимистичные блокировки: в каких случаях применяют, какие проблемы могут быть, почему не пессимистичные?",
+    "sourceUrl": "https://sobes.tech/bank/java/bbe6e892-5bd6-4c97-bf0d-30f061d0abb4",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7551,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "ecom",
+        "name": "Ecom"
+      },
+      {
+        "slug": "effective-mobile",
+        "name": "Effective Mobile"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "one-to-work",
+        "name": "One To Work"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "salmon",
+        "name": "Salmon"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "lutsiya",
+        "name": "луция"
+      },
+      {
+        "slug": "ooo-dinamika",
+        "name": "ООО Динамика"
+      },
+      {
+        "slug": "ooo-rtk",
+        "name": "ООО РТК"
+      },
+      {
+        "slug": "peredovye-platezhnye-resheniya",
+        "name": "Передовые Платежные Решения"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "praym-peyments",
+        "name": "прайм пейментс"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-pay",
+        "name": "СБЕР Pay"
+      },
+      {
+        "slug": "severstal-ifokom",
+        "name": "Северсталь-Ифоком"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      },
+      {
+        "slug": "format-koda",
+        "name": "Формат кода"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "a6988f05-ba70-4d46-b31a-534664a4c0c7",
+    "title": "Сталкивались ли с проблемой N+1 запросов? Как решали?",
+    "sourceUrl": "https://sobes.tech/bank/java/a6988f05-ba70-4d46-b31a-534664a4c0c7",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7535,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "bss",
+        "name": "BSS"
+      },
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "prooftech",
+        "name": "Prooftech"
+      },
+      {
+        "slug": "sberdevices",
+        "name": "SberDevices"
+      },
+      {
+        "slug": "stroki",
+        "name": "Stroki"
+      },
+      {
+        "slug": "tiqum",
+        "name": "Tiqum"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "vtb",
+        "name": "ВТБ"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "lanit",
+        "name": "Ланит"
+      },
+      {
+        "slug": "lotsiya",
+        "name": "Лоция"
+      },
+      {
+        "slug": "metallinvestbank",
+        "name": "МеталлИнвестБанк"
+      },
+      {
+        "slug": "napoleon",
+        "name": "наполеон"
+      },
+      {
+        "slug": "ooo-antara",
+        "name": "ООО Антара"
+      },
+      {
+        "slug": "ooo-dinamika",
+        "name": "ООО Динамика"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "pao-bank-uralsib",
+        "name": "ПАО БАНК УРАЛСИБ"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-lizing",
+        "name": "Сбер лизинг"
+      },
+      {
+        "slug": "sber-pravo",
+        "name": "Сбер Право"
+      },
+      {
+        "slug": "severstal-ifokom",
+        "name": "Северсталь-Ифоком"
+      },
+      {
+        "slug": "tetrasoft",
+        "name": "Тетрасофт"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "e0172e7c-7703-4230-8f79-a063c19bac76",
+    "title": "Какие области памяти используются в JVM для хранения данных и как они отличаются между собой?",
+    "sourceUrl": "https://sobes.tech/bank/java/e0172e7c-7703-4230-8f79-a063c19bac76",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7506,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "datanomika",
+        "name": "Datanomika"
+      },
+      {
+        "slug": "eraga-infosystem",
+        "name": "eRaga Infosystem"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "octo",
+        "name": "Octo"
+      },
+      {
+        "slug": "siberteam",
+        "name": "Siberteam"
+      },
+      {
+        "slug": "bars-grupp",
+        "name": "БАРС групп"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "ooo-dinamika",
+        "name": "ООО Динамика"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "a6e4cb38-758e-438d-9b42-f063cc4d29ab",
+    "title": "Что такое промежуточные и терминальные методы в стримах?",
+    "sourceUrl": "https://sobes.tech/bank/java/a6e4cb38-758e-438d-9b42-f063cc4d29ab",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7436,
+    "companies": [
+      {
+        "slug": "dcloud",
+        "name": "DCloud"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "itfb",
+        "name": "ITFB"
+      },
+      {
+        "slug": "simbirsoft",
+        "name": "Simbirsoft"
+      },
+      {
+        "slug": "ylab",
+        "name": "ylab"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "ef0bc49e-812e-4943-8e70-cf25508c4c43",
+    "title": "Как функционирует метод get() в структуре ArrayList для получения элемента по индексу?",
+    "sourceUrl": "https://sobes.tech/bank/java/ef0bc49e-812e-4943-8e70-cf25508c4c43",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 7319,
+    "companies": [
+      {
+        "slug": "hftlabs",
+        "name": "Hftlabs"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "peredovye-platezhnye-resheniya",
+        "name": "Передовые Платежные Решения"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "96c6feae-ebd6-4b2e-abbf-6df90a765580",
+    "title": "Может ли быть ситуация, когда мы кладём элемент в HashMap по ключу-объекту, а потом не можем его достать по тому же объекту?",
+    "sourceUrl": "https://sobes.tech/bank/java/96c6feae-ebd6-4b2e-abbf-6df90a765580",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7297,
+    "companies": [
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "right-line",
+        "name": "Right Line"
+      },
+      {
+        "slug": "ylab",
+        "name": "ylab"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "vtb",
+        "name": "ВТБ"
+      },
+      {
+        "slug": "gazprombank",
+        "name": "Газпромбанк"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "lutsiya",
+        "name": "луция"
+      },
+      {
+        "slug": "ooo-dinamika",
+        "name": "ООО Динамика"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "hasAnswer": true
+  },
+  {
+    "id": "fcbb7254-ca19-4e72-bfd3-ff1f979b1d4b",
+    "title": "Где находятся примитивные поля объекта в стеке и куче",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/fcbb7254-ca19-4e72-bfd3-ff1f979b1d4b",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1315,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 1",
+    "hasAnswer": true
+  },
+  {
+    "id": "b54156a4-22f7-4b2e-a835-08e5f13f2d00",
+    "title": "Преобразование List<T> в массив T[] с гарантией типа",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/b54156a4-22f7-4b2e-a835-08e5f13f2d00",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 1170,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 2",
+    "hasAnswer": true
+  },
+  {
+    "id": "d065087d-898f-4b14-9c84-7fd3ce4f7435",
+    "title": "Упорядочивание коллекции целых чисел в обратном порядке",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/d065087d-898f-4b14-9c84-7fd3ce4f7435",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1054,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 3",
+    "hasAnswer": true
+  },
+  {
+    "id": "ba4da1f2-b009-4659-92a7-759842a4bcbc",
+    "title": "Создание копии коллекции строк",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/ba4da1f2-b009-4659-92a7-759842a4bcbc",
+    "kind": "livecoding",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 1026,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 4",
+    "hasAnswer": true
+  },
+  {
+    "id": "bf9951f0-fc38-4fff-98f1-5a0879560d26",
+    "title": "Реализация глубокой копии объекта Customer",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/bf9951f0-fc38-4fff-98f1-5a0879560d26",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 969,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 5",
+    "hasAnswer": true
+  },
+  {
+    "id": "fbc0e2a6-8b72-4c69-88f9-3ea0e419c541",
+    "title": "Подсчёт количества доступных интервьюеров по типам интервью",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/fbc0e2a6-8b72-4c69-88f9-3ea0e419c541",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 919,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 6",
+    "hasAnswer": true
+  },
+  {
+    "id": "7d740da7-7b69-4346-af28-3ff7409a66cd",
+    "title": "Получение копии экземпляра класса Bird",
+    "sourceUrl": "https://sobes.tech/bank/java/livecode/7d740da7-7b69-4346-af28-3ff7409a66cd",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 859,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Java",
+    "name": "Java · задача 7",
+    "hasAnswer": true
+  }
+]

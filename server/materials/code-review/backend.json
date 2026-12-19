@@ -1,0 +1,1237 @@
+[
+  {
+    "slug": "backend-review-cart-retry",
+    "title": "Повтор запроса удваивает добавление в корзину",
+    "difficulty": "Средне",
+    "categoryLabel": "HTTP и API",
+    "tags": [
+      "HTTP",
+      "идемпотентность",
+      "транзакции"
+    ],
+    "statement": [
+      "Клиент повторяет запрос после сетевого тайм-аута. Добавление с одним ключом запроса должно менять корзину ровно один раз."
+    ],
+    "blocks": [
+      {
+        "heading": "Требования",
+        "paragraphs": [],
+        "items": [
+          "Повтор с тем же ключом и набором данных возвращает прежний результат.",
+          "Один ключ у разных аккаунтов может использоваться независимо.",
+          "Эффект должен оставаться однократным при параллельном повторе."
+        ]
+      }
+    ],
+    "environment": [
+      "Достаточно разобрать исходный код и описать проверки."
+    ],
+    "files": [
+      {
+        "name": "cart.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "def add_item(user_id, product_id, request_key):"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "    if journal.get(request_key):"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "        return journal.get(request_key)"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "    cart.increment(user_id, product_id)"
+          },
+          {
+            "num": 5,
+            "kind": "added",
+            "code": "    return journal.save(request_key, {\"status\": \"added\"})"
+          }
+        ]
+      }
+    ],
+    "url": "",
+    "answer": "Ключ надо ограничить контекстом аккаунта и операции. Чтение журнала и изменение корзины раздельны, поэтому параллельные запросы оба могут пройти проверку. Зафиксируй уникальность ключа и обновление корзины атомарно в одном хранилище, сохрани результат. Сравни параметры при повторном ключе, чтобы отличить повтор от другой операции. Проверь две конкурентные попытки, потерю ответа после записи и одинаковый ключ для разных пользователей."
+  },
+  {
+    "slug": "go-contextual-summary-stops-late",
+    "title": "Отложенное завершение фоновой обработки",
+    "difficulty": "Легко",
+    "categoryLabel": "Golang",
+    "tags": [
+      "go",
+      "goroutine lifecycle",
+      "context cancellation",
+      "HTTP body cleanup",
+      "transaction errors",
+      "idempotency"
+    ],
+    "statement": [
+      "В сервисе появился фоновый расчёт сводки по HTTP-запросу. Он должен завершаться при отмене контекста, корректно закрывать тело запроса и не оставлять незавершённые транзакции. После недавнего изменения часть запросов стала возвращать неожиданные ошибки, а иногда обработка продолжает работать после отмены. Требуется найти и исправить проблемы в PR-диффе.",
+      "Окружение: Go 1.24, только standard library. Синхронизация между горутинами допускается только через каналы, `sync.WaitGroup` и `context.Context`; скрытых зависимостей нет.",
+      "Контракт API: HTTP `POST /summaries` принимает тело-заглушку без внешних параметров и должен вернуть ровно одну строку stdout-логики в виде `summary=ok status=201`, если операция завершена успешно. В этом задании проверяется поведение кода, а не запуск реального сервера.",
+      "Требуется оценить предложенные изменения и перечислить реальные дефекты, каждый с независимой причиной и воспроизведением."
+    ],
+    "blocks": [],
+    "environment": [
+      "Go 1.24, standard library only; execution mode: review of a small PR diff; assume deterministic single-process tests, no network access, no time-based assertions, and no extra files beyond those listed."
+    ],
+    "files": [
+      {
+        "name": "go.mod",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "module example.com/summaries"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "go 1.24"
+          }
+        ]
+      },
+      {
+        "name": "summary.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package summaries"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"io\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "type Store interface {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "\tBegin(ctx context.Context) (Tx, error)"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "type Tx interface {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "\tCommit() error"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "\tRollback() error"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "func HandleSummary(w http.ResponseWriter, r *http.Request, store Store) {"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "\tdefer r.Body.Close()"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "\ttx, err := store.Begin(r.Context())"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "\tif err != nil {"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"begin failed\", http.StatusServiceUnavailable)"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tdefer tx.Rollback()"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "\t_, err = io.Copy(io.Discard, r.Body)"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "\tif err != nil {"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"read failed\", http.StatusBadRequest)"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "removed",
+            "code": "\tif err := tx.Commit(); err != nil {"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "\t\thttp.Error(w, \"commit failed\", http.StatusInternalServerError)"
+          },
+          {
+            "num": 34,
+            "kind": "added",
+            "code": "\tgo func() {"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "\t\t_ = tx.Commit()"
+          },
+          {
+            "num": 36,
+            "kind": "added",
+            "code": "\t}()"
+          },
+          {
+            "num": 37,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 38,
+            "kind": "added",
+            "code": "\tif r.Context().Err() != nil {"
+          },
+          {
+            "num": 39,
+            "kind": "added",
+            "code": "\t\thttp.Error(w, \"canceled\", http.StatusRequestTimeout)"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\tw.WriteHeader(http.StatusCreated)"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "\t_, _ = w.Write([]byte(\"summary=ok status=201\\n\"))"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/go-contextual-summary-stops-late"
+  },
+  {
+    "slug": "java-notification-hub-review",
+    "title": "Ревью изменения в узле уведомлений",
+    "difficulty": "Средне",
+    "categoryLabel": "Java",
+    "tags": [
+      "java",
+      "review",
+      "concurrency",
+      "concurrent-collections",
+      "executorservice"
+    ],
+    "statement": [
+      "В PR изменили небольшой узел доставки уведомлений для внутренней панели операций. После обновления появились нестабильные симптомы под нагрузкой: часть подписчиков иногда получает одно и то же сообщение повторно, а процесс не всегда завершается сам после выполнения сценария. Нужно провести ревью diff-а и найти реальные дефекты.",
+      "Контекст и требования:",
+      "Что нужно сделать в ревью:",
+      "Файлы ниже показывают состояние до и после PR."
+    ],
+    "blocks": [],
+    "environment": [
+      "Java 21 (Temurin/OpenJDK 21), без внешних зависимостей. Команды воспроизведения: `javac src/*.java` и `java -cp src Demo`. ОС любая, где доступен стандартный Java runtime. Дополнительной инфраструктуры, тестового фреймворка и сторонних библиотек нет."
+    ],
+    "files": [
+      {
+        "name": "src/NotificationHub.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "removed",
+            "code": "import java.util.Set;"
+          },
+          {
+            "num": 1,
+            "kind": "added",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import java.util.concurrent.ConcurrentHashMap;"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "import java.util.concurrent.CopyOnWriteArrayList;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.util.concurrent.ExecutorService;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "import java.util.concurrent.Executors;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "public final class NotificationHub implements AutoCloseable {"
+          },
+          {
+            "num": 7,
+            "kind": "removed",
+            "code": "    private final ConcurrentHashMap<String, Set<String>> subscribersByChannel = new ConcurrentHashMap<>();"
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "    private final ConcurrentHashMap<String, List<Subscriber>> subscribersByChannel = new ConcurrentHashMap<>();"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    private final ExecutorService executor = Executors.newFixedThreadPool(2);"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    public void subscribe(String channel, Subscriber subscriber) {"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        subscribersByChannel"
+          },
+          {
+            "num": 12,
+            "kind": "removed",
+            "code": "                .computeIfAbsent(channel, key -> ConcurrentHashMap.newKeySet())"
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "                .add(subscriber.id());"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "                .computeIfAbsent(channel, key -> new CopyOnWriteArrayList<>())"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "                .add(subscriber);"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "    public void unsubscribe(String channel, Subscriber subscriber) {"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "        Set<String> ids = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "        if (ids != null) {"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "            ids.remove(subscriber.id());"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "        List<Subscriber> subscribers = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "        if (subscribers != null) {"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "            subscribers.remove(subscriber);"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    public void publish(String channel, String message) {"
+          },
+          {
+            "num": 24,
+            "kind": "removed",
+            "code": "        Set<String> ids = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 25,
+            "kind": "removed",
+            "code": "        if (ids == null) {"
+          },
+          {
+            "num": 25,
+            "kind": "added",
+            "code": "        List<Subscriber> subscribers = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "        if (subscribers == null) {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "            return;"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 28,
+            "kind": "removed",
+            "code": "        for (String id : ids) {"
+          },
+          {
+            "num": 29,
+            "kind": "removed",
+            "code": "            executor.submit(() -> System.out.println(channel + \":\" + id + \" <- \" + message));"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "        for (Subscriber subscriber : subscribers) {"
+          },
+          {
+            "num": 30,
+            "kind": "added",
+            "code": "            executor.submit(() -> subscriber.onMessage(channel, message));"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    @Override"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "    public void close() {"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "        executor.shutdown();"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/Subscriber.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "public interface Subscriber {"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "    String id();"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "    void onMessage(String channel, String message);"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/Demo.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "public class Demo {"
+          },
+          {
+            "num": 2,
+            "kind": "removed",
+            "code": "    public static void main(String[] args) {"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "    public static void main(String[] args) throws Exception {"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "        try (NotificationHub hub = new NotificationHub()) {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "            hub.subscribe(\"ops\", new NamedSubscriber(\"alice\"));"
+          },
+          {
+            "num": 5,
+            "kind": "added",
+            "code": "            hub.subscribe(\"ops\", new NamedSubscriber(\"alice\"));"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "            hub.publish(\"ops\", \"deploy-started\");"
+          },
+          {
+            "num": 7,
+            "kind": "added",
+            "code": "            Thread.sleep(200);"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    private record NamedSubscriber(String id) implements Subscriber {}"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "    private record NamedSubscriber(String id) implements Subscriber {"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "        @Override"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "        public void onMessage(String channel, String message) {"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "            System.out.println(channel + \":\" + id + \" <- \" + message);"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": "        }"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "    }"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/java-notification-hub-review"
+  },
+  {
+    "slug": "python-async-upload-log-review",
+    "title": "Асинхронная отправка файлов иногда завершает запись неправильно",
+    "difficulty": "Средне",
+    "categoryLabel": "Python",
+    "tags": [
+      "python",
+      "asyncio",
+      "review",
+      "cancellation",
+      "resource-cleanup",
+      "shared-state"
+    ],
+    "statement": [
+      "Вы просматриваете PR для небольшого сервиса на Python 3.12, который принимает список путей, асинхронно открывает файлы, пишет по одному JSON-отчёту на каждый успешно обработанный файл и печатает итоговую строку в stdout. Среда выполнения: CPython 3.12, стандартная библиотека, без внешних зависимостей. Режим запуска: `python -m app` из корня проекта. Требование к контракту: при входе `['a.txt', 'b.txt']` и доступных файлах программа должна печатать ровно `processed=2 errors=0` и закрывать все открытые ресурсы. Считайте, что все имена файлов валидны, а содержимое может быть любым. Необходима ревизия diff: найдите реальные регрессии в изменённом коде; стиль и рефакторинг не являются ошибками."
+    ],
+    "blocks": [],
+    "environment": [
+      "CPython 3.12.2; standard library only; execution mode: `python -m app`; no third-party packages; OS-independent; deterministic stdout only."
+    ],
+    "files": [
+      {
+        "name": "app.py",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "from __future__ import annotations"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import asyncio"
+          },
+          {
+            "num": 4,
+            "kind": "removed",
+            "code": "from dataclasses import dataclass, field"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "from dataclasses import dataclass"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "from pathlib import Path"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "@dataclass"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "class BatchWriter:"
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    open_files: list[str] = field(default_factory=list)"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "    open_files: list[str] = None"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    async def process(self, paths: list[str]) -> tuple[int, int]:"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        processed = 0"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "        errors = 0"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "        self.open_files = []"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "        for path in paths:"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "            try:"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "                async with await asyncio.to_thread(open, path, 'r', encoding='utf-8') as f:"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "                    await asyncio.to_thread(f.read)"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "                f = await asyncio.to_thread(open, path, 'r', encoding='utf-8')"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "                await asyncio.sleep(0)"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "                await asyncio.to_thread(f.read)"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "                self.open_files.append(path)"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "                processed += 1"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "            except asyncio.CancelledError:"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "                raise"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "            except Exception:"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "                errors += 1"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "        print(f'processed={processed} errors={errors}')"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "        return processed, errors"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "async def main() -> None:"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    writer = BatchWriter()"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "    await writer.process(['a.txt', 'b.txt'])"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "if __name__ == '__main__':"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    asyncio.run(main())"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/python-async-upload-log-review"
+  },
+  {
+    "slug": "node-request-queue-drain-order",
+    "title": "Порядок обработки очереди при всплеске запросов",
+    "difficulty": "Средне",
+    "categoryLabel": "Node.js",
+    "tags": [
+      "nodejs",
+      "typescript",
+      "javascript",
+      "event-loop",
+      "stream-backpressure",
+      "request-timeouts",
+      "idempotency",
+      "async-error-handling"
+    ],
+    "statement": [
+      "Репозиторий содержит небольшой HTTP-сервис на Node.js 22 в режиме ES modules. Сервис принимает `POST /enqueue` с JSON `{ \"id\": string, \"payload\": string }` и отвечает строго в формате `OK queue= processed=`. Требуется сохранить детерминированную обработку очереди: запросы должны завершаться в порядке поступления, а ответ должен отражать состояние после постановки в очередь и возможной немедленной обработки. Среда выполнения: Node.js 22.x, ES modules, без внешних зависимостей. Планировщик и API-контракты: `createServer` из `node:http`, чтение тела через `stream`/`events`, таймаут запроса 2000 мс, идемпотентность по `id` внутри одного процесса, изоляция кэша между запросами и корректная обработка ошибок чтения потока. Для проверки используйте запуск `node src/server.js` и последовательные HTTP-запросы. Предположения: один процесс, один экземпляр сервера, файловое хранилище и БД отсутствуют."
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22.x, ES modules, no external packages, запуск `node src/server.js`"
+    ],
+    "files": [
+      {
+        "name": "src/server.js",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import { createServer } from 'node:http';"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "import { once } from 'node:events';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "const seen = new Set();"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "let queued = 0;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "let processed = 0;"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "async function readJson(req) {"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "  let body = '';"
+          },
+          {
+            "num": 10,
+            "kind": "added",
+            "code": "  req.setTimeout(2000);"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "  req.on('aborted', () => { throw new Error('aborted'); });"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "  for await (const chunk of req) body += chunk;"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  return JSON.parse(body || '{}');"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "const server = createServer(async (req, res) => {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "  if (req.method !== 'POST' || req.url !== '/enqueue') {"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    res.end('NOT_FOUND');"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    return;"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "  try {"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    const data = await readJson(req);"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    if (!data.id || typeof data.payload !== 'string') {"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "      res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "      res.end('BAD_REQUEST');"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "      return;"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 28,
+            "kind": "removed",
+            "code": "    queued += 1;"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "    if (!seen.has(data.id)) {"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "      queued += 1;"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "      seen.add(data.id);"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "      processed += 1;"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 37,
+            "kind": "added",
+            "code": "    await once(res, 'finish');"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "    res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "    res.end(`OK queue=${queued} processed=${processed}`);"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "  } catch {"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "    res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "    res.end('BAD_JSON');"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "});"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "server.listen(3000);"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/node-request-queue-drain-order"
+  }
+]

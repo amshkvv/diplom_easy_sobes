@@ -1,0 +1,1301 @@
+[
+  {
+    "id": "frontend-const-object",
+    "title": "Что произойдёт при выполнении const config = { theme: 'light' }; config.theme = 'dark';?",
+    "kind": "question",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "JavaScript"
+  },
+  {
+    "id": "frontend-strict-object-equality",
+    "title": "Чему равно a === b, если объявить const a = { id: 1 }; const b = { id: 1 };?",
+    "kind": "question",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "JavaScript"
+  },
+  {
+    "id": "frontend-loop-closure",
+    "title": "В for (let i = 0; i < 3; i++) в массив fns добавляют по () => i за итерацию. Что вернут эти функции, если вызвать их по порядку после цикла?",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "JavaScript"
+  },
+  {
+    "id": "frontend-microtask-order",
+    "title": "Что выведет браузер в текущей задаче и после неё, если код последовательно выполнит setTimeout(() => console.log('T'), 0); queueMicrotask(() => console.log('M')); console.log('S');?",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "Асинхронность в браузере"
+  },
+  {
+    "id": "frontend-fetch-http-error",
+    "title": "Браузер получил от своего сервера обычный HTTP-ответ 404 на вызов fetch('/items/42'). Как обнаружить этот ответ?",
+    "kind": "question",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "Асинхронность в браузере"
+  },
+  {
+    "id": "frontend-fetch-abort",
+    "title": "Как отменить уже начатый fetch, который ещё ждёт ответа, если запрос был создан с signal: controller.signal?",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "Асинхронность в браузере"
+  },
+  {
+    "id": "frontend-delegated-click",
+    "title": "Обработчик click висит на списке. Нужно найти вложенную кнопку button[data-action], даже если пользователь кликнул по span внутри неё. Как это сделать для обычных HTML-элементов?",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "DOM и формы"
+  },
+  {
+    "id": "frontend-input-label",
+    "title": "Как связать видимую подпись «Почта» с полем <input id=\"email\" name=\"email\" type=\"email\">, если подпись стоит рядом с полем и не оборачивает его?",
+    "kind": "question",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "DOM и формы"
+  },
+  {
+    "id": "frontend-form-button-type",
+    "title": "В HTML-форме есть <button>Показать подсказку</button>. Кнопка должна открывать подсказку без отправки формы. Как объявить её в разметке?",
+    "kind": "question",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "DOM и формы"
+  },
+  {
+    "id": "frontend-state-updaters",
+    "title": "Счётчик React хранится в useState, сейчас count === 0. Как внутри одного обработчика клика увеличить значение на два двумя последовательными вызовами setCount?",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "React"
+  },
+  {
+    "id": "frontend-stable-keys",
+    "title": "В редактируемом списке каждый элемент имеет уникальный постоянный id. Какой key поможет React сохранить локальное состояние строки при сортировке списка?",
+    "kind": "question",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "React"
+  },
+  {
+    "id": "frontend-effect-cleanup",
+    "title": "Эффект React подписывается на комнату через subscribe(roomId), а эта функция возвращает отписку. Где вызвать отписку при изменении roomId или удалении компонента?",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 0,
+    "companies": [],
+    "hasAnswer": true,
+    "source": "editorial",
+    "topic": "React"
+  },
+  {
+    "id": "985d3472-f09d-498b-a085-13bf6045e28c",
+    "title": "Что такое Web Workers и когда их используют?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/985d3472-f09d-498b-a085-13bf6045e28c",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3817,
+    "companies": [
+      {
+        "slug": "aytulabs",
+        "name": "Айтулабс"
+      },
+      {
+        "slug": "rusal",
+        "name": "РУСАЛ"
+      },
+      {
+        "slug": "transenergosnab-reakt",
+        "name": "ТрансЭнергоСнаб (реакт)"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "9b361c75-3f7c-441a-b686-e28b439482cb",
+    "title": "Расскажите про CSS-свойство position. Какие значения бывают и в чём их различия?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/9b361c75-3f7c-441a-b686-e28b439482cb",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3730,
+    "companies": [
+      {
+        "slug": "evrone",
+        "name": "Evrone"
+      },
+      {
+        "slug": "simbirsoft",
+        "name": "Simbirsoft"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "vshe",
+        "name": "ВШЭ"
+      },
+      {
+        "slug": "iri",
+        "name": "ИРИ"
+      },
+      {
+        "slug": "ooo-delay-mebel",
+        "name": "ООО Делай мебель"
+      },
+      {
+        "slug": "rusal",
+        "name": "РУСАЛ"
+      },
+      {
+        "slug": "elara",
+        "name": "Элара"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "DOM и формы",
+    "hasAnswer": true
+  },
+  {
+    "id": "53f580ca-509e-46b3-a871-dc185b1e0039",
+    "title": "Объясните разницу между cookies, sessionStorage и localStorage.",
+    "sourceUrl": "https://sobes.tech/bank/frontend/53f580ca-509e-46b3-a871-dc185b1e0039",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3729,
+    "companies": [
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ooo-delay-mebel",
+        "name": "ООО Делай мебель"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "d3a266c0-14c5-48ac-a3be-b04bf3561a4f",
+    "title": "Что такое Virtual DOM и как он работает в React?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/d3a266c0-14c5-48ac-a3be-b04bf3561a4f",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3690,
+    "companies": [
+      {
+        "slug": "data-world",
+        "name": "Data World"
+      },
+      {
+        "slug": "gigachat-",
+        "name": "GigaChat / Сбер"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "perfluence",
+        "name": "Perfluence"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "x-notes",
+        "name": "X-Notes"
+      },
+      {
+        "slug": "ao-pari-strakhovaya-kompaniya",
+        "name": "АО Пари Страховая компания"
+      },
+      {
+        "slug": "bel-integrator-alfa",
+        "name": "Бел Интегратор Альфа"
+      },
+      {
+        "slug": "veza",
+        "name": "Веза"
+      },
+      {
+        "slug": "iri",
+        "name": "ИРИ"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "mvideo-eldorado",
+        "name": "МВидео/эльдорадо"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sbermarketing",
+        "name": "Сбермаркетинг"
+      },
+      {
+        "slug": "transenergosnab-reakt",
+        "name": "ТрансЭнергоСнаб (реакт)"
+      },
+      {
+        "slug": "elektronnye-ofisnye-sistemy",
+        "name": "Электронные офисные системы"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "React",
+    "hasAnswer": true
+  },
+  {
+    "id": "e7734dee-5b3d-454e-a363-fbbb98a58c4d",
+    "title": "Что такое флаг HttpOnly у cookie?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/e7734dee-5b3d-454e-a363-fbbb98a58c4d",
+    "kind": "question",
+    "levelLabel": "Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3661,
+    "companies": [
+      {
+        "slug": "veb-most",
+        "name": "Веб-мост"
+      },
+      {
+        "slug": "neolant",
+        "name": "НЕОЛАНТ"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "0572d729-dc5f-4c6a-adf9-ca3d01bb163f",
+    "title": "В чём плюсы и минусы React по сравнению с разработкой на чистом JavaScript? Зачем использовать React?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/0572d729-dc5f-4c6a-adf9-ca3d01bb163f",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 3561,
+    "companies": [
+      {
+        "slug": "gigachat-",
+        "name": "GigaChat / Сбер"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "sib",
+        "name": "SIB"
+      },
+      {
+        "slug": "simbirsoft",
+        "name": "Simbirsoft"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "aytifaundeyshn",
+        "name": "АйтиФаундейшн"
+      },
+      {
+        "slug": "alfa-soft",
+        "name": "Альфа СОФТ"
+      },
+      {
+        "slug": "bel-integrator-alfa",
+        "name": "Бел Интегратор Альфа"
+      },
+      {
+        "slug": "glavgosekspertiza-rossii",
+        "name": "Главгосэкспертиза России"
+      },
+      {
+        "slug": "neolant",
+        "name": "НЕОЛАНТ"
+      },
+      {
+        "slug": "sbermarketing",
+        "name": "Сбермаркетинг"
+      },
+      {
+        "slug": "transenergosnab",
+        "name": "ТрансЭнергоСнаб"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "React",
+    "hasAnswer": true
+  },
+  {
+    "id": "f549a02b-390a-416f-970a-3217ccc20adf",
+    "title": "Какие теги являются запрещенными в HTML5?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/f549a02b-390a-416f-970a-3217ccc20adf",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3489,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "0396cc75-a12d-4832-83f7-fb5ef28e7303",
+    "title": "В чем заключается разница между reset.css и normalize.css?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/0396cc75-a12d-4832-83f7-fb5ef28e7303",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3393,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "DOM и формы",
+    "hasAnswer": true
+  },
+  {
+    "id": "7a562cd6-2378-4aa4-b099-170fbd9d1c03",
+    "title": "Расскажите о критическом пути рендеринга в браузере: что происходит после открытия страницы или ввода URL?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/7a562cd6-2378-4aa4-b099-170fbd9d1c03",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3339,
+    "companies": [
+      {
+        "slug": "mish",
+        "name": "Mish"
+      },
+      {
+        "slug": "selecty",
+        "name": "Selecty"
+      },
+      {
+        "slug": "mys",
+        "name": "Мыс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "DOM и формы",
+    "hasAnswer": true
+  },
+  {
+    "id": "00d1c6a6-e61d-4142-ba36-a5d9cd4fc1b1",
+    "title": "Что такое cookie и от каких угроз защищают её атрибуты HttpOnly, Secure и SameSite?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/00d1c6a6-e61d-4142-ba36-a5d9cd4fc1b1",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3320,
+    "companies": [
+      {
+        "slug": "premium-it-solution",
+        "name": "Premium IT Solution"
+      },
+      {
+        "slug": "pyrus",
+        "name": "Pyrus"
+      },
+      {
+        "slug": "veb-most",
+        "name": "Веб-мост"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "d9896055-bef3-45d2-80ed-b088e72521bd",
+    "title": "Что такое DCI и как он используется в разработке?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/d9896055-bef3-45d2-80ed-b088e72521bd",
+    "kind": "question",
+    "levelLabel": "Senior",
+    "grades": [
+      "Senior"
+    ],
+    "views": 3283,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "3c4c5d63-2545-4326-8680-b26b04f13f30",
+    "title": "Как фронт-энд взаимодействует с бэкэндом?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/3c4c5d63-2545-4326-8680-b26b04f13f30",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 3273,
+    "companies": [
+      {
+        "slug": "ign",
+        "name": "IGN"
+      },
+      {
+        "slug": "mvideo-eldorado",
+        "name": "МВидео/эльдорадо"
+      },
+      {
+        "slug": "npp-baum",
+        "name": "НПП Баум"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "dd15baef-85ce-42d2-9de2-a15e4b97b235",
+    "title": "Какие способы оптимизации приложений знаешь?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/dd15baef-85ce-42d2-9de2-a15e4b97b235",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3271,
+    "companies": [
+      {
+        "slug": "akvelon",
+        "name": "Akvelon"
+      },
+      {
+        "slug": "x-notes",
+        "name": "X-Notes"
+      },
+      {
+        "slug": "bank-psb",
+        "name": "Банк ПСБ"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "747f6767-299c-4dbd-a14d-c8b05f5c2355",
+    "title": "Что такое Virtual DOM и как он работает? Чем отличается от обычного DOM в JavaScript?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/747f6767-299c-4dbd-a14d-c8b05f5c2355",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3247,
+    "companies": [
+      {
+        "slug": "gk-tsrt",
+        "name": "ГК ЦРТ"
+      },
+      {
+        "slug": "gku-infogorod",
+        "name": "ГКУ Инфогород"
+      },
+      {
+        "slug": "mpfit",
+        "name": "МПФИТ"
+      },
+      {
+        "slug": "elara",
+        "name": "Элара"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "DOM и формы",
+    "hasAnswer": true
+  },
+  {
+    "id": "56113612-610f-499b-adbc-5fd3957348be",
+    "title": "Расскажи про замыкания (closures) в JavaScript. Как часто тебе приходится их применять на практике?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/56113612-610f-499b-adbc-5fd3957348be",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3226,
+    "companies": [
+      {
+        "slug": "bcraft",
+        "name": "BCraft"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "kostylworks",
+        "name": "Kostylworks"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "signal",
+        "name": "SIGNAL"
+      },
+      {
+        "slug": "thesis",
+        "name": "thesis"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "alfa-bank",
+        "name": "Альфа-Банк"
+      },
+      {
+        "slug": "ao-pari-strakhovaya-kompaniya",
+        "name": "АО Пари Страховая компания"
+      },
+      {
+        "slug": "braytis",
+        "name": "Брайтис"
+      },
+      {
+        "slug": "ooo-citadel",
+        "name": "ООО Цитадель"
+      },
+      {
+        "slug": "rskhb-avtomatizatsiya",
+        "name": "РСХБ-автоматизация"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "4a5502a2-20cb-4ff7-953e-bdc4c629fe80",
+    "title": "Чем отличаются обычный script, script с async и script с defer? Если на странице несколько тегов script, в каком порядке они загрузятся и выполнятся?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/4a5502a2-20cb-4ff7-953e-bdc4c629fe80",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3183,
+    "companies": [
+      {
+        "slug": "mish",
+        "name": "Mish"
+      },
+      {
+        "slug": "uzum-bank",
+        "name": "Uzum Bank"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Асинхронность в браузере",
+    "hasAnswer": true
+  },
+  {
+    "id": "b6556ba2-ec63-4174-91ed-111d92d44b7d",
+    "title": "Чем отличаются interface и type в TypeScript, что используете и почему?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/b6556ba2-ec63-4174-91ed-111d92d44b7d",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3143,
+    "companies": [
+      {
+        "slug": "akvelon",
+        "name": "Akvelon"
+      },
+      {
+        "slug": "data-world",
+        "name": "Data World"
+      },
+      {
+        "slug": "kostylworks",
+        "name": "Kostylworks"
+      },
+      {
+        "slug": "premium-it-solution",
+        "name": "Premium IT Solution"
+      },
+      {
+        "slug": "x-notes",
+        "name": "X-Notes"
+      },
+      {
+        "slug": "alabuga",
+        "name": "Алабуга"
+      },
+      {
+        "slug": "alor",
+        "name": "Алор+"
+      },
+      {
+        "slug": "nits-inkomsistem",
+        "name": "АО НИЦ Инкомсистем"
+      },
+      {
+        "slug": "bank-renessans",
+        "name": "Банк Ренессанс"
+      },
+      {
+        "slug": "gku-infogorod",
+        "name": "ГКУ Инфогород"
+      },
+      {
+        "slug": "dit-moskvy",
+        "name": "ДИТ Москвы"
+      },
+      {
+        "slug": "lantan",
+        "name": "Лантан"
+      },
+      {
+        "slug": "mvideo-eldorado",
+        "name": "МВидео/эльдорадо"
+      },
+      {
+        "slug": "moskovskij-kreditnyj-bank",
+        "name": "Московский Кредитный Банк"
+      },
+      {
+        "slug": "mts-bank",
+        "name": "МТС Банк"
+      },
+      {
+        "slug": "rskhb",
+        "name": "РСХБ"
+      },
+      {
+        "slug": "rskhb-avtomatizatsiya",
+        "name": "РСХБ-автоматизация"
+      },
+      {
+        "slug": "rusal",
+        "name": "РУСАЛ"
+      },
+      {
+        "slug": "sberinfra-cloud",
+        "name": "СберInfra.cloud"
+      },
+      {
+        "slug": "transenergosnab",
+        "name": "ТрансЭнергоСнаб"
+      },
+      {
+        "slug": "khayerlab",
+        "name": "Хайерлаб"
+      },
+      {
+        "slug": "elektronnye-ofisnye-sistemy",
+        "name": "Электронные офисные системы"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "TypeScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "bcc90772-6b40-4dc7-bf7b-0089d861f41f",
+    "title": "Работали ли вы с useLayoutEffect и чем он отличается от useEffect?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/bcc90772-6b40-4dc7-bf7b-0089d861f41f",
+    "kind": "question",
+    "levelLabel": "Middle–Senior",
+    "grades": [
+      "Middle",
+      "Senior"
+    ],
+    "views": 3140,
+    "companies": [
+      {
+        "slug": "cloud",
+        "name": "Cloud"
+      },
+      {
+        "slug": "evrone",
+        "name": "Evrone"
+      },
+      {
+        "slug": "igd-group",
+        "name": "IGD Group"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "sbercib",
+        "name": "SberCIB"
+      },
+      {
+        "slug": "selecty",
+        "name": "Selecty"
+      },
+      {
+        "slug": "sib",
+        "name": "SIB"
+      },
+      {
+        "slug": "true-engineering",
+        "name": "True Engineering"
+      },
+      {
+        "slug": "type",
+        "name": "Type"
+      },
+      {
+        "slug": "x-notes",
+        "name": "X-Notes"
+      },
+      {
+        "slug": "glavgosekspertiza-rossii",
+        "name": "Главгосэкспертиза России"
+      },
+      {
+        "slug": "iri",
+        "name": "ИРИ"
+      },
+      {
+        "slug": "neyroved",
+        "name": "нейровэд"
+      },
+      {
+        "slug": "rskhb",
+        "name": "РСХБ"
+      },
+      {
+        "slug": "rskhb-avtomatizatsiya",
+        "name": "РСХБ-автоматизация"
+      },
+      {
+        "slug": "rusal",
+        "name": "РУСАЛ"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sbermarketing",
+        "name": "Сбермаркетинг"
+      },
+      {
+        "slug": "skif-treyd",
+        "name": "Скиф трейд"
+      },
+      {
+        "slug": "transneft",
+        "name": "Транснефть"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "React",
+    "hasAnswer": true
+  },
+  {
+    "id": "0daf9b70-e614-4e0f-8daa-5d7b88d54616",
+    "title": "Приходилось пользоваться методами call, apply и bind? Объясни их назначение и различия.",
+    "sourceUrl": "https://sobes.tech/bank/frontend/0daf9b70-e614-4e0f-8daa-5d7b88d54616",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3092,
+    "companies": [
+      {
+        "slug": "evateam-angulyar",
+        "name": "EvaTeam (ангуляр)"
+      },
+      {
+        "slug": "pyrus",
+        "name": "Pyrus"
+      },
+      {
+        "slug": "simbirsoft",
+        "name": "Simbirsoft"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "9a6683f4-a1fa-4424-a7ba-609e8fdb54a2",
+    "title": "Расскажи про дженерики (generics) в TypeScript: что это такое и как используешь в работе?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/9a6683f4-a1fa-4424-a7ba-609e8fdb54a2",
+    "kind": "question",
+    "levelLabel": "Middle–Middle",
+    "grades": [
+      "Middle"
+    ],
+    "views": 3062,
+    "companies": [
+      {
+        "slug": "bcraft",
+        "name": "BCraft"
+      },
+      {
+        "slug": "data-world",
+        "name": "Data World"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "selecty",
+        "name": "Selecty"
+      },
+      {
+        "slug": "thesis",
+        "name": "thesis"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "wb-bank",
+        "name": "WB банк"
+      },
+      {
+        "slug": "alabuga",
+        "name": "Алабуга"
+      },
+      {
+        "slug": "lantan",
+        "name": "Лантан"
+      },
+      {
+        "slug": "mvideo-eldorado",
+        "name": "МВидео/эльдорадо"
+      },
+      {
+        "slug": "rusal",
+        "name": "РУСАЛ"
+      },
+      {
+        "slug": "transneft",
+        "name": "Транснефть"
+      },
+      {
+        "slug": "khayerlab",
+        "name": "Хайерлаб"
+      },
+      {
+        "slug": "elektronnye-ofisnye-sistemy",
+        "name": "Электронные офисные системы"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "TypeScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "5db1f213-79ba-46cd-867c-d5dbc8c3dbcb",
+    "title": "Может ли Function Expression быть именованным и зачем может понадобиться имя функции?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/5db1f213-79ba-46cd-867c-d5dbc8c3dbcb",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3045,
+    "companies": [
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "secreate",
+        "name": "Secreate"
+      },
+      {
+        "slug": "x-notes",
+        "name": "X-Notes"
+      },
+      {
+        "slug": "maksimum",
+        "name": "МАКСИМУМ"
+      },
+      {
+        "slug": "otp-bank",
+        "name": "ОТП Банк"
+      },
+      {
+        "slug": "tim-fors-proekt-sber",
+        "name": "ТИМ ФОРС (проект Сбер)"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "4b61ec67-585c-40f4-92d9-2ad3e6623118",
+    "title": "Расскажи про CSS box-sizing: content-box и border-box — для чего используются, в каких случаях применяешь?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/4b61ec67-585c-40f4-92d9-2ad3e6623118",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3014,
+    "companies": [
+      {
+        "slug": "thesis",
+        "name": "thesis"
+      },
+      {
+        "slug": "true-engineering",
+        "name": "True Engineering"
+      },
+      {
+        "slug": "skif-treyd",
+        "name": "Скиф трейд"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "DOM и формы",
+    "hasAnswer": true
+  },
+  {
+    "id": "2201b7d3-e396-41fb-aa0f-ce39253e7ad2",
+    "title": "Что такое cookies, как они работают, кто их устанавливает и можно ли получить к ним доступ из JavaScript? Как cookie попадает на клиент и какие у неё есть атрибуты? Может ли cookie жить бесконечно?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/2201b7d3-e396-41fb-aa0f-ce39253e7ad2",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 2898,
+    "companies": [
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "mish",
+        "name": "Mish"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "e853ddaa-a1c9-4462-a8b7-6cd82132bf0b",
+    "title": "Что такое относительная ссылка?",
+    "sourceUrl": "https://sobes.tech/bank/frontend/e853ddaa-a1c9-4462-a8b7-6cd82132bf0b",
+    "kind": "question",
+    "levelLabel": "Intern–Junior",
+    "grades": [
+      "Intern",
+      "Junior"
+    ],
+    "views": 2893,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "hasAnswer": true
+  },
+  {
+    "id": "5b9d48c3-5acf-4b02-9917-8b80d873d2b0",
+    "title": "Определение типа payload в зависимости от значения action.type",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/5b9d48c3-5acf-4b02-9917-8b80d873d2b0",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1532,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "name": "JavaScript · задача 1",
+    "hasAnswer": true
+  },
+  {
+    "id": "e9161266-153e-45a3-9ea3-51d18d981d66",
+    "title": "Вывод чисел с заменой кратных 3 и 5",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/e9161266-153e-45a3-9ea3-51d18d981d66",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1463,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "name": "JavaScript · задача 2",
+    "hasAnswer": true
+  },
+  {
+    "id": "868cd298-da35-45dc-999d-c239fe68432d",
+    "title": "Переписать и оптимизировать React‑компоненты",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/868cd298-da35-45dc-999d-c239fe68432d",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1403,
+    "companies": [
+      {
+        "slug": "pari",
+        "name": "Pari"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "React",
+    "name": "React · задача 3",
+    "hasAnswer": true
+  },
+  {
+    "id": "744c4418-837b-4557-aeca-28ee89584b1a",
+    "title": "Самописный debounce‑механизм",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/744c4418-837b-4557-aeca-28ee89584b1a",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1355,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "name": "JavaScript · задача 4",
+    "hasAnswer": true
+  },
+  {
+    "id": "31739c2b-bfc9-4a9d-9910-e3abbbf77144",
+    "title": "Функция, удаляющая символ после заданного количества повторов",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/31739c2b-bfc9-4a9d-9910-e3abbbf77144",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1261,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "name": "JavaScript · задача 5",
+    "hasAnswer": true
+  },
+  {
+    "id": "bc762149-567a-4afc-858f-ad87b091fdea",
+    "title": "Результат выполнения цепочки Promise в консоли",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/bc762149-567a-4afc-858f-ad87b091fdea",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1208,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Асинхронность в браузере",
+    "name": "Асинхронность в браузере · задача 6",
+    "hasAnswer": true
+  },
+  {
+    "id": "ef146f45-aeec-4d85-bbe6-bdcf86081d86",
+    "title": "Функция, возвращающая уникальные элементы массива",
+    "sourceUrl": "https://sobes.tech/bank/frontend/livecode/ef146f45-aeec-4d85-bbe6-bdcf86081d86",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 1117,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "JavaScript",
+    "name": "JavaScript · задача 7",
+    "hasAnswer": true
+  }
+]

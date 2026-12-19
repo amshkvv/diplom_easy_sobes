@@ -1,0 +1,1692 @@
+[
+  {
+    "slug": "java-notification-hub-review",
+    "title": "Ревью изменения в узле уведомлений",
+    "difficulty": "Средне",
+    "categoryLabel": "Java",
+    "tags": [
+      "java",
+      "review",
+      "concurrency",
+      "concurrent-collections",
+      "executorservice"
+    ],
+    "statement": [
+      "В PR изменили небольшой узел доставки уведомлений для внутренней панели операций. После обновления появились нестабильные симптомы под нагрузкой: часть подписчиков иногда получает одно и то же сообщение повторно, а процесс не всегда завершается сам после выполнения сценария. Нужно провести ревью diff-а и найти реальные дефекты.",
+      "Контекст и требования:",
+      "Что нужно сделать в ревью:",
+      "Файлы ниже показывают состояние до и после PR."
+    ],
+    "blocks": [],
+    "environment": [
+      "Java 21 (Temurin/OpenJDK 21), без внешних зависимостей. Команды воспроизведения: `javac src/*.java` и `java -cp src Demo`. ОС любая, где доступен стандартный Java runtime. Дополнительной инфраструктуры, тестового фреймворка и сторонних библиотек нет."
+    ],
+    "files": [
+      {
+        "name": "src/NotificationHub.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "removed",
+            "code": "import java.util.Set;"
+          },
+          {
+            "num": 1,
+            "kind": "added",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import java.util.concurrent.ConcurrentHashMap;"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "import java.util.concurrent.CopyOnWriteArrayList;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.util.concurrent.ExecutorService;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "import java.util.concurrent.Executors;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "public final class NotificationHub implements AutoCloseable {"
+          },
+          {
+            "num": 7,
+            "kind": "removed",
+            "code": "    private final ConcurrentHashMap<String, Set<String>> subscribersByChannel = new ConcurrentHashMap<>();"
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "    private final ConcurrentHashMap<String, List<Subscriber>> subscribersByChannel = new ConcurrentHashMap<>();"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    private final ExecutorService executor = Executors.newFixedThreadPool(2);"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    public void subscribe(String channel, Subscriber subscriber) {"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        subscribersByChannel"
+          },
+          {
+            "num": 12,
+            "kind": "removed",
+            "code": "                .computeIfAbsent(channel, key -> ConcurrentHashMap.newKeySet())"
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "                .add(subscriber.id());"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "                .computeIfAbsent(channel, key -> new CopyOnWriteArrayList<>())"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "                .add(subscriber);"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "    public void unsubscribe(String channel, Subscriber subscriber) {"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "        Set<String> ids = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "        if (ids != null) {"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "            ids.remove(subscriber.id());"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "        List<Subscriber> subscribers = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "        if (subscribers != null) {"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "            subscribers.remove(subscriber);"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    public void publish(String channel, String message) {"
+          },
+          {
+            "num": 24,
+            "kind": "removed",
+            "code": "        Set<String> ids = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 25,
+            "kind": "removed",
+            "code": "        if (ids == null) {"
+          },
+          {
+            "num": 25,
+            "kind": "added",
+            "code": "        List<Subscriber> subscribers = subscribersByChannel.get(channel);"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "        if (subscribers == null) {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "            return;"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 28,
+            "kind": "removed",
+            "code": "        for (String id : ids) {"
+          },
+          {
+            "num": 29,
+            "kind": "removed",
+            "code": "            executor.submit(() -> System.out.println(channel + \":\" + id + \" <- \" + message));"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "        for (Subscriber subscriber : subscribers) {"
+          },
+          {
+            "num": 30,
+            "kind": "added",
+            "code": "            executor.submit(() -> subscriber.onMessage(channel, message));"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    @Override"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "    public void close() {"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "        executor.shutdown();"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/Subscriber.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "public interface Subscriber {"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "    String id();"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "    void onMessage(String channel, String message);"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/Demo.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "public class Demo {"
+          },
+          {
+            "num": 2,
+            "kind": "removed",
+            "code": "    public static void main(String[] args) {"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "    public static void main(String[] args) throws Exception {"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "        try (NotificationHub hub = new NotificationHub()) {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "            hub.subscribe(\"ops\", new NamedSubscriber(\"alice\"));"
+          },
+          {
+            "num": 5,
+            "kind": "added",
+            "code": "            hub.subscribe(\"ops\", new NamedSubscriber(\"alice\"));"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "            hub.publish(\"ops\", \"deploy-started\");"
+          },
+          {
+            "num": 7,
+            "kind": "added",
+            "code": "            Thread.sleep(200);"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    private record NamedSubscriber(String id) implements Subscriber {}"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "    private record NamedSubscriber(String id) implements Subscriber {"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "        @Override"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "        public void onMessage(String channel, String message) {"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "            System.out.println(channel + \":\" + id + \" <- \" + message);"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": "        }"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "    }"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/java-notification-hub-review"
+  },
+  {
+    "slug": "java-report-export-cleanup",
+    "title": "Проверка PR: экспорт отчёта и очистка временных файлов",
+    "difficulty": "Легко",
+    "categoryLabel": "Java",
+    "tags": [
+      "java",
+      "review",
+      "resource lifecycle",
+      "io",
+      "temp-files",
+      "cli"
+    ],
+    "statement": [
+      "В CLI‑утилите для локальной обработки отчётов появился PR с изменениями в экспорте данных во временный файл. Нужно провести code review и найти дефекты поведения.",
+      "Контекст и требования:",
+      "Что нужно сделать:",
+      "Шаги воспроизведения:"
+    ],
+    "blocks": [],
+    "environment": [
+      "Java 21, стандартная библиотека, код компилируется через `javac` и запускается как обычный CLI-процесс без дополнительных зависимостей. Для проверки сценария ошибки чтения достаточно создать наследника `ReportExporter` в том же пакете и переопределить `readBack(Path)`."
+    ],
+    "files": [
+      {
+        "name": "src/ReportExporter.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import java.io.IOException;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import java.nio.charset.StandardCharsets;"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import java.nio.file.Files;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.nio.file.Path;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "public class ReportExporter {"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    public String exportCsv(List<String> rows) throws IOException {"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "        Path file = Files.createTempFile(\"report-\", \".csv\");"
+          },
+          {
+            "num": 10,
+            "kind": "removed",
+            "code": "        try {"
+          },
+          {
+            "num": 11,
+            "kind": "removed",
+            "code": "            writeRows(file, rows);"
+          },
+          {
+            "num": 12,
+            "kind": "removed",
+            "code": "            return readBack(file);"
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "        } finally {"
+          },
+          {
+            "num": 10,
+            "kind": "added",
+            "code": "        writeRows(file, rows);"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "        String result = readBack(file);"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "        if (!rows.isEmpty()) {"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "            Files.deleteIfExists(file);"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "        return result;"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    protected String readBack(Path file) throws IOException {"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "        return Files.readString(file, StandardCharsets.UTF_8);"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "    private void writeRows(Path file, List<String> rows) throws IOException {"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "        StringBuilder content = new StringBuilder();"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "        for (String row : rows) {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "            content.append(row).append(System.lineSeparator());"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "        Files.writeString(file, content.toString(), StandardCharsets.UTF_8);"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/Main.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import java.io.IOException;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "public class Main {"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "    public static void main(String[] args) throws IOException {"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "        ReportExporter exporter = new ReportExporter();"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "        String csv = exporter.exportCsv(List.of(\"alpha\", \"beta\"));"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "        System.out.print(csv);"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/java-report-export-cleanup"
+  },
+  {
+    "slug": "java-customer-order-cache-review",
+    "title": "Ревью изменения в кэше заказов: записи иногда теряются после повторных обновлений",
+    "difficulty": "Сложно",
+    "categoryLabel": "Java",
+    "tags": [
+      "java",
+      "review",
+      "equals-and-hashCode",
+      "concurrent-collections",
+      "mutable-shared-state"
+    ],
+    "statement": [
+      "Нужно провести ревью небольшого PR для Java 21. Сервис работает в одном JVM-процессе, без сторонних зависимостей, только стандартная библиотека. Запуск: `javac --release 21 *.java && java OrderCacheDemo`. Контракт: `OrderCache` принимает события обновления заказа и хранит последнюю версию по `orderId`; метод `snapshot()` должен возвращать согласованный снимок текущего состояния без дубликатов ключей. Входные данные для воспроизведения не требуются — поведение проверяется через `main`. В `before` коде поведение корректно для одиночных обновлений и базового снимка. В `after` внесены изменения для ускорения и упрощения кэша; ревью нужно найти дефекты, из-за которых после повторных обновлений и при сравнениях заказов состояние становится некорректным. Предположения: все вызовы происходят внутри одного процесса, но обновления могут приходить из нескольких потоков; `Order` считается идентичным по `orderId`."
+    ],
+    "blocks": [],
+    "environment": [
+      "Java 21, standard library only, no build tool, execution mode: `javac --release 21 *.java && java OrderCacheDemo`"
+    ],
+    "files": [
+      {
+        "name": "Order.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import java.util.Objects;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "public final class Order {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "    private final String orderId;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "    private final int version;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "    private final String status;"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    public Order(String orderId, int version, String status) {"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "        this.orderId = Objects.requireNonNull(orderId);"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "        this.version = version;"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "        this.status = Objects.requireNonNull(status);"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    public String orderId() { return orderId; }"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    public int version() { return version; }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "    public String status() { return status; }"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "    @Override"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    public boolean equals(Object o) {"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "        if (this == o) return true;"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "        if (!(o instanceof Order order)) return false;"
+          },
+          {
+            "num": 22,
+            "kind": "removed",
+            "code": "        return orderId.equals(order.orderId);"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "        return version == order.version && orderId.equals(order.orderId);"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    @Override"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "    public int hashCode() {"
+          },
+          {
+            "num": 27,
+            "kind": "removed",
+            "code": "        return orderId.hashCode();"
+          },
+          {
+            "num": 27,
+            "kind": "added",
+            "code": "        return Objects.hash(orderId, version);"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "    @Override"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "    public String toString() {"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "        return orderId + \":\" + version + \":\" + status;"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "OrderCache.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "removed",
+            "code": "import java.util.ArrayList;"
+          },
+          {
+            "num": 2,
+            "kind": "removed",
+            "code": "import java.util.LinkedHashMap;"
+          },
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 4,
+            "kind": "removed",
+            "code": "import java.util.Map;"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "import java.util.concurrent.ConcurrentHashMap;"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "import java.util.concurrent.ConcurrentMap;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "public final class OrderCache {"
+          },
+          {
+            "num": 7,
+            "kind": "removed",
+            "code": "    private final Map<String, Order> latest = new LinkedHashMap<>();"
+          },
+          {
+            "num": 6,
+            "kind": "added",
+            "code": "    private final ConcurrentMap<Order, Order> latest = new ConcurrentHashMap<>();"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    public synchronized void apply(Order order) {"
+          },
+          {
+            "num": 10,
+            "kind": "removed",
+            "code": "        latest.put(order.orderId(), order);"
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "    public void apply(Order order) {"
+          },
+          {
+            "num": 9,
+            "kind": "added",
+            "code": "        latest.put(order, order);"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "    public synchronized List<Order> snapshot() {"
+          },
+          {
+            "num": 14,
+            "kind": "removed",
+            "code": "        return new ArrayList<>(latest.values());"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "    public List<Order> snapshot() {"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "        return List.copyOf(latest.values());"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "OrderCacheDemo.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "public class OrderCacheDemo {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "    public static void main(String[] args) {"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "        OrderCache cache = new OrderCache();"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "        cache.apply(new Order(\"A-1\", 1, \"NEW\"));"
+          },
+          {
+            "num": 7,
+            "kind": "added",
+            "code": "        cache.apply(new Order(\"A-1\", 2, \"PAID\"));"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "        cache.apply(new Order(\"B-2\", 1, \"NEW\"));"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "        List<Order> snapshot = cache.snapshot();"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "        System.out.println(snapshot);"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/java-customer-order-cache-review"
+  },
+  {
+    "slug": "java-payment-settlement-boundary-review",
+    "title": "Проверка PR: граница фиксации операции оплаты смещена",
+    "difficulty": "Легко",
+    "categoryLabel": "Java",
+    "tags": [
+      "java",
+      "review",
+      "transaction-boundaries",
+      "completablefuture",
+      "mutable-shared-state"
+    ],
+    "statement": [
+      "Нужно провести ревью небольшого изменения в сервисе учёта платежей. Фича принимает платёж, обновляет локальное хранилище и запускает фоновую отправку уведомления после успешной фиксации. Ожидается, что: 1) статус транзакции меняется только после подтверждённой записи в хранилище; 2) при сбое отправки уведомления сам платёж остаётся успешно записанным; 3) повторный вызов с тем же paymentId не создаёт вторую запись. Среда выполнения: Java 21, стандартная библиотека, запуск без дополнительных зависимостей. Сборка и тестирование выполняются обычным `javac`/`java` в одном процессе."
+    ],
+    "blocks": [],
+    "environment": [
+      "Java 21, standard library only; execution via javac/java; no external dependencies; single-process review scenario"
+    ],
+    "files": [
+      {
+        "name": "src/main/java/payments/PaymentRecord.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package payments;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "public final class PaymentRecord {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "    private final String paymentId;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "    private final int amount;"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "    private final String status;"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    public PaymentRecord(String paymentId, int amount, String status) {"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "        this.paymentId = paymentId;"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "        this.amount = amount;"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "        this.status = status;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "    public String paymentId() { return paymentId; }"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    public int amount() { return amount; }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "    public String status() { return status; }"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/main/java/payments/PaymentRepository.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package payments;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import java.util.HashMap;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.util.Map;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "public final class PaymentRepository {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    private final Map<String, PaymentRecord> records = new HashMap<>();"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    public synchronized boolean saveIfAbsent(PaymentRecord record) {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "        if (records.containsKey(record.paymentId())) return false;"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "        records.put(record.paymentId(), record);"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        return true;"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    public synchronized int size() { return records.size(); }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "    public synchronized PaymentRecord find(String paymentId) { return records.get(paymentId); }"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/main/java/payments/PaymentService.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package payments;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import java.util.concurrent.CompletableFuture;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.util.concurrent.Executor;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "public final class PaymentService {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    private final PaymentRepository repository;"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "    private final Executor executor;"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    public PaymentService(PaymentRepository repository, Executor executor) {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "        this.repository = repository;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        this.executor = executor;"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    public CompletableFuture<Boolean> settle(String paymentId, int amount) {"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "        CompletableFuture<Boolean> ack = CompletableFuture.supplyAsync(() -> true, executor);"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "        boolean stored = repository.saveIfAbsent(new PaymentRecord(paymentId, amount, \"SETTLED\"));"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "        if (!stored) return CompletableFuture.completedFuture(false);"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "        return CompletableFuture.supplyAsync(() -> true, executor);"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "        return ack;"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/java-payment-settlement-boundary-review"
+  },
+  {
+    "slug": "java-batch-preview-async-reporting",
+    "title": "Ревью PR: асинхронная подготовка превью файлов стала вести себя нестабильно",
+    "difficulty": "Средне",
+    "categoryLabel": "Java",
+    "tags": [
+      "java",
+      "review",
+      "completablefuture",
+      "async",
+      "error-handling",
+      "ordering"
+    ],
+    "statement": [
+      "В PR изменили сервис пакетной подготовки превью для файлов. По контракту метод `build(List fileIds)` должен:",
+      "Нужно проверить изменения в PR и найти проблемы в реализации относительно этого контракта.",
+      "Предположения и запуск:"
+    ],
+    "blocks": [],
+    "environment": [
+      "Java 21, стандартная библиотека, запуск в обычном JVM-процессе. Дополнительных зависимостей, фреймворков и генерации кода нет."
+    ],
+    "files": [
+      {
+        "name": "src/main/java/example/BatchPreviewResult.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package example;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.util.Map;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "public record BatchPreviewResult(List<String> files, Map<String, String> failures) {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/main/java/example/PreviewGateway.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package example;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "public interface PreviewGateway {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "    String loadPreview(String fileId);"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/main/java/example/BatchPreviewService.java",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package example;"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import java.util.ArrayList;"
+          },
+          {
+            "num": 4,
+            "kind": "removed",
+            "code": "import java.util.LinkedHashMap;"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "import java.util.List;"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "import java.util.Map;"
+          },
+          {
+            "num": 6,
+            "kind": "added",
+            "code": "import java.util.concurrent.CompletableFuture;"
+          },
+          {
+            "num": 7,
+            "kind": "added",
+            "code": "import java.util.concurrent.ConcurrentHashMap;"
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "import java.util.concurrent.ConcurrentLinkedQueue;"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "public class BatchPreviewService {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    private final PreviewGateway gateway;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    public BatchPreviewService(PreviewGateway gateway) {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "        this.gateway = gateway;"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "    public BatchPreviewResult build(List<String> fileIds) {"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "        List<String> files = new ArrayList<>();"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "        Map<String, String> failures = new LinkedHashMap<>();"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "        ConcurrentLinkedQueue<String> files = new ConcurrentLinkedQueue<>();"
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "        Map<String, String> failures = new ConcurrentHashMap<>();"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "        List<CompletableFuture<Void>> tasks = new ArrayList<>();"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "        for (String fileId : fileIds) {"
+          },
+          {
+            "num": 20,
+            "kind": "removed",
+            "code": "            try {"
+          },
+          {
+            "num": 21,
+            "kind": "removed",
+            "code": "                files.add(gateway.loadPreview(fileId));"
+          },
+          {
+            "num": 22,
+            "kind": "removed",
+            "code": "            } catch (RuntimeException ex) {"
+          },
+          {
+            "num": 23,
+            "kind": "removed",
+            "code": "                failures.put(fileId, ex.getMessage());"
+          },
+          {
+            "num": 24,
+            "kind": "removed",
+            "code": "            }"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "            CompletableFuture<Void> task = CompletableFuture"
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": "                    .supplyAsync(() -> gateway.loadPreview(fileId))"
+          },
+          {
+            "num": 25,
+            "kind": "added",
+            "code": "                    .thenAccept(files::add)"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "                    .exceptionally(ex -> {"
+          },
+          {
+            "num": 27,
+            "kind": "added",
+            "code": "                        return null;"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "                    });"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "            tasks.add(task);"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "        }"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "        CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new)).join();"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "        return new BatchPreviewResult(List.copyOf(files), Map.copyOf(failures));"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/java-batch-preview-async-reporting"
+  }
+]

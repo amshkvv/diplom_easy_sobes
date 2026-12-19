@@ -1,0 +1,1998 @@
+[
+  {
+    "id": "dc9c1b84-dc88-4419-b66b-0669f0be3cee",
+    "title": "Каковы твои ожидания по заработной плате?",
+    "sourceUrl": "https://sobes.tech/bank/go/dc9c1b84-dc88-4419-b66b-0669f0be3cee",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 8566,
+    "companies": [
+      {
+        "slug": "2gis",
+        "name": "2gis"
+      },
+      {
+        "slug": "cloud",
+        "name": "Cloud"
+      },
+      {
+        "slug": "cloud-advisor",
+        "name": "Cloud Advisor"
+      },
+      {
+        "slug": "evrone",
+        "name": "Evrone"
+      },
+      {
+        "slug": "faceapp",
+        "name": "FaceApp"
+      },
+      {
+        "slug": "flant",
+        "name": "Flant"
+      },
+      {
+        "slug": "hi-rockits",
+        "name": "Hi Rockits"
+      },
+      {
+        "slug": "hr",
+        "name": "HR"
+      },
+      {
+        "slug": "iiko",
+        "name": "iiko"
+      },
+      {
+        "slug": "ivi",
+        "name": "ivi"
+      },
+      {
+        "slug": "javacode",
+        "name": "JavaCode"
+      },
+      {
+        "slug": "lofty",
+        "name": "Lofty"
+      },
+      {
+        "slug": "maxbit-solutions",
+        "name": "MaxBit solutions"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "plata",
+        "name": "plata"
+      },
+      {
+        "slug": "rwb-obedinyonnaya-kompaniya-wildberries-i-russ",
+        "name": "RWB (Объединённая компания Wildberries и Russ)"
+      },
+      {
+        "slug": "servicepipi",
+        "name": "Servicepipi"
+      },
+      {
+        "slug": "shopfully",
+        "name": "Shopfully"
+      },
+      {
+        "slug": "stroki",
+        "name": "Stroki"
+      },
+      {
+        "slug": "umbrella",
+        "name": "Umbrella"
+      },
+      {
+        "slug": "vk-cloud",
+        "name": "VK Cloud"
+      },
+      {
+        "slug": "wildberries-russ-bank",
+        "name": "Wildberries & Russ Bank"
+      },
+      {
+        "slug": "wilix",
+        "name": "wilix"
+      },
+      {
+        "slug": "x5",
+        "name": "X5"
+      },
+      {
+        "slug": "x5-group",
+        "name": "X5 group"
+      },
+      {
+        "slug": "x5-tech",
+        "name": "X5 tech"
+      },
+      {
+        "slug": "x5-tech-x5-group",
+        "name": "X5 Tech (X5 Group)"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "ajteko",
+        "name": "айтеко"
+      },
+      {
+        "slug": "aero",
+        "name": "АЭРО"
+      },
+      {
+        "slug": "bazis",
+        "name": "Базис"
+      },
+      {
+        "slug": "vkusvill",
+        "name": "ВкусВилл"
+      },
+      {
+        "slug": "goulang",
+        "name": "Гоуланг"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "mts-bank",
+        "name": "МТС Банк"
+      },
+      {
+        "slug": "protey",
+        "name": "ПРОТЕЙ"
+      },
+      {
+        "slug": "shtrafov-net",
+        "name": "Штрафов нет"
+      },
+      {
+        "slug": "yuztekh",
+        "name": "Юзтех"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "63920b49-fb23-49d8-bc9b-9e31fdd38bb3",
+    "title": "Как устроен runtime Go?",
+    "sourceUrl": "https://sobes.tech/bank/go/63920b49-fb23-49d8-bc9b-9e31fdd38bb3",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 8092,
+    "companies": [
+      {
+        "slug": "clearway",
+        "name": "ClearWay"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "sbk-parus",
+        "name": "СБК ПАРУС"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "17b9379d-55c9-4d78-a5e1-da052bd73927",
+    "title": "Какие типы данных можно использовать в качестве ключа для map? Можно ли использовать массив как ключ?",
+    "sourceUrl": "https://sobes.tech/bank/go/17b9379d-55c9-4d78-a5e1-da052bd73927",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7896,
+    "companies": [
+      {
+        "slug": "ecom",
+        "name": "Ecom"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "startribe",
+        "name": "Startribe"
+      },
+      {
+        "slug": "waterwal",
+        "name": "WaterWal"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "kadrovoe-agentstvo-bwg",
+        "name": "Кадровое агентство BWG"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "magnum",
+        "name": "Магнум"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "cifrovaya-evolyuciya",
+        "name": "Цифровая Эволюция"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "4ed30bc8-7506-4589-aadf-e8e71423e1df",
+    "title": "Расскажи про примитивы синхронизации в Go.",
+    "sourceUrl": "https://sobes.tech/bank/go/4ed30bc8-7506-4589-aadf-e8e71423e1df",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7548,
+    "companies": [
+      {
+        "slug": "101hr",
+        "name": "101ХР"
+      },
+      {
+        "slug": "altdev",
+        "name": "AltDev"
+      },
+      {
+        "slug": "hello",
+        "name": "Hello"
+      },
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ozon-finteh",
+        "name": "Ozon Финтех"
+      },
+      {
+        "slug": "prediva",
+        "name": "Prediva"
+      },
+      {
+        "slug": "rwb",
+        "name": "RWB"
+      },
+      {
+        "slug": "selectel",
+        "name": "Selectel"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "vk-cloud",
+        "name": "VK Cloud"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "yandex-eats",
+        "name": "Yandex Eats"
+      },
+      {
+        "slug": "vajldberris",
+        "name": "Вайлдберрис"
+      },
+      {
+        "slug": "zashchita-info-trans-z-it",
+        "name": "Защита Инфо Транс z-it"
+      },
+      {
+        "slug": "kasperskij",
+        "name": "Касперский"
+      },
+      {
+        "slug": "laboratoriya-kasperskogo",
+        "name": "Лаборатория Касперского"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "ooo-maks",
+        "name": "ООО Макс"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "rigla-zdravsiti",
+        "name": "Ригла-Здравсити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "tekhvil",
+        "name": "техвил"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "db77628d-97fe-47ea-9a4c-597d67260eea",
+    "title": "Для чего используется context в Go?",
+    "sourceUrl": "https://sobes.tech/bank/go/db77628d-97fe-47ea-9a4c-597d67260eea",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7527,
+    "companies": [
+      {
+        "slug": "andersen",
+        "name": "Andersen"
+      },
+      {
+        "slug": "avito",
+        "name": "Avito"
+      },
+      {
+        "slug": "cloud",
+        "name": "Cloud"
+      },
+      {
+        "slug": "emcd",
+        "name": "EMCD"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "lofty",
+        "name": "Lofty"
+      },
+      {
+        "slug": "mail",
+        "name": "Mail"
+      },
+      {
+        "slug": "max-ltd-group",
+        "name": "MAX LTD Group"
+      },
+      {
+        "slug": "nordclan",
+        "name": "NordClan"
+      },
+      {
+        "slug": "selectel",
+        "name": "Selectel"
+      },
+      {
+        "slug": "startribe",
+        "name": "Startribe"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "x5",
+        "name": "X5"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "a7",
+        "name": "А7"
+      },
+      {
+        "slug": "astral-soft",
+        "name": "Астрал-Софт"
+      },
+      {
+        "slug": "vero-treys",
+        "name": "Веро Трейс"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "maskom",
+        "name": "Маском"
+      },
+      {
+        "slug": "ooo-maks",
+        "name": "ООО Макс"
+      },
+      {
+        "slug": "rossijskij-centr-oborota-prav",
+        "name": "Российский центр оборота прав"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "tekhvil",
+        "name": "техвил"
+      },
+      {
+        "slug": "fintekhrobot",
+        "name": "Финтехробот"
+      },
+      {
+        "slug": "holodilnikru",
+        "name": "Холодильник.ру"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "43cbdf43-0055-40c4-8cd1-4509a240ede1",
+    "title": "Чем sync.Mutex отличается от sync.RWMutex?",
+    "sourceUrl": "https://sobes.tech/bank/go/43cbdf43-0055-40c4-8cd1-4509a240ede1",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7435,
+    "companies": [
+      {
+        "slug": "bwg",
+        "name": "BWG"
+      },
+      {
+        "slug": "cloud",
+        "name": "Cloud"
+      },
+      {
+        "slug": "ecom",
+        "name": "Ecom"
+      },
+      {
+        "slug": "flant",
+        "name": "Flant"
+      },
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "idt",
+        "name": "IDT"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "listee",
+        "name": "Listee"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "servicepipi",
+        "name": "Servicepipi"
+      },
+      {
+        "slug": "small",
+        "name": "Small"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "zonatelecom",
+        "name": "Zonatelecom"
+      },
+      {
+        "slug": "alabuga",
+        "name": "Алабуга"
+      },
+      {
+        "slug": "vero-treys",
+        "name": "Веро Трейс"
+      },
+      {
+        "slug": "kadrovoe-agentstvo-bwg",
+        "name": "Кадровое агентство BWG"
+      },
+      {
+        "slug": "lenta",
+        "name": "Лента"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "mvideo-eldorado",
+        "name": "МВидео/эльдорадо"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "ooo-ves-media",
+        "name": "ООО Вес Медиа"
+      },
+      {
+        "slug": "rigla-zdravsiti",
+        "name": "Ригла-Здравсити"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "cifrovaya-evolyuciya",
+        "name": "Цифровая Эволюция"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "c95863d0-a963-49df-a23a-f20301c8096c",
+    "title": "Какие типы памяти есть в Go? Чем отличается стек от кучи (heap)?",
+    "sourceUrl": "https://sobes.tech/bank/go/c95863d0-a963-49df-a23a-f20301c8096c",
+    "kind": "question",
+    "levelLabel": "Middle+–Senior",
+    "grades": [
+      "Middle",
+      "Senior"
+    ],
+    "views": 7350,
+    "companies": [
+      {
+        "slug": "clearway",
+        "name": "ClearWay"
+      },
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "x5",
+        "name": "X5"
+      },
+      {
+        "slug": "a7",
+        "name": "А7"
+      },
+      {
+        "slug": "zaymigo",
+        "name": "Займиго"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "magnum",
+        "name": "Магнум"
+      },
+      {
+        "slug": "mvideo",
+        "name": "МВидео"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "tekhvil",
+        "name": "техвил"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "307bd172-5d0c-4e6e-9c92-57628430eb45",
+    "title": "Расскажи про слайсы в Go: как они устроены и для чего используются?",
+    "sourceUrl": "https://sobes.tech/bank/go/307bd172-5d0c-4e6e-9c92-57628430eb45",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 7135,
+    "companies": [
+      {
+        "slug": "crtex",
+        "name": "CRTEX"
+      },
+      {
+        "slug": "digital-spirit",
+        "name": "Digital Spirit"
+      },
+      {
+        "slug": "evrone",
+        "name": "Evrone"
+      },
+      {
+        "slug": "hyperrus",
+        "name": "HyperRus"
+      },
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "ozon-fresh",
+        "name": "Ozon Fresh"
+      },
+      {
+        "slug": "positive-technologies",
+        "name": "Positive Technologies"
+      },
+      {
+        "slug": "rubytech",
+        "name": "Rubytech"
+      },
+      {
+        "slug": "small",
+        "name": "Small"
+      },
+      {
+        "slug": "startribe",
+        "name": "Startribe"
+      },
+      {
+        "slug": "vk-cloud",
+        "name": "VK Cloud"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "alabuga",
+        "name": "Алабуга"
+      },
+      {
+        "slug": "astral-soft",
+        "name": "Астрал-Софт"
+      },
+      {
+        "slug": "byuro-1440",
+        "name": "Бюро 1440"
+      },
+      {
+        "slug": "gazprom",
+        "name": "Газпром"
+      },
+      {
+        "slug": "innoteh",
+        "name": "Иннотех"
+      },
+      {
+        "slug": "kadrovoe-agentstvo-bwg",
+        "name": "Кадровое агентство BWG"
+      },
+      {
+        "slug": "kasperskij",
+        "name": "Касперский"
+      },
+      {
+        "slug": "kiberprotekt",
+        "name": "Киберпротект"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "magnus-teh",
+        "name": "Магнус Тех"
+      },
+      {
+        "slug": "maskom",
+        "name": "Маском"
+      },
+      {
+        "slug": "mvideo",
+        "name": "МВидео"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "ooo-level-trevel",
+        "name": "ООО Левел Тревел"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      },
+      {
+        "slug": "tekhvil",
+        "name": "техвил"
+      },
+      {
+        "slug": "tehnokratiya",
+        "name": "Технократия"
+      },
+      {
+        "slug": "cifrovaya-evolyuciya",
+        "name": "Цифровая Эволюция"
+      },
+      {
+        "slug": "erlivideo",
+        "name": "Эрливидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "77023922-db89-4554-9977-bf236fc3d428",
+    "title": "Какие алгоритмы разрешения коллизий в хэш-таблицах вам известны? Какой используется в Go map?",
+    "sourceUrl": "https://sobes.tech/bank/go/77023922-db89-4554-9977-bf236fc3d428",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6899,
+    "companies": [
+      {
+        "slug": "clearway",
+        "name": "ClearWay"
+      },
+      {
+        "slug": "flant",
+        "name": "Flant"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "waterwal",
+        "name": "WaterWal"
+      },
+      {
+        "slug": "x5",
+        "name": "X5"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "cifrovaya-evolyuciya",
+        "name": "Цифровая Эволюция"
+      },
+      {
+        "slug": "erlivideo",
+        "name": "Эрливидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "c01eb9dc-1f30-4e97-9990-29421d3cb71c",
+    "title": "Чем горутины отличаются от потоков ОС, какие преимущества у горутин?",
+    "sourceUrl": "https://sobes.tech/bank/go/c01eb9dc-1f30-4e97-9990-29421d3cb71c",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6439,
+    "companies": [
+      {
+        "slug": "101hr",
+        "name": "101ХР"
+      },
+      {
+        "slug": "avito",
+        "name": "Avito"
+      },
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "idt",
+        "name": "IDT"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "ozon-finteh",
+        "name": "Ozon Финтех"
+      },
+      {
+        "slug": "rwb",
+        "name": "RWB"
+      },
+      {
+        "slug": "waterwal",
+        "name": "WaterWal"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "kasperskij",
+        "name": "Касперский"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "holodilnikru",
+        "name": "Холодильник.ру"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "1b3af872-8fa2-4611-a288-6c8700742844",
+    "title": "Для чего нужны небуферизированные каналы? Почему нельзя всегда использовать канал с большим буфером?",
+    "sourceUrl": "https://sobes.tech/bank/go/1b3af872-8fa2-4611-a288-6c8700742844",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6382,
+    "companies": [
+      {
+        "slug": "andersen",
+        "name": "Andersen"
+      },
+      {
+        "slug": "avito",
+        "name": "Avito"
+      },
+      {
+        "slug": "cloud",
+        "name": "Cloud"
+      },
+      {
+        "slug": "effective",
+        "name": "Effective"
+      },
+      {
+        "slug": "ivi",
+        "name": "ivi"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "x5",
+        "name": "X5"
+      },
+      {
+        "slug": "yabbi",
+        "name": "Yabbi"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "gazprombank",
+        "name": "Газпромбанк"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "magnum",
+        "name": "Магнум"
+      },
+      {
+        "slug": "magnus-teh",
+        "name": "Магнус Тех"
+      },
+      {
+        "slug": "mts",
+        "name": "МТС"
+      },
+      {
+        "slug": "pozitiv-tekhnolodzhis",
+        "name": "Позитив Технолоджис"
+      },
+      {
+        "slug": "rigla-zdravsiti",
+        "name": "Ригла-Здравсити"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "tekhvil",
+        "name": "техвил"
+      },
+      {
+        "slug": "fintekhrobot",
+        "name": "Финтехробот"
+      },
+      {
+        "slug": "erlivideo",
+        "name": "Эрливидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "b3d4f3ca-0dec-4162-92ae-3375e4d33ee7",
+    "title": "Что такое каналы в Go и для чего они нужны? Какие типы каналов существуют?",
+    "sourceUrl": "https://sobes.tech/bank/go/b3d4f3ca-0dec-4162-92ae-3375e4d33ee7",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5606,
+    "companies": [
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ivi",
+        "name": "ivi"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "small",
+        "name": "Small"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "vk-cloud",
+        "name": "VK Cloud"
+      },
+      {
+        "slug": "wilix",
+        "name": "wilix"
+      },
+      {
+        "slug": "a7",
+        "name": "А7"
+      },
+      {
+        "slug": "lenta",
+        "name": "Лента"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "1085d8b7-f110-4d34-9a3c-0d4598ac7d3f",
+    "title": "Что ещё будет (помимо паники) при конкурентной записи в map без синхронизации?",
+    "sourceUrl": "https://sobes.tech/bank/go/1085d8b7-f110-4d34-9a3c-0d4598ac7d3f",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5559,
+    "companies": [
+      {
+        "slug": "spectr",
+        "name": "Spectr"
+      },
+      {
+        "slug": "a7",
+        "name": "А7"
+      },
+      {
+        "slug": "byuro-1440",
+        "name": "Бюро 1440"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "cifrovaya-evolyuciya",
+        "name": "Цифровая Эволюция"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "5882875c-c6c9-49f3-af69-ab357756cb95",
+    "title": "Что такое горутины в Go? Как работает планировщик Go (модель GMP)?",
+    "sourceUrl": "https://sobes.tech/bank/go/5882875c-c6c9-49f3-af69-ab357756cb95",
+    "kind": "question",
+    "levelLabel": "Middle+–Senior",
+    "grades": [
+      "Middle",
+      "Senior"
+    ],
+    "views": 5511,
+    "companies": [
+      {
+        "slug": "clearway",
+        "name": "ClearWay"
+      },
+      {
+        "slug": "mvideo",
+        "name": "МВидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Конкурентность в Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "7aeb251a-e63a-40f6-852f-1d6b8dc0d7fb",
+    "title": "Что такое дедлок? Как его избежать?",
+    "sourceUrl": "https://sobes.tech/bank/go/7aeb251a-e63a-40f6-852f-1d6b8dc0d7fb",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5439,
+    "companies": [
+      {
+        "slug": "i-teco",
+        "name": "I-teco"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "twinby",
+        "name": "Twinby"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "zonatelecom",
+        "name": "Zonatelecom"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "57a5dd1e-2efa-44c2-bd69-8dbe926d2a5d",
+    "title": "Чем отличаются HTTP/1, HTTP/2 и HTTP/3?",
+    "sourceUrl": "https://sobes.tech/bank/go/57a5dd1e-2efa-44c2-bd69-8dbe926d2a5d",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5183,
+    "companies": [
+      {
+        "slug": "indrive",
+        "name": "Indrive"
+      },
+      {
+        "slug": "sberdevices",
+        "name": "SberDevices"
+      },
+      {
+        "slug": "startribe",
+        "name": "Startribe"
+      },
+      {
+        "slug": "x5-tech",
+        "name": "X5 tech"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "ooo-maks",
+        "name": "ООО Макс"
+      },
+      {
+        "slug": "rambler",
+        "name": "Рамблер"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "HTTP API",
+    "hasAnswer": true
+  },
+  {
+    "id": "cf3638e2-217d-4ca2-b41b-5e30386fbf5d",
+    "title": "Можешь привести примеры различных методов формирования строк в программировании?",
+    "sourceUrl": "https://sobes.tech/bank/go/cf3638e2-217d-4ca2-b41b-5e30386fbf5d",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5174,
+    "companies": [
+      {
+        "slug": "betera",
+        "name": "Betera"
+      },
+      {
+        "slug": "gsmsoft",
+        "name": "GsmSoft"
+      },
+      {
+        "slug": "vk",
+        "name": "VK"
+      },
+      {
+        "slug": "yapoki",
+        "name": "Япоки"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "ea52f9b9-3be6-41c3-930a-204449e025ff",
+    "title": "Каков порядок перебора элементов в map?",
+    "sourceUrl": "https://sobes.tech/bank/go/ea52f9b9-3be6-41c3-930a-204449e025ff",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5144,
+    "companies": [
+      {
+        "slug": "amocrm",
+        "name": "amoCRM"
+      },
+      {
+        "slug": "digital-spirit",
+        "name": "Digital Spirit"
+      },
+      {
+        "slug": "finframe",
+        "name": "FinFrame"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "kadrovoe-agentstvo-bwg",
+        "name": "Кадровое агентство BWG"
+      },
+      {
+        "slug": "kasperskij",
+        "name": "Касперский"
+      },
+      {
+        "slug": "laboratoriya-kasperskogo",
+        "name": "Лаборатория Касперского"
+      },
+      {
+        "slug": "rossijskij-centr-oborota-prav",
+        "name": "Российский центр оборота прав"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "erlivideo",
+        "name": "Эрливидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "8a280d14-575a-412b-af4a-351725bade5b",
+    "title": "Какие гарантии доставки есть в Kafka? Что нужно сделать на продюсере, чтобы сделать exactly-once?",
+    "sourceUrl": "https://sobes.tech/bank/go/8a280d14-575a-412b-af4a-351725bade5b",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5089,
+    "companies": [
+      {
+        "slug": "2gis",
+        "name": "2gis"
+      },
+      {
+        "slug": "aston",
+        "name": "Aston"
+      },
+      {
+        "slug": "bgstaff",
+        "name": "BGStaff"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "lamoda-e35253b4",
+        "name": "Lamoda"
+      },
+      {
+        "slug": "notix-games",
+        "name": "Notix Games"
+      },
+      {
+        "slug": "plata",
+        "name": "plata"
+      },
+      {
+        "slug": "purrweb",
+        "name": "purrweb"
+      },
+      {
+        "slug": "a7",
+        "name": "А7"
+      },
+      {
+        "slug": "ip-ganus-aleksandr-andreevich",
+        "name": "ИП Ганус Александр Андреевич"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "rossijskij-centr-oborota-prav",
+        "name": "Российский центр оборота прав"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "sber-kontakt",
+        "name": "Сбер Контакт"
+      },
+      {
+        "slug": "fintekhrobot",
+        "name": "Финтехробот"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Надёжность сервисов",
+    "hasAnswer": true
+  },
+  {
+    "id": "3a2c2b57-3079-4fe1-a01e-dc315f7ab7f6",
+    "title": "Где лучше объявлять интерфейс — в месте реализации или в месте потребления?",
+    "sourceUrl": "https://sobes.tech/bank/go/3a2c2b57-3079-4fe1-a01e-dc315f7ab7f6",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4999,
+    "companies": [
+      {
+        "slug": "2gis",
+        "name": "2gis"
+      },
+      {
+        "slug": "evrone",
+        "name": "Evrone"
+      },
+      {
+        "slug": "bazis",
+        "name": "Базис"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "fintekhrobot",
+        "name": "Финтехробот"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "a0c39e3b-53ea-4a18-a22c-a40b1be95bd4",
+    "title": "[имя] расскажите про себя и свой опыт",
+    "sourceUrl": "https://sobes.tech/bank/go/a0c39e3b-53ea-4a18-a22c-a40b1be95bd4",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4640,
+    "companies": [
+      {
+        "slug": "avenue-code",
+        "name": "Avenue Code"
+      },
+      {
+        "slug": "bgstaff",
+        "name": "BGStaff"
+      },
+      {
+        "slug": "bipru",
+        "name": "bip.ru"
+      },
+      {
+        "slug": "cloud",
+        "name": "Cloud"
+      },
+      {
+        "slug": "cloud-advisor",
+        "name": "Cloud Advisor"
+      },
+      {
+        "slug": "epam",
+        "name": "EPAM"
+      },
+      {
+        "slug": "veretin-recruitment",
+        "name": "Veretin Recruitment"
+      },
+      {
+        "slug": "vk-cloud",
+        "name": "VK Cloud"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "yandex-eats",
+        "name": "Yandex Eats"
+      },
+      {
+        "slug": "avito-crm",
+        "name": "авито CRM"
+      },
+      {
+        "slug": "autstaf",
+        "name": "аутстаф"
+      },
+      {
+        "slug": "vajldberris",
+        "name": "Вайлдберрис"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "mvideo",
+        "name": "МВидео"
+      },
+      {
+        "slug": "noosfera",
+        "name": "НООСФЕРА"
+      },
+      {
+        "slug": "ooo-flat",
+        "name": "ООО Флат"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "uma-sa4ge",
+        "name": "ума"
+      },
+      {
+        "slug": "holodilnikru",
+        "name": "Холодильник.ру"
+      },
+      {
+        "slug": "yandeks",
+        "name": "Яндекс"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "ffed7404-af3d-4fda-a53e-d255eee4800a",
+    "title": "Зачем в Go нужен `defer` и как он работает?",
+    "sourceUrl": "https://sobes.tech/bank/go/ffed7404-af3d-4fda-a53e-d255eee4800a",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4612,
+    "companies": [
+      {
+        "slug": "amocrm",
+        "name": "amoCRM"
+      },
+      {
+        "slug": "flant",
+        "name": "Flant"
+      },
+      {
+        "slug": "it-one",
+        "name": "IT One"
+      },
+      {
+        "slug": "ivi",
+        "name": "ivi"
+      },
+      {
+        "slug": "mail",
+        "name": "Mail"
+      },
+      {
+        "slug": "notix-games",
+        "name": "Notix Games"
+      },
+      {
+        "slug": "rubytech",
+        "name": "Rubytech"
+      },
+      {
+        "slug": "twinby",
+        "name": "Twinby"
+      },
+      {
+        "slug": "gku-infogorod",
+        "name": "ГКУ Инфогород"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "maskom",
+        "name": "Маском"
+      },
+      {
+        "slug": "garda-tekhnologii",
+        "name": "ООО Гарда Технологии"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "tehnokratiya",
+        "name": "Технократия"
+      },
+      {
+        "slug": "fabrika-reshenij",
+        "name": "Фабрика Решений"
+      },
+      {
+        "slug": "yapoki",
+        "name": "Япоки"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "f61def09-22e5-4ce0-940d-b39b030b380e",
+    "title": "Что такое интерфейсы в Go? Зачем нужны? Как устроены под капотом?",
+    "sourceUrl": "https://sobes.tech/bank/go/f61def09-22e5-4ce0-940d-b39b030b380e",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4564,
+    "companies": [
+      {
+        "slug": "2gis",
+        "name": "2gis"
+      },
+      {
+        "slug": "emcd",
+        "name": "EMCD"
+      },
+      {
+        "slug": "miatel",
+        "name": "Miatel"
+      },
+      {
+        "slug": "small",
+        "name": "Small"
+      },
+      {
+        "slug": "startribe",
+        "name": "Startribe"
+      },
+      {
+        "slug": "vk-cloud",
+        "name": "VK Cloud"
+      },
+      {
+        "slug": "waterwal",
+        "name": "WaterWal"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "yadro",
+        "name": "Yadro"
+      },
+      {
+        "slug": "gazprom",
+        "name": "Газпром"
+      },
+      {
+        "slug": "kadrovoe-agentstvo-bwg",
+        "name": "Кадровое агентство BWG"
+      },
+      {
+        "slug": "krediska",
+        "name": "Кредиска"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "erlivideo",
+        "name": "Эрливидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "62db9a3f-8e53-4eda-8ea3-f37fea0d139c",
+    "title": "Consumer или consumer group: в чём разница и когда использовать?",
+    "sourceUrl": "https://sobes.tech/bank/go/62db9a3f-8e53-4eda-8ea3-f37fea0d139c",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4410,
+    "companies": [
+      {
+        "slug": "lanit-ppm",
+        "name": "Lanit PPM"
+      },
+      {
+        "slug": "ozon",
+        "name": "OZON"
+      },
+      {
+        "slug": "purrweb",
+        "name": "purrweb"
+      },
+      {
+        "slug": "servicepipi",
+        "name": "Servicepipi"
+      },
+      {
+        "slug": "wildberries",
+        "name": "Wildberries"
+      },
+      {
+        "slug": "kuper",
+        "name": "Купер"
+      },
+      {
+        "slug": "liga-cifrovoj-ekonomiki",
+        "name": "Лига Цифровой Экономики"
+      },
+      {
+        "slug": "magnit",
+        "name": "Магнит"
+      },
+      {
+        "slug": "rossijskij-centr-oborota-prav",
+        "name": "Российский центр оборота прав"
+      },
+      {
+        "slug": "samokat",
+        "name": "Самокат"
+      },
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      },
+      {
+        "slug": "t-bank",
+        "name": "Т-Банк"
+      },
+      {
+        "slug": "tekhvil",
+        "name": "техвил"
+      },
+      {
+        "slug": "erlivideo",
+        "name": "Эрливидео"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "hasAnswer": true
+  },
+  {
+    "id": "27ec0750-1282-41c8-8f8e-4737bf05912a",
+    "title": "Оптимизация массовых HTTP-запросов",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/27ec0750-1282-41c8-8f8e-4737bf05912a",
+    "kind": "livecoding",
+    "levelLabel": "Junior",
+    "grades": [
+      "Junior"
+    ],
+    "views": 4775,
+    "companies": [
+      {
+        "slug": "avito",
+        "name": "Avito"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "HTTP API",
+    "name": "HTTP API · задача 1",
+    "hasAnswer": true
+  },
+  {
+    "id": "a3ece0e8-29be-44aa-8308-5fd0d605c477",
+    "title": "Сравнение значений интерфейсных переменных",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/a3ece0e8-29be-44aa-8308-5fd0d605c477",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4152,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "name": "Go · задача 2",
+    "hasAnswer": true
+  },
+  {
+    "id": "4cd18b4e-56ff-45d7-bb55-3451fed63826",
+    "title": "Одновременные HTTP‑запросы и отображение кодов статуса",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/4cd18b4e-56ff-45d7-bb55-3451fed63826",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 4012,
+    "companies": [
+      {
+        "slug": "avito",
+        "name": "Avito"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "HTTP API",
+    "name": "HTTP API · задача 3",
+    "hasAnswer": true
+  },
+  {
+    "id": "f2e69562-8d9a-478c-aab6-ef6c41b9c770",
+    "title": "Результат сравнения nil в Go",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/f2e69562-8d9a-478c-aab6-ef6c41b9c770",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 3809,
+    "companies": [
+      {
+        "slug": "kasperskij",
+        "name": "Касперский"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "name": "Go · задача 4",
+    "hasAnswer": true
+  },
+  {
+    "id": "e9ca8d38-aada-44a7-be17-f9800b7852ec",
+    "title": "Найти и исправить ошибку в генерации и фильтрации случайных чисел",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/e9ca8d38-aada-44a7-be17-f9800b7852ec",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 3750,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "name": "Go · задача 5",
+    "hasAnswer": true
+  },
+  {
+    "id": "6056abb1-e929-4583-a67d-fb6d4c713629",
+    "title": "Проектирование высоконагруженного сервиса сокращения URL",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/6056abb1-e929-4583-a67d-fb6d4c713629",
+    "kind": "livecoding",
+    "levelLabel": "Middle–Senior",
+    "grades": [
+      "Middle",
+      "Senior"
+    ],
+    "views": 3331,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "name": "Go · задача 6",
+    "hasAnswer": true
+  },
+  {
+    "id": "550432e3-fe76-4ead-b5f9-247559a257c8",
+    "title": "Как ограничение capacity влияет на результат функции append",
+    "sourceUrl": "https://sobes.tech/bank/go/livecode/550432e3-fe76-4ead-b5f9-247559a257c8",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 3003,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Go",
+    "name": "Go · задача 7",
+    "hasAnswer": true
+  }
+]

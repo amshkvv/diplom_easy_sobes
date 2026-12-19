@@ -1,0 +1,1 @@
+{"f2e69562-8d9a-478c-aab6-ef6c41b9c770": [{"type": "paragraph", "text": "Рассмотрим, как в Go происходит сравнение значений с nil для указателей и пустых интерфейсов."}, {"type": "code", "lang": "go", "code": "var s *string\nfmt.Println(s == nil)\n\nvar i interface{}\nfmt.Println(i == nil)\n\ni = s\nfmt.Println(i == nil)"}]}

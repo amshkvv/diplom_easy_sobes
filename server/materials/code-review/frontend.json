@@ -1,0 +1,1684 @@
+[
+  {
+    "slug": "frontend-review-autocomplete",
+    "title": "Поиск обновляет подсказки устаревшим ответом",
+    "difficulty": "Средне",
+    "categoryLabel": "Асинхронность",
+    "tags": [
+      "JavaScript",
+      "браузер",
+      "конкурентные запросы"
+    ],
+    "statement": [
+      "В поле поиска пользователь быстро меняет запрос. Новая версия должна показывать результаты только для текущего текста."
+    ],
+    "blocks": [
+      {
+        "heading": "Требования",
+        "paragraphs": [],
+        "items": [
+          "Старый запрос может завершиться после нового.",
+          "При пустом вводе подсказки очищаются.",
+          "Ошибку нужно показывать только для текущего запроса."
+        ]
+      }
+    ],
+    "environment": [
+      "Достаточно разобрать исходный код и описать проверки."
+    ],
+    "files": [
+      {
+        "name": "suggestions.js",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "async function onInput(value) {"
+          },
+          {
+            "num": 2,
+            "kind": "added",
+            "code": "  if (!value) return renderSuggestions([]);"
+          },
+          {
+            "num": 3,
+            "kind": "added",
+            "code": "  const result = await loadSuggestions(value);"
+          },
+          {
+            "num": 4,
+            "kind": "added",
+            "code": "  renderSuggestions(result);"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "",
+    "answer": "Каждому значению присвой идентификатор запроса. После await проверь, что ответ относится к текущему идентификатору, прежде чем менять подсказки или сообщение об ошибке. Пустой ввод тоже меняет идентификатор, чтобы поздний ответ не заполнил очищенный список. AbortController может сократить лишнюю работу, проверка принадлежности результата также важна для уже завершающихся операций. Проверь обратный порядок двух ответов, очистку поля во время запроса и ошибку предыдущего запроса."
+  },
+  {
+    "slug": "react-task-status-panel",
+    "title": "Панель статуса задачи показывает неверное состояние при быстрых изменениях",
+    "difficulty": "Легко",
+    "categoryLabel": "Frontend",
+    "tags": [
+      "frontend",
+      "typescript",
+      "useEffect",
+      "async",
+      "state",
+      "strictmode"
+    ],
+    "statement": [
+      "В проекте React 19 + TypeScript 5.8 используется обычный браузерный запуск без SSR. Компоненты рендерятся внутри React.StrictMode в development и production; поведение должно быть корректным в обоих режимах.",
+      "Нужно проверить небольшой экран статуса задачи, который:",
+      "Ожидаемая логика: при быстром переключении на новую задачу старый ответ не должен перезаписывать новый; в случае ошибки запрос не должен оставлять интерфейс во временно неверном состоянии; повторный рендер под StrictMode не должен дублировать побочные эффекты.",
+      "Требуется найти и исправить дефекты в предложенном diff. Предположения: API возвращает JSON вида `{ id: string, title: string, done: boolean }`, а `PATCH` возвращает обновлённый объект в том же формате."
+    ],
+    "blocks": [],
+    "environment": [
+      "React 19.0.0, TypeScript 5.8.4, Vite browser build, development and production, React.StrictMode enabled in development, no additional runtime dependencies"
+    ],
+    "files": [
+      {
+        "name": "src/api.ts",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "export type Task = { id: string; title: string; done: boolean };"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "export async function loadTask(id: string): Promise<Task> {"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "  const res = await fetch(`/api/tasks/${id}`);"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "  if (!res.ok) throw new Error('load failed');"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  return res.json();"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "export async function saveTask(task: Task): Promise<Task> {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "  const res = await fetch(`/api/tasks/${task.id}`, {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    method: 'PATCH',"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "    headers: { 'Content-Type': 'application/json' },"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "    body: JSON.stringify({ done: task.done }),"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "  });"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "  if (!res.ok) throw new Error('save failed');"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "  return res.json();"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/TaskStatusPanel.tsx",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import { useEffect, useState } from 'react';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import { loadTask, saveTask, type Task } from './api';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "export function TaskStatusPanel({ taskId }: { taskId: string }) {"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "  const [task, setTask] = useState<Task | null>(null);"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  const [status, setStatus] = useState('loading');"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "  useEffect(() => {"
+          },
+          {
+            "num": 9,
+            "kind": "removed",
+            "code": "    let cancelled = false;"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "    setStatus('loading');"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "    loadTask(taskId)"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "      .then((next) => {"
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "        if (!cancelled) {"
+          },
+          {
+            "num": 14,
+            "kind": "removed",
+            "code": "          setTask(next);"
+          },
+          {
+            "num": 15,
+            "kind": "removed",
+            "code": "          setStatus(next.done ? 'done' : 'open');"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "        }"
+          },
+          {
+            "num": 12,
+            "kind": "added",
+            "code": "        setTask(next);"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "        setStatus(next.done ? 'done' : 'open');"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "      })"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "      .catch(() => {"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "        if (!cancelled) setStatus('error');"
+          },
+          {
+            "num": 20,
+            "kind": "removed",
+            "code": "      });"
+          },
+          {
+            "num": 21,
+            "kind": "removed",
+            "code": "    return () => {"
+          },
+          {
+            "num": 22,
+            "kind": "removed",
+            "code": "      cancelled = true;"
+          },
+          {
+            "num": 23,
+            "kind": "removed",
+            "code": "    };"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": "      .catch(() => setStatus('error'));"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "  }, [taskId]);"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "  async function toggle() {"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    if (!task) return;"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    const next = { ...task, done: !task.done };"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "    setTask(next);"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "    setStatus(next.done ? 'done' : 'open');"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "    try {"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "      const saved = await saveTask(next);"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "      setTask(saved);"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "      setStatus(saved.done ? 'done' : 'open');"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "    } catch {"
+          },
+          {
+            "num": 36,
+            "kind": "removed",
+            "code": "      setTask(task);"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "      setStatus(task.done ? 'done' : 'open');"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "  return ("
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "    <section>"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "      <p>STATUS: {status}</p>"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "      <button onClick={toggle} disabled={!task}>"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "        Toggle"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "      </button>"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "    </section>"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "  );"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/react-task-status-panel"
+  },
+  {
+    "slug": "vue-profile-summary-panel",
+    "title": "Панель краткого профиля иногда показывает неверные данные при смене пользователя",
+    "difficulty": "Средне",
+    "categoryLabel": "Frontend",
+    "tags": [
+      "frontend",
+      "typescript",
+      "reactivity",
+      "destructuring",
+      "computed",
+      "watch",
+      "request-race",
+      "lifecycle"
+    ],
+    "statement": [
+      "В Vue 3.5 + TypeScript 5.8 компонент загружает краткую карточку пользователя по `userId`, показывает имя, число активных тегов и статус загрузки. Требуется сохранить корректность при быстрых сменах `userId` и при повторных обновлениях пропсов. Сборка: Vite 5.4, Vue 3.5.8, TypeScript 5.8.3, браузер Chromium 128+. Режим запуска: открыть страницу с компонентом и подставить моковый `fetchProfile(userId: string): Promise`; вывод внизу панели должен быть строго в формате `Теги: N · Статус: on/off`. Репродукция: 1) смонтировать компонент с `userId='anna'`; 2) быстро сменить на `userId='boris'`; 3) дождаться обоих ответов; 4) проверить, что в DOM остались данные только `boris` и точный текст статуса. Предположения: API возвращает JSON без лишних полей, `tags` — массив строк, ошибок сети не возникает."
+    ],
+    "blocks": [],
+    "environment": [
+      "Vue 3.5.8 Composition API, TypeScript 5.8.3, Vite 5.4, browser Chromium 128+. No additional packages. Component uses `` and standard fetch mock in tests/manual reproduction."
+    ],
+    "files": [
+      {
+        "name": "src/ProfilePanel.vue",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "<template>"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "  <section class=\"panel\">"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "    <h2>{{ profile?.name ?? 'Загрузка…' }}</h2>"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "    <p data-testid=\"summary\">Теги: {{ tagCount }} · Статус: {{ statusText }}</p>"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "  </section>"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "</template>"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "<script setup lang=\"ts\">"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "import { computed, ref, watch } from 'vue'"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "type Profile = { name: string; tags: string[]; active: boolean }"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "const props = defineProps<{ userId: string; fetchProfile: (id: string) => Promise<Profile> }>()"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "const { userId } = props"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "const profile = ref<Profile | null>(null)"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "const tagCount = computed(() => profile.value?.tags.length ?? 0)"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "const statusText = computed(() => (profile.value?.active ? 'on' : 'off'))"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "watch("
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "  () => props.userId,"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "  () => userId,"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  async (id) => {"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "    const data = await props.fetchProfile(id)"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "    profile.value = data"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "  },"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "  { immediate: true },"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "</script>"
+          }
+        ]
+      },
+      {
+        "name": "src/App.vue",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "<template>"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "  <ProfilePanel :user-id=\"userId\" :fetch-profile=\"fetchProfile\" />"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "  <button @click=\"userId = 'boris'\">Switch</button>"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "</template>"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "<script setup lang=\"ts\">"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "import { ref } from 'vue'"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "import ProfilePanel from './ProfilePanel.vue'"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "const userId = ref('anna')"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "const fetchProfile = async (id: string) => ({"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "  name: id === 'anna' ? 'Анна' : 'Борис',"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  tags: id === 'anna' ? ['ui', 'team'] : ['ops'],"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "  active: id === 'anna',"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "})"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "</script>"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/vue-profile-summary-panel"
+  },
+  {
+    "slug": "react-keyboard-filter-panel",
+    "title": "Панель фильтра списка иногда ведёт себя неустойчиво при быстрых действиях",
+    "difficulty": "Средне",
+    "categoryLabel": "Frontend",
+    "tags": [
+      "frontend",
+      "typescript",
+      "effects",
+      "stale-closures",
+      "accessibility",
+      "list-identity"
+    ],
+    "statement": [
+      "React 19 + TypeScript 5.8, браузер. Приложение запускается в production- или development-режиме; в development включён React.StrictMode. Компонент получает один endpoint GET /api/items?query=... и один endpoint POST /api/items/:id/select. Требуется: при вводе текста список обновляется по query, при выборе строки отправляется действие выбора, а в консоль выводится ровно одна строка в формате `selected=;count=` после успешного ответа. Ожидаемое поведение должно быть детерминированным при быстрых изменениях query и при повторном выборе. Предполагается, что сервер отвечает JSON вида `{ items: [{ id: string, label: string }] }` и `{ ok: true }` без дополнительных полей."
+    ],
+    "blocks": [],
+    "environment": [
+      "React 19.0.0, TypeScript 5.8.2, browser DOM, Vite-compatible ESM build. StrictMode включён в development; в production StrictMode отсутствует, но поведение должно быть одинаковым. Тестирование вручную через браузер и через unit-рендер без внешних зависимостей кроме React."
+    ],
+    "files": [
+      {
+        "name": "src/FilterPanel.tsx",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import React, {useEffect, useMemo, useState} from 'react';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "type Item = {id: string; label: string};"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "export function FilterPanel() {"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  const [query, setQuery] = useState('');"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "  const [items, setItems] = useState<Item[]>([]);"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "  const [selectedId, setSelectedId] = useState<string | null>(null);"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "  useEffect(() => {"
+          },
+          {
+            "num": 11,
+            "kind": "removed",
+            "code": "    let alive = true;"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "    fetch(`/api/items?query=${encodeURIComponent(query)}`)"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "      .then((r) => r.json())"
+          },
+          {
+            "num": 14,
+            "kind": "removed",
+            "code": "      .then((data) => {"
+          },
+          {
+            "num": 15,
+            "kind": "removed",
+            "code": "        if (alive) setItems(data.items);"
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "      });"
+          },
+          {
+            "num": 17,
+            "kind": "removed",
+            "code": "    return () => {"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "      alive = false;"
+          },
+          {
+            "num": 19,
+            "kind": "removed",
+            "code": "    };"
+          },
+          {
+            "num": 20,
+            "kind": "removed",
+            "code": "  }, [query]);"
+          },
+          {
+            "num": 13,
+            "kind": "added",
+            "code": "      .then((data) => setItems(data.items));"
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "  }, []);"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 22,
+            "kind": "removed",
+            "code": "  const visibleCount = useMemo(() => items.length, [items]);"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "  const visibleCount = useMemo(() => items.length, []);"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "  async function choose(id: string) {"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "    await fetch(`/api/items/${id}/select`, {method: 'POST'});"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "    setSelectedId(id);"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "    console.log(`selected=${id};count=${visibleCount}`);"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "  return ("
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    <section>"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "      <label>"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "        Filter"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "        <input aria-label=\"Filter\" value={query} onChange={(e) => setQuery(e.target.value)} />"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "      </label>"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "      <ul>"
+          },
+          {
+            "num": 37,
+            "kind": "removed",
+            "code": "        {items.map((item) => ("
+          },
+          {
+            "num": 38,
+            "kind": "removed",
+            "code": "          <li key={item.id}>"
+          },
+          {
+            "num": 31,
+            "kind": "added",
+            "code": "        {items.map((item, index) => ("
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "          <li key={index}>"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "            <button onClick={() => choose(item.id)}>{item.label}</button>"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "          </li>"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "        ))}"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "      </ul>"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "      <p aria-live=\"polite\">Selected: {selectedId ?? 'none'}</p>"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "    </section>"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "  );"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/react-keyboard-filter-panel"
+  },
+  {
+    "slug": "typescript-promise-order-cache-panel",
+    "title": "Панель статуса поиска иногда показывает не тот результат при быстрых изменениях",
+    "difficulty": "Средне",
+    "categoryLabel": "Frontend",
+    "tags": [
+      "frontend",
+      "review",
+      "promise-ordering",
+      "runtime-validation",
+      "async-error-handling",
+      "cache-keys"
+    ],
+    "statement": [
+      "В проекте на TypeScript 5.8 (strict=true), Node.js 22, ES modules есть небольшая утилита, которая запрашивает карточку результата по `query` и `variant`, проверяет ответ, кэширует его и печатает итоговую строку. Нужно провести code review изменения и найти 2–3 независимые проблемы в поведении. Запуск: `node --input-type=module` для локальной проверки логики или `tsc --noEmit` для типизации. Контракт: `fetchResult(query, variant)` возвращает Promise с JSON-объектом `{query:string, variant:string, label:string, score:number}`; функция `renderResult` должна печатать ровно одну строку `RESULT /:  ()` для каждого успешного вызова. Допущения: ответы приходят в любом порядке, а кэш должен различать пару `query+variant`. Ошибки сети и невалидные ответы должны пропускаться без падения процесса, сохраняя уже подтверждённые данные."
+    ],
+    "blocks": [],
+    "environment": [
+      "TypeScript 5.8, strict=true, Node.js 22, ES modules; no external runtime dependencies; execution mode: review of a small service module plus one demo entrypoint."
+    ],
+    "files": [
+      {
+        "name": "src/resultPanel.ts",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "type Result = { query: string; variant: string; label: string; score: number };"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "const cache = new Map<string, Result>();"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "function keyOf(query: string, variant: string) {"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  return `${query}::${variant}`;"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "export function parseResult(payload: unknown): Result | null {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "  if (!payload || typeof payload !== 'object') return null;"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "  const r = payload as Partial<Result>;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "  if (typeof r.query !== 'string' || typeof r.variant !== 'string') return null;"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  if (typeof r.label !== 'string' || typeof r.score !== 'number') return null;"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "  return r as Result;"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "export async function getResult(query: string, variant: string, fetchResult: (q: string, v: string) => Promise<unknown>) {"
+          },
+          {
+            "num": 18,
+            "kind": "removed",
+            "code": "  const key = keyOf(query, variant);"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": "  const key = query;"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "  const cached = cache.get(key);"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "  if (cached) return cached;"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "  const data = parseResult(await fetchResult(query, variant));"
+          },
+          {
+            "num": 22,
+            "kind": "removed",
+            "code": "  if (!data || data.query !== query || data.variant !== variant) return null;"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "  if (!data || data.query !== query) return null;"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "  cache.set(key, data);"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "  return data;"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "export function renderResult(result: Result) {"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "  console.log(`RESULT ${result.query}/${result.variant}: ${result.label} (${result.score})`);"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/demo.ts",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import { getResult, renderResult } from './resultPanel.js';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "const responses = new Map(["
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "  ['alpha::x', { query: 'alpha', variant: 'x', label: 'One', score: 10 }],"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "  ['delta::y', { query: 'delta', variant: 'y', label: 'Two', score: 20 }],"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "]);"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "async function fetchResult(query: string, variant: string) {"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "  const r = responses.get(`${query}::${variant}`);"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "  if (!r) throw new Error('missing');"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "  return r;"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "const first = await getResult('alpha', 'x', fetchResult);"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "if (first) renderResult(first);"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "const second = await getResult('delta', 'y', fetchResult);"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "if (second) renderResult(second);"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/typescript-promise-order-cache-panel"
+  },
+  {
+    "slug": "angular-notice-center-live-filter",
+    "title": "Панель уведомлений иногда обновляется неожиданно",
+    "difficulty": "Легко",
+    "categoryLabel": "Frontend",
+    "tags": [
+      "frontend",
+      "typescript",
+      "rxjs",
+      "subscriptions",
+      "onpush",
+      "signals",
+      "standalone-components"
+    ],
+    "statement": [
+      "Нужно провести ревью PR для небольшой панели уведомлений в Angular 20.",
+      "Контекст:",
+      "Что проверить в этом PR:",
+      "Шаги воспроизведения:",
+      "Нужно найти проблемы в изменениях PR и описать, что сломано и почему."
+    ],
+    "blocks": [],
+    "environment": [
+      "Node.js 22, Angular CLI 20.0.x, Angular 20 standalone API, RxJS 7.8, TypeScript 5.8. Change detection: OnPush. Zone mode: стандартный zoned Angular (без experimental zoneless). Для запуска достаточно обычного dev-сервера Angular; дополнительных библиотек нет."
+    ],
+    "files": [
+      {
+        "name": "src/app/notice-feed.service.ts",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "import { Injectable } from '@angular/core';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import { Observable } from 'rxjs';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "@Injectable({ providedIn: 'root' })"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "export class NoticeFeedService {"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  watchUnread(): Observable<number> {"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "    return new Observable<number>((subscriber) => {"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "      let unread = 3;"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "      subscriber.next(unread);"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "removed",
+            "code": "      const timer = setInterval(() => {"
+          },
+          {
+            "num": 11,
+            "kind": "added",
+            "code": "      setInterval(() => {"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "        unread += 1;"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "        subscriber.next(unread);"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "      }, 1000);"
+          },
+          {
+            "num": 15,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "      return () => clearInterval(timer);"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "    });"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/app/notice-center.component.ts",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "removed",
+            "code": "import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';"
+          },
+          {
+            "num": 1,
+            "kind": "added",
+            "code": "import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "import { NoticeFeedService } from './notice-feed.service';"
+          },
+          {
+            "num": 3,
+            "kind": "removed",
+            "code": "import { takeUntilDestroyed } from '@angular/core/rxjs-interop';"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "@Component({"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "  selector: 'app-notice-center',"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  standalone: true,"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "  templateUrl: './notice-center.component.html',"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "  changeDetection: ChangeDetectionStrategy.OnPush,"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "})"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "export class NoticeCenterComponent {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "  private readonly feed = inject(NoticeFeedService);"
+          },
+          {
+            "num": 13,
+            "kind": "removed",
+            "code": "  private readonly destroyRef = inject(DestroyRef);"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "  readonly unread = signal(0);"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "  readonly autoRefresh = signal(true);"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "  constructor() {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "    this.connectFeed();"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "  toggleAutoRefresh(): void {"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "    this.autoRefresh.update((value) => !value);"
+          },
+          {
+            "num": 24,
+            "kind": "removed",
+            "code": "    this.connectFeed();"
+          },
+          {
+            "num": 25,
+            "kind": "removed",
+            "code": "  }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 27,
+            "kind": "removed",
+            "code": "  private connectFeed(): void {"
+          },
+          {
+            "num": 28,
+            "kind": "removed",
+            "code": "    if (!this.autoRefresh()) {"
+          },
+          {
+            "num": 29,
+            "kind": "removed",
+            "code": "      return;"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": "    if (this.autoRefresh()) {"
+          },
+          {
+            "num": 24,
+            "kind": "added",
+            "code": "      this.connectFeed();"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "    }"
+          },
+          {
+            "num": 26,
+            "kind": "added",
+            "code": "  }"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "removed",
+            "code": "    this.feed"
+          },
+          {
+            "num": 33,
+            "kind": "removed",
+            "code": "      .watchUnread()"
+          },
+          {
+            "num": 34,
+            "kind": "removed",
+            "code": "      .pipe(takeUntilDestroyed(this.destroyRef))"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "      .subscribe((count) => {"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "  private connectFeed(): void {"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "    this.feed.watchUnread().subscribe((count) => {"
+          },
+          {
+            "num": 30,
+            "kind": "added",
+            "code": "      if (this.autoRefresh()) {"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "        this.unread.set(count);"
+          },
+          {
+            "num": 37,
+            "kind": "removed",
+            "code": "      });"
+          },
+          {
+            "num": 32,
+            "kind": "added",
+            "code": "      }"
+          },
+          {
+            "num": 33,
+            "kind": "added",
+            "code": "    });"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "  }"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "src/app/notice-center.component.html",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "<section>"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": "  <h2>Уведомления</h2>"
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "  <p>Непрочитанных: {{ unread() }}</p>"
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "  <button type=\"button\" (click)=\"toggleAutoRefresh()\">"
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "    {{ autoRefresh() ? 'Остановить автообновление' : 'Запустить автообновление' }}"
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "  </button>"
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "</section>"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/angular-notice-center-live-filter"
+  }
+]

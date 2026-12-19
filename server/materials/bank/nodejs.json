@@ -1,0 +1,640 @@
+[
+  {
+    "id": "f94afc4b-2c9a-488d-84a4-ef338a0b79fd",
+    "title": "[имя] рассказывает кратко о предыдущем опыте, текущей компании и проектах, над которыми работал(а).",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/f94afc4b-2c9a-488d-84a4-ef338a0b79fd",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6369,
+    "companies": [
+      {
+        "slug": "spendbase",
+        "name": "Spendbase"
+      },
+      {
+        "slug": "zuru-tech",
+        "name": "Zuru Tech"
+      },
+      {
+        "slug": "biznes-azimut",
+        "name": "Бизнес-Азимут"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "f62bb30b-5b7f-402b-8381-25036d3f36fc",
+    "title": "Какими методами ты организуешь свой рабочий график и приоритеты?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/f62bb30b-5b7f-402b-8381-25036d3f36fc",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 6211,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "d72b75d4-7312-41ce-9c28-99ba7ed630d4",
+    "title": "Какой у вас опыт именно с Node.js?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/d72b75d4-7312-41ce-9c28-99ba7ed630d4",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 6152,
+    "companies": [
+      {
+        "slug": "ooo-prosight-dev",
+        "name": "ООО PROSIGHT DEV"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "d2bd7b6c-136c-453e-80f1-e0fd942525df",
+    "title": "Как связаны цикл событий (event loop) и асинхронность в Node.js?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/d2bd7b6c-136c-453e-80f1-e0fd942525df",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 5635,
+    "companies": [
+      {
+        "slug": "evrone",
+        "name": "Evrone"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "zuru-tech",
+        "name": "Zuru Tech"
+      },
+      {
+        "slug": "rosatom",
+        "name": "Росатом"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "8edb12cc-849d-48c3-9cb1-997dd4732589",
+    "title": "Какими методами вы поддерживаете свой профессиональный уровень в области разработки программного обеспечения?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/8edb12cc-849d-48c3-9cb1-997dd4732589",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 5296,
+    "companies": [
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "cd9e11ca-dfa2-4dc4-bb98-13d7b8744cad",
+    "title": "Какие новые навыки или знания ты осваиваешь в настоящее время?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/cd9e11ca-dfa2-4dc4-bb98-13d7b8744cad",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 4298,
+    "companies": [
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "ffde1f72-1524-4625-aa1f-2902d398bd59",
+    "title": "Расскажите о вашем опыте разработки и использования фреймворка NestJS в проектах",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/ffde1f72-1524-4625-aa1f-2902d398bd59",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 4251,
+    "companies": [
+      {
+        "slug": "biznes-azimut",
+        "name": "Бизнес-Азимут"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "7c09dcf6-2e70-40af-b847-ba239fe2af6c",
+    "title": "Какие типы данных существуют в JavaScript?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/7c09dcf6-2e70-40af-b847-ba239fe2af6c",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 3771,
+    "companies": [
+      {
+        "slug": "rosatom",
+        "name": "Росатом"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "8d1b0140-df79-46ce-9ab3-115f15193310",
+    "title": "Можете ли вы привести пример, как вы применяли принципы SOLID в реальных проектах?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/8d1b0140-df79-46ce-9ab3-115f15193310",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3680,
+    "companies": [
+      {
+        "slug": "rosatom",
+        "name": "Росатом"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "874c083a-608b-49c2-a882-f33765976ad3",
+    "title": "Какие основные принципы лежат в основе RESTful API и как они реализуются?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/874c083a-608b-49c2-a882-f33765976ad3",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3454,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "HTTP API",
+    "hasAnswer": true
+  },
+  {
+    "id": "2590af0c-fd25-494b-b4b8-7b40535996a7",
+    "title": "Чем отличаются конструкции async/await и Promise при работе с асинхронным кодом в JavaScript?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/2590af0c-fd25-494b-b4b8-7b40535996a7",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3285,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "fedf23a2-421a-4d60-9795-506fd2b7ed2b",
+    "title": "Как часто ты воплощаешь свои идеи в рамках текущей деятельности?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/fedf23a2-421a-4d60-9795-506fd2b7ed2b",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3235,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "ace966bd-999a-4f85-afb2-d165dde6a868",
+    "title": "Расскажите о вашем опыте использования фреймворка Express в проектах.",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/ace966bd-999a-4f85-afb2-d165dde6a868",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3155,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "9648f61c-d55e-4000-83a0-9a2e7c1099d7",
+    "title": "Что делает функция apply в JavaScript?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/9648f61c-d55e-4000-83a0-9a2e7c1099d7",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 3149,
+    "companies": [
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "8a9fedf4-4dd2-45ec-bb4e-7804dce9bf56",
+    "title": "Можно ли при использовании инкапсуляции сделать так, чтобы были доступны только поля, а остальные скрыты?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/8a9fedf4-4dd2-45ec-bb4e-7804dce9bf56",
+    "kind": "question",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 3138,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "9dfc0d90-0411-4e1d-99c7-2ebc05255b8c",
+    "title": "Что такое ACID-транзакции?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/9dfc0d90-0411-4e1d-99c7-2ebc05255b8c",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 3036,
+    "companies": [
+      {
+        "slug": "betboom",
+        "name": "BetBoom"
+      },
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      },
+      {
+        "slug": "mir-tekhnologiy",
+        "name": "Мир Технологий"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "44fcbf1c-ec37-4339-a7b9-b4cf0248af1a",
+    "title": "[имя] расскажите про самый сложный, но при этом интересный проект в вашей карьере.",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/44fcbf1c-ec37-4339-a7b9-b4cf0248af1a",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 3018,
+    "companies": [
+      {
+        "slug": "ooo-prosight-dev",
+        "name": "ООО PROSIGHT DEV"
+      },
+      {
+        "slug": "rosatom",
+        "name": "Росатом"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "f11deacb-ad66-4896-aec2-d787aedb155c",
+    "title": "Можете объяснить концепцию виртуального DOM в React и каким образом он помогает оптимизировать рендеринг компонентов?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/f11deacb-ad66-4896-aec2-d787aedb155c",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 2729,
+    "companies": [
+      {
+        "slug": "ifellow",
+        "name": "Ifellow"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "c8aba2eb-c42e-48a1-b7b5-d725851c11c6",
+    "title": "Что такое шина данных и как она используется в программировании?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/c8aba2eb-c42e-48a1-b7b5-d725851c11c6",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 2683,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "328fd62f-6c9d-4769-9a94-182d678b4f0b",
+    "title": "Объясните различия между операциями соединения LEFT JOIN, RIGHT JOIN и INNER JOIN в SQL.",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/328fd62f-6c9d-4769-9a94-182d678b4f0b",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 2663,
+    "companies": [
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "hasAnswer": true
+  },
+  {
+    "id": "e8573220-e61b-4119-9842-131f13c8c23c",
+    "title": "Можете рассказать о вашем опыте использования библиотеки TypeORM для работы с базами данных?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/e8573220-e61b-4119-9842-131f13c8c23c",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 2651,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "45bc6133-0199-41fa-a7d0-a576238072ef",
+    "title": "[имя) считает важным в компании: культуру, атмосферу и команду?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/45bc6133-0199-41fa-a7d0-a576238072ef",
+    "kind": "question",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 2627,
+    "companies": [
+      {
+        "slug": "spendbase",
+        "name": "Spendbase"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "82de36af-dc28-49af-8e89-937b6efb6cc2",
+    "title": "Можешь привести пример, когда в JavaScript используется замыкание для хранения данных или создания приватных методов?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/82de36af-dc28-49af-8e89-937b6efb6cc2",
+    "kind": "question",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 2579,
+    "companies": [
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "ce3a0190-985d-4bbd-8098-569c7e9ce13a",
+    "title": "Почему вы хотите сменить компанию именно сейчас?",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/ce3a0190-985d-4bbd-8098-569c7e9ce13a",
+    "kind": "question",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 2552,
+    "companies": [
+      {
+        "slug": "atex",
+        "name": "Atex"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "hasAnswer": true
+  },
+  {
+    "id": "07c081fd-7e4c-42d9-b163-2cf1787ff594",
+    "title": "Определение палиндромности строки",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/07c081fd-7e4c-42d9-b163-2cf1787ff594",
+    "kind": "livecoding",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 541,
+    "companies": [
+      {
+        "slug": "sber",
+        "name": "СБЕР"
+      }
+    ],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "name": "Node.js · задача 1",
+    "hasAnswer": true
+  },
+  {
+    "id": "f2080067-f926-46e2-adfd-5c2be18085ae",
+    "title": "Валидация корректности расположения круглых скобок в строке",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/f2080067-f926-46e2-adfd-5c2be18085ae",
+    "kind": "livecoding",
+    "levelLabel": "Intern–Senior",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 426,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "name": "Node.js · задача 2",
+    "hasAnswer": true
+  },
+  {
+    "id": "a14a35b7-72dc-4450-8f07-0969c7e99d3c",
+    "title": "Создание бесконечного поля для игры в крестики‑нолики",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/a14a35b7-72dc-4450-8f07-0969c7e99d3c",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 403,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "name": "Node.js · задача 3",
+    "hasAnswer": true
+  },
+  {
+    "id": "bc719030-608f-4856-bd42-0842cf2a190d",
+    "title": "Создание React‑компонента часов с автоподновлением",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/bc719030-608f-4856-bd42-0842cf2a190d",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Senior",
+    "grades": [
+      "Junior",
+      "Middle",
+      "Senior"
+    ],
+    "views": 399,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "name": "Node.js · задача 4",
+    "hasAnswer": true
+  },
+  {
+    "id": "ce10bf62-b1fc-4471-a3a5-1d7409fb58ac",
+    "title": "Проектирование процесса обработки транзакции в блокчейн‑сети",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/ce10bf62-b1fc-4471-a3a5-1d7409fb58ac",
+    "kind": "livecoding",
+    "levelLabel": "Middle+–Principal",
+    "grades": [
+      "Middle",
+      "Senior",
+      "Principal"
+    ],
+    "views": 394,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "SQL и PostgreSQL",
+    "name": "SQL и PostgreSQL · задача 5",
+    "hasAnswer": true
+  },
+  {
+    "id": "8323fd9d-b1f2-43bb-baa9-9afda077f097",
+    "title": "Контроль доступа к телевизионным каналам для детей",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/8323fd9d-b1f2-43bb-baa9-9afda077f097",
+    "kind": "livecoding",
+    "levelLabel": "Junior–Middle",
+    "grades": [
+      "Junior",
+      "Middle"
+    ],
+    "views": 392,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "name": "Node.js · задача 6",
+    "hasAnswer": true
+  },
+  {
+    "id": "dbbebb36-1da0-47df-bbdb-db99207bbacc",
+    "title": "Определение, является ли строка палиндромом",
+    "sourceUrl": "https://sobes.tech/bank/nodejs/livecode/dbbebb36-1da0-47df-bbdb-db99207bbacc",
+    "kind": "livecoding",
+    "levelLabel": "Intern–Middle",
+    "grades": [
+      "Intern",
+      "Junior",
+      "Middle"
+    ],
+    "views": 388,
+    "companies": [],
+    "source": "sobes.tech",
+    "topic": "Node.js",
+    "name": "Node.js · задача 7",
+    "hasAnswer": true
+  }
+]

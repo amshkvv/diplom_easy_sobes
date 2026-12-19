@@ -1,0 +1,8 @@
+{
+  "backend-left-join-filter": [
+    {
+      "type": "markdown",
+      "text": "Добавь условие в `ON`: `LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'paid'`. Тогда в совпадениях участвуют только оплаченные заказы. Для пользователя без совпадений `LEFT JOIN` сохранит строку с `NULL` в столбцах заказа. Условие в `WHERE` отфильтровало бы такую строку."
+    }
+  ]
+}

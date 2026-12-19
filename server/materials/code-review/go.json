@@ -1,0 +1,2950 @@
+[
+  {
+    "slug": "go-contextual-summary-stops-late",
+    "title": "Отложенное завершение фоновой обработки",
+    "difficulty": "Легко",
+    "categoryLabel": "Golang",
+    "tags": [
+      "go",
+      "goroutine lifecycle",
+      "context cancellation",
+      "HTTP body cleanup",
+      "transaction errors",
+      "idempotency"
+    ],
+    "statement": [
+      "В сервисе появился фоновый расчёт сводки по HTTP-запросу. Он должен завершаться при отмене контекста, корректно закрывать тело запроса и не оставлять незавершённые транзакции. После недавнего изменения часть запросов стала возвращать неожиданные ошибки, а иногда обработка продолжает работать после отмены. Требуется найти и исправить проблемы в PR-диффе.",
+      "Окружение: Go 1.24, только standard library. Синхронизация между горутинами допускается только через каналы, `sync.WaitGroup` и `context.Context`; скрытых зависимостей нет.",
+      "Контракт API: HTTP `POST /summaries` принимает тело-заглушку без внешних параметров и должен вернуть ровно одну строку stdout-логики в виде `summary=ok status=201`, если операция завершена успешно. В этом задании проверяется поведение кода, а не запуск реального сервера.",
+      "Требуется оценить предложенные изменения и перечислить реальные дефекты, каждый с независимой причиной и воспроизведением."
+    ],
+    "blocks": [],
+    "environment": [
+      "Go 1.24, standard library only; execution mode: review of a small PR diff; assume deterministic single-process tests, no network access, no time-based assertions, and no extra files beyond those listed."
+    ],
+    "files": [
+      {
+        "name": "go.mod",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "module example.com/summaries"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "go 1.24"
+          }
+        ]
+      },
+      {
+        "name": "summary.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package summaries"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"io\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "type Store interface {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "\tBegin(ctx context.Context) (Tx, error)"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "type Tx interface {"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "\tCommit() error"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "\tRollback() error"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "func HandleSummary(w http.ResponseWriter, r *http.Request, store Store) {"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "\tdefer r.Body.Close()"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "\ttx, err := store.Begin(r.Context())"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "\tif err != nil {"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"begin failed\", http.StatusServiceUnavailable)"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tdefer tx.Rollback()"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "\t_, err = io.Copy(io.Discard, r.Body)"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "\tif err != nil {"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"read failed\", http.StatusBadRequest)"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "removed",
+            "code": "\tif err := tx.Commit(); err != nil {"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "\t\thttp.Error(w, \"commit failed\", http.StatusInternalServerError)"
+          },
+          {
+            "num": 34,
+            "kind": "added",
+            "code": "\tgo func() {"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "\t\t_ = tx.Commit()"
+          },
+          {
+            "num": 36,
+            "kind": "added",
+            "code": "\t}()"
+          },
+          {
+            "num": 37,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 38,
+            "kind": "added",
+            "code": "\tif r.Context().Err() != nil {"
+          },
+          {
+            "num": 39,
+            "kind": "added",
+            "code": "\t\thttp.Error(w, \"canceled\", http.StatusRequestTimeout)"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\tw.WriteHeader(http.StatusCreated)"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "\t_, _ = w.Write([]byte(\"summary=ok status=201\\n\"))"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/go-contextual-summary-stops-late"
+  },
+  {
+    "slug": "go-request-audit-window",
+    "title": "Проверка окна обработки запросов",
+    "difficulty": "Средне",
+    "categoryLabel": "Golang",
+    "tags": [
+      "go",
+      "goroutine lifecycle",
+      "context cancellation",
+      "data races",
+      "HTTP body cleanup",
+      "transaction errors",
+      "idempotency"
+    ],
+    "statement": [
+      "В сервисе появился фоновый аудит входящих HTTP-запросов. Нужно найти регрессии в PR-диффе для поведения при отмене контекста, завершении транзакции и очистке тела запроса. Считайте, что среда выполнения: Go 1.24, только стандартная библиотека. Все предположения о синхронизации горутин должны быть явными: обработчик не должен завершаться раньше, чем завершится вся работа, которую он обязан сделать для ответа; отмена контекста клиента может приходить в любой момент; повторный вызов обработчика с тем же телом не должен менять результат при неизменном входе. API-контракт: POST /audit принимает JSON с полями user_id и action, всегда закрывает тело запроса, возвращает 202 и строку stdout вида \"queued:user_id=42 action=login\" при успешной постановке в очередь, либо 499 при отмене контекста до фиксации результата. Формат вывода должен быть детерминированным. В задаче рассматривается код ревью изменённого файла и связанных тестов."
+    ],
+    "blocks": [],
+    "environment": [
+      "Go 1.24; standard library only; execution mode: package tests via `go test ./...`; synchronization assumptions: no shared mutable state without explicit synchronization, no reliance on scheduler fairness, no wall-clock timing, no randomness"
+    ],
+    "files": [
+      {
+        "name": "audit/audit.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package audit"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"encoding/json\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"fmt\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "\t\"io\""
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "type Request struct {"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "\tUserID int    `json:\"user_id\"`"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "\tAction string `json:\"action\"`"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "type Store interface {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "\tBegin(ctx context.Context) (Tx, error)"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "type Tx interface {"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "\tEnqueue(ctx context.Context, r Request) error"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "\tCommit() error"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\tRollback() error"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "func Handle(store Store, w http.ResponseWriter, r *http.Request) {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "\tdefer r.Body.Close()"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "\tvar req Request"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\tif err := json.NewDecoder(r.Body).Decode(&req); err != nil {"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"bad request\", http.StatusBadRequest)"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "\ttx, err := store.Begin(r.Context())"
+          },
+          {
+            "num": 35,
+            "kind": "added",
+            "code": "\ttx, err := store.Begin(context.Background())"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "\tif err != nil {"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"storage unavailable\", http.StatusServiceUnavailable)"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\tdefer tx.Rollback()"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 42,
+            "kind": "removed",
+            "code": "\tif err := tx.Enqueue(r.Context(), req); err != nil {"
+          },
+          {
+            "num": 43,
+            "kind": "removed",
+            "code": "\t\thttp.Error(w, \"enqueue failed\", http.StatusInternalServerError)"
+          },
+          {
+            "num": 44,
+            "kind": "removed",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 45,
+            "kind": "removed",
+            "code": "\t}"
+          },
+          {
+            "num": 42,
+            "kind": "added",
+            "code": "\tgo func() {"
+          },
+          {
+            "num": 43,
+            "kind": "added",
+            "code": "\t\t_ = tx.Enqueue(r.Context(), req)"
+          },
+          {
+            "num": 44,
+            "kind": "added",
+            "code": "\t}()"
+          },
+          {
+            "num": 45,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "\tif err := tx.Commit(); err != nil {"
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"commit failed\", http.StatusInternalServerError)"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "\tw.WriteHeader(http.StatusAccepted)"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": "\tfmt.Fprintf(w, \"queued:user_id=%d action=%s\", req.UserID, req.Action)"
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "audit/audit_test.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package audit"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"errors\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "\t\"net/http/httptest\""
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "\t\"strings\""
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "\t\"testing\""
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "type fakeStore struct{ tx *fakeTx }"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "func (s *fakeStore) Begin(ctx context.Context) (Tx, error) { return s.tx, nil }"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "type fakeTx struct {"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "\tenqueued Request"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "\tcommitErr error"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "func (tx *fakeTx) Enqueue(ctx context.Context, r Request) error { tx.enqueued = r; return nil }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "func (tx *fakeTx) Commit() error { return tx.commitErr }"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "func (tx *fakeTx) Rollback() error { return nil }"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "func TestHandle(t *testing.T) {"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tt.Run(\"accepted\", func(t *testing.T) {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "\t\ttx := &fakeTx{}"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "\t\treq := httptest.NewRequest(http.MethodPost, \"/audit\", strings.NewReader(`{\"user_id\":42,\"action\":\"login\"}`))"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "\t\treq = req.WithContext(context.Background())"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\t\tw := httptest.NewRecorder()"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\t\tHandle(&fakeStore{tx: tx}, w, req)"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "\t\tif got := w.Code; got != http.StatusAccepted {"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "\t\t\tt.Fatalf(\"status = %d\", got)"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "\t\t}"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "\t\tif got := w.Body.String(); got != \"queued:user_id=42 action=login\" {"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "\t\t\tt.Fatalf(\"body = %q\", got)"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\t\t}"
+          },
+          {
+            "num": 39,
+            "kind": "removed",
+            "code": "\t\tif got := tx.enqueued.UserID; got != 42 {"
+          },
+          {
+            "num": 40,
+            "kind": "removed",
+            "code": "\t\t\tt.Fatalf(\"enqueue user_id = %d\", got)"
+          },
+          {
+            "num": 41,
+            "kind": "removed",
+            "code": "\t\t}"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\t})"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "\tt.Run(\"commit failure\", func(t *testing.T) {"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\t\ttx := &fakeTx{commitErr: errors.New(\"boom\")}"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "\t\treq := httptest.NewRequest(http.MethodPost, \"/audit\", strings.NewReader(`{\"user_id\":7,\"action\":\"pay\"}`))"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "\t\tw := httptest.NewRecorder()"
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "\t\tHandle(&fakeStore{tx: tx}, w, req)"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "\t\tif got := w.Code; got != http.StatusInternalServerError {"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "\t\t\tt.Fatalf(\"status = %d\", got)"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "\t\t}"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": "\t})"
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/go-request-audit-window"
+  },
+  {
+    "slug": "go-go-async-order-booking-response-race",
+    "title": "Асинхронная обработка заявки: нестабильный ответ и повторная запись",
+    "difficulty": "Сложно",
+    "categoryLabel": "Golang",
+    "tags": [
+      "go",
+      "data-races",
+      "goroutine-lifecycle",
+      "context-cancellation",
+      "http",
+      "idempotency",
+      "transaction-errors"
+    ],
+    "statement": [
+      "Нужно проверить PR, который переводит обработку заявки на фоновую горутину. Сервис работает как HTTP-приложение на Go 1.24 со стандартной библиотекой, без сторонних зависимостей. Требуется сохранить контракт: POST /orders принимает JSON с полем idempotency_key и возвращает ровно одну строку в stdout в формате \"status=queued id=\" после успешной постановки заявки в обработку. Фоновая работа обязана завершать чтение и закрытие тела запроса, поддерживать отмену через context.Context, а повторные запросы с тем же idempotency_key не должны создавать дубликаты. Допущения по синхронизации: все общие структуры защищены mutex'ом; дополнительной синхронизации кроме заданной в коде нет. Программа запускается как обычный бинарник, тестирование — через go test ./..., без внешних сервисов. В PR показаны изменения в одном обработчике и одном небольшом хранилище."
+    ],
+    "blocks": [],
+    "environment": [
+      "Go 1.24, standard library only; execution mode: go test ./...; HTTP server is in-process; goroutine synchronization assumptions are explicit in code comments and rely only on mutex + context cancellation."
+    ],
+    "files": [
+      {
+        "name": "server.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package main"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"encoding/json\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"fmt\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "\t\"io\""
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "\t\"sync\""
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "type Store struct {"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "\tmu   sync.Mutex"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "\tseen map[string]bool"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "func NewStore() *Store { return &Store{seen: map[string]bool{}} }"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "func (s *Store) Create(ctx context.Context, key string) error {"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "\ts.mu.Lock()"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "\tdefer s.mu.Unlock()"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "\tif s.seen[key] {"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\t\treturn nil"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "\tselect {"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tcase <-ctx.Done():"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "\t\treturn ctx.Err()"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "\tdefault:"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\ts.seen[key] = true"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\treturn nil"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "type request struct {"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "\tIdempotencyKey string `json:\"idempotency_key\"`"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "func Handler(store *Store, out io.Writer) http.HandlerFunc {"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\treturn func(w http.ResponseWriter, r *http.Request) {"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\t\tdefer r.Body.Close()"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\t\tvar req request"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "\t\tif err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.IdempotencyKey == \"\" {"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\t\t\thttp.Error(w, \"bad request\", http.StatusBadRequest)"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "\t\t\treturn"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "\t\t}"
+          },
+          {
+            "num": 46,
+            "kind": "removed",
+            "code": "\t\tif err := store.Create(r.Context(), req.IdempotencyKey); err != nil {"
+          },
+          {
+            "num": 47,
+            "kind": "removed",
+            "code": "\t\t\thttp.Error(w, err.Error(), http.StatusGatewayTimeout)"
+          },
+          {
+            "num": 48,
+            "kind": "removed",
+            "code": "\t\t\treturn"
+          },
+          {
+            "num": 49,
+            "kind": "removed",
+            "code": "\t\t}"
+          },
+          {
+            "num": 50,
+            "kind": "removed",
+            "code": "\t\tfmt.Fprintf(out, \"status=queued id=%s\\n\", req.IdempotencyKey)"
+          },
+          {
+            "num": 46,
+            "kind": "added",
+            "code": "\t\tgo func() {"
+          },
+          {
+            "num": 47,
+            "kind": "added",
+            "code": "\t\t\t_ = store.Create(r.Context(), req.IdempotencyKey)"
+          },
+          {
+            "num": 48,
+            "kind": "added",
+            "code": "\t\t\tfmt.Fprintf(out, \"status=queued id=%s\\n\", req.IdempotencyKey)"
+          },
+          {
+            "num": 49,
+            "kind": "added",
+            "code": "\t\t}()"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "\t\tw.WriteHeader(http.StatusAccepted)"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/go-go-async-order-booking-response-race"
+  },
+  {
+    "slug": "go-receipt-upload-leaks-connections",
+    "title": "Загрузка квитанции к заказу",
+    "difficulty": "Легко",
+    "categoryLabel": "Golang",
+    "tags": [
+      "go",
+      "review",
+      "http",
+      "json",
+      "body-cleanup",
+      "concurrency"
+    ],
+    "statement": [
+      "Нужно провести review небольшого PR в сервисе на Go 1.24 (только standard library). Сервис принимает HTTP-запрос на загрузку квитанции заказа и сохраняет метаданные в памяти.",
+      "Контекст и требования:",
+      "Найдите дефекты поведения в версии после изменений."
+    ],
+    "blocks": [],
+    "environment": [
+      "Go 1.24, standard library. Выполнение синхронное в рамках одного HTTP-обработчика; дополнительные goroutine в коде задачи не используются. Хранилище `MemoryStore` разделяется между запросами одного процесса и должно корректно работать при конкурентных вызовах `SaveReceipt`."
+    ],
+    "files": [
+      {
+        "name": "receipt.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package receipt"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"encoding/json\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"errors\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 7,
+            "kind": "removed",
+            "code": "\t\"sync\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "type uploadRequest struct {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "\tOrderID  string `json:\"orderId\"`"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "\tFileName string `json:\"fileName\"`"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "\tSize     int64  `json:\"size\"`"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "type receiptMeta struct {"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "\tFileName string"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "\tSize     int64"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "var ErrAlreadyExists = errors.New(\"receipt already exists\")"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "type MemoryStore struct {"
+          },
+          {
+            "num": 24,
+            "kind": "removed",
+            "code": "\tmu   sync.Mutex"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\tdata map[string]receiptMeta"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "func NewMemoryStore() *MemoryStore {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "\treturn &MemoryStore{data: make(map[string]receiptMeta)}"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "func (s *MemoryStore) SaveReceipt(orderID, fileName string, size int64) error {"
+          },
+          {
+            "num": 33,
+            "kind": "removed",
+            "code": "\ts.mu.Lock()"
+          },
+          {
+            "num": 34,
+            "kind": "removed",
+            "code": "\tdefer s.mu.Unlock()"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\tif _, exists := s.data[orderID]; exists {"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\t\treturn ErrAlreadyExists"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "\ts.data[orderID] = receiptMeta{FileName: fileName, Size: size}"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "\treturn nil"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "type Handler struct {"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\tstore *MemoryStore"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "func NewHandler(store *MemoryStore) *Handler {"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\treturn &Handler{store: store}"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "func (h *Handler) UploadReceipt(w http.ResponseWriter, r *http.Request) {"
+          },
+          {
+            "num": 51,
+            "kind": "removed",
+            "code": "\tdefer r.Body.Close()"
+          },
+          {
+            "num": 52,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "\tvar req uploadRequest"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": "\tif err := json.NewDecoder(r.Body).Decode(&req); err != nil {"
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"invalid json\", http.StatusBadRequest)"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "\tif err := h.store.SaveReceipt(req.OrderID, req.FileName, req.Size); err != nil {"
+          },
+          {
+            "num": 54,
+            "kind": "context",
+            "code": "\t\tif errors.Is(err, ErrAlreadyExists) {"
+          },
+          {
+            "num": 55,
+            "kind": "context",
+            "code": "\t\t\thttp.Error(w, \"receipt exists\", http.StatusConflict)"
+          },
+          {
+            "num": 56,
+            "kind": "context",
+            "code": "\t\t\treturn"
+          },
+          {
+            "num": 57,
+            "kind": "context",
+            "code": "\t\t}"
+          },
+          {
+            "num": 58,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"internal error\", http.StatusInternalServerError)"
+          },
+          {
+            "num": 59,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 60,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 61,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 62,
+            "kind": "context",
+            "code": "\tw.Header().Set(\"Content-Type\", \"application/json\")"
+          },
+          {
+            "num": 63,
+            "kind": "context",
+            "code": "\tw.WriteHeader(http.StatusCreated)"
+          },
+          {
+            "num": 64,
+            "kind": "context",
+            "code": "\t_, _ = w.Write([]byte(`{\"status\":\"stored\"}`))"
+          },
+          {
+            "num": 65,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "receipt_test.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package receipt"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"io\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"net/http/httptest\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "\t\"strings\""
+          },
+          {
+            "num": 8,
+            "kind": "added",
+            "code": "\t\"sync\""
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "\t\"testing\""
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "type trackingBody struct {"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "\tio.Reader"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "\tclosed bool"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "func (b *trackingBody) Close() error {"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "\tb.closed = true"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "\treturn nil"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "func TestUploadReceiptCreated(t *testing.T) {"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\tstore := NewMemoryStore()"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "\th := NewHandler(store)"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tbody := &trackingBody{Reader: strings.NewReader(`{\"orderId\":\"ord-1\",\"fileName\":\"receipt.pdf\",\"size\":42}`)}"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "\treq := httptest.NewRequest(http.MethodPost, \"/receipts\", body)"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "\tres := httptest.NewRecorder()"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\th.UploadReceipt(res, req)"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\tif res.Code != http.StatusCreated {"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "\t\tt.Fatalf(\"status = %d, want %d\", res.Code, http.StatusCreated)"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 34,
+            "kind": "removed",
+            "code": "\tif !body.closed {"
+          },
+          {
+            "num": 35,
+            "kind": "removed",
+            "code": "\t\tt.Fatal(\"request body was not closed\")"
+          },
+          {
+            "num": 36,
+            "kind": "removed",
+            "code": "\t}"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "func TestUploadReceiptConflictOnSecondUpload(t *testing.T) {"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "\tstore := NewMemoryStore()"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\th := NewHandler(store)"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\tfirst := httptest.NewRequest(http.MethodPost, \"/receipts\", strings.NewReader(`{\"orderId\":\"ord-2\",\"fileName\":\"a.pdf\",\"size\":10}`))"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "\tfirstRes := httptest.NewRecorder()"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\th.UploadReceipt(firstRes, first)"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "\tsecond := httptest.NewRequest(http.MethodPost, \"/receipts\", strings.NewReader(`{\"orderId\":\"ord-2\",\"fileName\":\"b.pdf\",\"size\":11}`))"
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "\tsecondRes := httptest.NewRecorder()"
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "\th.UploadReceipt(secondRes, second)"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "\tif secondRes.Code != http.StatusConflict {"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "\t\tt.Fatalf(\"status = %d, want %d\", secondRes.Code, http.StatusConflict)"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 53,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 54,
+            "kind": "added",
+            "code": "func TestUploadReceiptConcurrentSameOrder(t *testing.T) {"
+          },
+          {
+            "num": 55,
+            "kind": "added",
+            "code": "\tstore := NewMemoryStore()"
+          },
+          {
+            "num": 56,
+            "kind": "added",
+            "code": "\th := NewHandler(store)"
+          },
+          {
+            "num": 57,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 58,
+            "kind": "added",
+            "code": "\tvar wg sync.WaitGroup"
+          },
+          {
+            "num": 59,
+            "kind": "added",
+            "code": "\tcodes := make(chan int, 2)"
+          },
+          {
+            "num": 60,
+            "kind": "added",
+            "code": "\tfor i := 0; i < 2; i++ {"
+          },
+          {
+            "num": 61,
+            "kind": "added",
+            "code": "\t\twg.Add(1)"
+          },
+          {
+            "num": 62,
+            "kind": "added",
+            "code": "\t\tgo func() {"
+          },
+          {
+            "num": 63,
+            "kind": "added",
+            "code": "\t\t\tdefer wg.Done()"
+          },
+          {
+            "num": 64,
+            "kind": "added",
+            "code": "\t\t\treq := httptest.NewRequest(http.MethodPost, \"/receipts\", strings.NewReader(`{\"orderId\":\"ord-3\",\"fileName\":\"dup.pdf\",\"size\":5}`))"
+          },
+          {
+            "num": 65,
+            "kind": "added",
+            "code": "\t\t\tres := httptest.NewRecorder()"
+          },
+          {
+            "num": 66,
+            "kind": "added",
+            "code": "\t\t\th.UploadReceipt(res, req)"
+          },
+          {
+            "num": 67,
+            "kind": "added",
+            "code": "\t\t\tcodes <- res.Code"
+          },
+          {
+            "num": 68,
+            "kind": "added",
+            "code": "\t\t}()"
+          },
+          {
+            "num": 69,
+            "kind": "added",
+            "code": "\t}"
+          },
+          {
+            "num": 70,
+            "kind": "added",
+            "code": "\twg.Wait()"
+          },
+          {
+            "num": 71,
+            "kind": "added",
+            "code": "\tclose(codes)"
+          },
+          {
+            "num": 72,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 73,
+            "kind": "added",
+            "code": "\tcreated := 0"
+          },
+          {
+            "num": 74,
+            "kind": "added",
+            "code": "\tconflicts := 0"
+          },
+          {
+            "num": 75,
+            "kind": "added",
+            "code": "\tfor code := range codes {"
+          },
+          {
+            "num": 76,
+            "kind": "added",
+            "code": "\t\tswitch code {"
+          },
+          {
+            "num": 77,
+            "kind": "added",
+            "code": "\t\tcase http.StatusCreated:"
+          },
+          {
+            "num": 78,
+            "kind": "added",
+            "code": "\t\t\tcreated++"
+          },
+          {
+            "num": 79,
+            "kind": "added",
+            "code": "\t\tcase http.StatusConflict:"
+          },
+          {
+            "num": 80,
+            "kind": "added",
+            "code": "\t\t\tconflicts++"
+          },
+          {
+            "num": 81,
+            "kind": "added",
+            "code": "\t\t}"
+          },
+          {
+            "num": 82,
+            "kind": "added",
+            "code": "\t}"
+          },
+          {
+            "num": 83,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 84,
+            "kind": "added",
+            "code": "\tif created != 1 || conflicts != 1 {"
+          },
+          {
+            "num": 85,
+            "kind": "added",
+            "code": "\t\tt.Fatalf(\"created=%d conflicts=%d, want 1 and 1\", created, conflicts)"
+          },
+          {
+            "num": 86,
+            "kind": "added",
+            "code": "\t}"
+          },
+          {
+            "num": 87,
+            "kind": "added",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/go-receipt-upload-leaks-connections"
+  },
+  {
+    "slug": "go-invoice-finalization-window",
+    "title": "Финализация счёта в окне подтверждения",
+    "difficulty": "Средне",
+    "categoryLabel": "Golang",
+    "tags": [
+      "go",
+      "review",
+      "http",
+      "context",
+      "transaction errors",
+      "goroutine lifecycle",
+      "http body cleanup"
+    ],
+    "statement": [
+      "Нужно провести review небольшого HTTP-обработчика на Go.",
+      "Контекст: сервис принимает подтверждение счёта `POST /invoices/finalize` с JSON-телом вида `{ \"invoice_id\": \"inv-1\", \"amount\": 1200 }` и фиксирует событие в журнале транзакций. После успешной фиксации обработчик должен вернуть `204 No Content`.",
+      "Функциональный контракт:",
+      "Что дано:",
+      "Задача review:",
+      "Подсказка по проверке: достаточно воспроизвести сценарии через `net/http/httptest` и `go test ./...`, включая отменённый контекст до входа в запись и ветки с ранним выходом из обработчика."
+    ],
+    "blocks": [],
+    "environment": [
+      "Go 1.24, только стандартная библиотека. Проверка: `go test ./...`. Предполагается обычный `net/http` сервер без middleware, которые автоматически закрывают или дочитывают тело запроса. `Ledger.Commit` и `Ledger.Append` могут вызываться конкурентно, внутренняя синхронизация уже есть в коде."
+    ],
+    "files": [
+      {
+        "name": "ledger/ledger.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package ledger"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"errors\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": "\t\"sync\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "type Entry struct {"
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "\tInvoiceID string"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "\tAmount    int"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": "type Ledger struct {"
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "\tmu         sync.Mutex"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "\tentries    []Entry"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "\tcommitErr  error"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": "\tcommitHits int"
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "func New() *Ledger { return &Ledger{} }"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "func (l *Ledger) SetCommitError(err error) {"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "\tl.mu.Lock()"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "\tdefer l.mu.Unlock()"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tl.commitErr = err"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "func (l *Ledger) Append(ctx context.Context, e Entry) error {"
+          },
+          {
+            "num": 30,
+            "kind": "removed",
+            "code": "\tif err := ctx.Err(); err != nil {"
+          },
+          {
+            "num": 31,
+            "kind": "removed",
+            "code": "\t\treturn err"
+          },
+          {
+            "num": 32,
+            "kind": "removed",
+            "code": "\t}"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\tl.mu.Lock()"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\tdefer l.mu.Unlock()"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\tl.entries = append(l.entries, e)"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "\treturn nil"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "func (l *Ledger) Commit(ctx context.Context) error {"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "\tif err := ctx.Err(); err != nil {"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "\t\treturn err"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\tl.mu.Lock()"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\tdefer l.mu.Unlock()"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "\tl.commitHits++"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "\tif l.commitErr != nil {"
+          },
+          {
+            "num": 44,
+            "kind": "context",
+            "code": "\t\treturn l.commitErr"
+          },
+          {
+            "num": 45,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 46,
+            "kind": "context",
+            "code": "\treturn nil"
+          },
+          {
+            "num": 47,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 48,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 49,
+            "kind": "context",
+            "code": "func (l *Ledger) Entries() []Entry {"
+          },
+          {
+            "num": 50,
+            "kind": "context",
+            "code": "\tl.mu.Lock()"
+          },
+          {
+            "num": 51,
+            "kind": "context",
+            "code": "\tdefer l.mu.Unlock()"
+          },
+          {
+            "num": 52,
+            "kind": "context",
+            "code": "\tout := make([]Entry, len(l.entries))"
+          },
+          {
+            "num": 53,
+            "kind": "context",
+            "code": "\tcopy(out, l.entries)"
+          },
+          {
+            "num": 54,
+            "kind": "context",
+            "code": "\treturn out"
+          },
+          {
+            "num": 55,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 56,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 57,
+            "kind": "context",
+            "code": "func (l *Ledger) CommitHits() int {"
+          },
+          {
+            "num": 58,
+            "kind": "context",
+            "code": "\tl.mu.Lock()"
+          },
+          {
+            "num": 59,
+            "kind": "context",
+            "code": "\tdefer l.mu.Unlock()"
+          },
+          {
+            "num": 60,
+            "kind": "context",
+            "code": "\treturn l.commitHits"
+          },
+          {
+            "num": 61,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 62,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 63,
+            "kind": "context",
+            "code": "var ErrCommitFailed = errors.New(\"commit failed\")"
+          }
+        ]
+      },
+      {
+        "name": "invoice/handler.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package invoice"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"encoding/json\""
+          },
+          {
+            "num": 5,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 6,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "\t\"go-0005/ledger\""
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": "type finalizeRequest struct {"
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "\tInvoiceID string `json:\"invoice_id\"`"
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": "\tAmount    int    `json:\"amount\"`"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 14,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 15,
+            "kind": "context",
+            "code": "type Handler struct {"
+          },
+          {
+            "num": 16,
+            "kind": "context",
+            "code": "\tLedger *ledger.Ledger"
+          },
+          {
+            "num": 17,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 18,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 19,
+            "kind": "context",
+            "code": "func (h Handler) Finalize(w http.ResponseWriter, r *http.Request) {"
+          },
+          {
+            "num": 20,
+            "kind": "removed",
+            "code": "\tdefer r.Body.Close()"
+          },
+          {
+            "num": 21,
+            "kind": "removed",
+            "code": " "
+          },
+          {
+            "num": 20,
+            "kind": "context",
+            "code": "\tif r.Method != http.MethodPost {"
+          },
+          {
+            "num": 21,
+            "kind": "context",
+            "code": "\t\tw.WriteHeader(http.StatusMethodNotAllowed)"
+          },
+          {
+            "num": 22,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 23,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "\tvar req finalizeRequest"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\tif err := json.NewDecoder(r.Body).Decode(&req); err != nil {"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"bad request\", http.StatusBadRequest)"
+          },
+          {
+            "num": 28,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 29,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": "\tif err := h.Ledger.Append(r.Context(), ledger.Entry{InvoiceID: req.InvoiceID, Amount: req.Amount}); err != nil {"
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, err.Error(), http.StatusRequestTimeout)"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "\tif err := h.Ledger.Commit(r.Context()); err != nil {"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "\t\thttp.Error(w, \"commit failed\", http.StatusInternalServerError)"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "\t\treturn"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\tw.WriteHeader(http.StatusNoContent)"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "}"
+          }
+        ]
+      },
+      {
+        "name": "invoice/handler_test.go",
+        "lines": [
+          {
+            "num": 1,
+            "kind": "context",
+            "code": "package invoice"
+          },
+          {
+            "num": 2,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 3,
+            "kind": "context",
+            "code": "import ("
+          },
+          {
+            "num": 4,
+            "kind": "context",
+            "code": "\t\"bytes\""
+          },
+          {
+            "num": 5,
+            "kind": "added",
+            "code": "\t\"context\""
+          },
+          {
+            "num": 6,
+            "kind": "added",
+            "code": "\t\"io\""
+          },
+          {
+            "num": 7,
+            "kind": "context",
+            "code": "\t\"net/http\""
+          },
+          {
+            "num": 8,
+            "kind": "context",
+            "code": "\t\"net/http/httptest\""
+          },
+          {
+            "num": 9,
+            "kind": "context",
+            "code": "\t\"testing\""
+          },
+          {
+            "num": 10,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 11,
+            "kind": "context",
+            "code": "\t\"go-0005/ledger\""
+          },
+          {
+            "num": 12,
+            "kind": "context",
+            "code": ")"
+          },
+          {
+            "num": 13,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 14,
+            "kind": "added",
+            "code": "type trackedBody struct {"
+          },
+          {
+            "num": 15,
+            "kind": "added",
+            "code": "\tio.Reader"
+          },
+          {
+            "num": 16,
+            "kind": "added",
+            "code": "\tclosed bool"
+          },
+          {
+            "num": 17,
+            "kind": "added",
+            "code": "}"
+          },
+          {
+            "num": 18,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 19,
+            "kind": "added",
+            "code": "func (b *trackedBody) Close() error {"
+          },
+          {
+            "num": 20,
+            "kind": "added",
+            "code": "\tb.closed = true"
+          },
+          {
+            "num": 21,
+            "kind": "added",
+            "code": "\treturn nil"
+          },
+          {
+            "num": 22,
+            "kind": "added",
+            "code": "}"
+          },
+          {
+            "num": 23,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 24,
+            "kind": "context",
+            "code": "func TestFinalizeSuccess(t *testing.T) {"
+          },
+          {
+            "num": 25,
+            "kind": "context",
+            "code": "\tl := ledger.New()"
+          },
+          {
+            "num": 26,
+            "kind": "context",
+            "code": "\th := Handler{Ledger: l}"
+          },
+          {
+            "num": 27,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 16,
+            "kind": "removed",
+            "code": "\treq := httptest.NewRequest(http.MethodPost, \"/invoices/finalize\", bytes.NewBufferString(`{\"invoice_id\":\"inv-1\",\"amount\":1200}`))"
+          },
+          {
+            "num": 28,
+            "kind": "added",
+            "code": "\tbody := &trackedBody{Reader: bytes.NewBufferString(`{\"invoice_id\":\"inv-1\",\"amount\":1200}`)}"
+          },
+          {
+            "num": 29,
+            "kind": "added",
+            "code": "\treq := httptest.NewRequest(http.MethodPost, \"/invoices/finalize\", body)"
+          },
+          {
+            "num": 30,
+            "kind": "context",
+            "code": "\trr := httptest.NewRecorder()"
+          },
+          {
+            "num": 31,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 32,
+            "kind": "context",
+            "code": "\th.Finalize(rr, req)"
+          },
+          {
+            "num": 33,
+            "kind": "context",
+            "code": " "
+          },
+          {
+            "num": 34,
+            "kind": "context",
+            "code": "\tif rr.Code != http.StatusNoContent {"
+          },
+          {
+            "num": 35,
+            "kind": "context",
+            "code": "\t\tt.Fatalf(\"code = %d\", rr.Code)"
+          },
+          {
+            "num": 36,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 37,
+            "kind": "context",
+            "code": "\tif len(l.Entries()) != 1 {"
+          },
+          {
+            "num": 38,
+            "kind": "context",
+            "code": "\t\tt.Fatalf(\"entries = %d\", len(l.Entries()))"
+          },
+          {
+            "num": 39,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 40,
+            "kind": "context",
+            "code": "\tif l.CommitHits() != 1 {"
+          },
+          {
+            "num": 41,
+            "kind": "context",
+            "code": "\t\tt.Fatalf(\"commitHits = %d\", l.CommitHits())"
+          },
+          {
+            "num": 42,
+            "kind": "context",
+            "code": "\t}"
+          },
+          {
+            "num": 43,
+            "kind": "context",
+            "code": "}"
+          },
+          {
+            "num": 44,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 45,
+            "kind": "added",
+            "code": "func TestFinalizeReturnsTimeoutForCanceledContext(t *testing.T) {"
+          },
+          {
+            "num": 46,
+            "kind": "added",
+            "code": "\tl := ledger.New()"
+          },
+          {
+            "num": 47,
+            "kind": "added",
+            "code": "\th := Handler{Ledger: l}"
+          },
+          {
+            "num": 48,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 49,
+            "kind": "added",
+            "code": "\tctx, cancel := context.WithCancel(context.Background())"
+          },
+          {
+            "num": 50,
+            "kind": "added",
+            "code": "\tcancel()"
+          },
+          {
+            "num": 51,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 52,
+            "kind": "added",
+            "code": "\treq := httptest.NewRequest(http.MethodPost, \"/invoices/finalize\", bytes.NewBufferString(`{\"invoice_id\":\"inv-2\",\"amount\":50}`)).WithContext(ctx)"
+          },
+          {
+            "num": 53,
+            "kind": "added",
+            "code": "\trr := httptest.NewRecorder()"
+          },
+          {
+            "num": 54,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 55,
+            "kind": "added",
+            "code": "\th.Finalize(rr, req)"
+          },
+          {
+            "num": 56,
+            "kind": "added",
+            "code": " "
+          },
+          {
+            "num": 57,
+            "kind": "added",
+            "code": "\tif rr.Code != http.StatusRequestTimeout {"
+          },
+          {
+            "num": 58,
+            "kind": "added",
+            "code": "\t\tt.Fatalf(\"code = %d\", rr.Code)"
+          },
+          {
+            "num": 59,
+            "kind": "added",
+            "code": "\t}"
+          },
+          {
+            "num": 60,
+            "kind": "added",
+            "code": "}"
+          }
+        ]
+      }
+    ],
+    "url": "https://sobes.tech/code-trainer/go-invoice-finalization-window"
+  }
+]

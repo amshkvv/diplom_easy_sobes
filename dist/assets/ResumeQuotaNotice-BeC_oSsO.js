@@ -1,0 +1,1 @@
+import{j as t,a4 as n}from"./index-DQTtbMcY.js";function s({quota:e}){return e?t.jsx("p",{className:`text-xs ${e.remaining>0?"text-bone/60":"text-accent"}`,children:e.remaining>0?`Осталось проверок: ${e.remaining} из ${e.total}.`:`Следующая проверка — ${n(e.resetsAt)}.`}):null}export{s as R};

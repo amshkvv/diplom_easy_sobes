@@ -1,0 +1,13 @@
+{
+  "316695c2-df3f-4991-8f36-fbb8a03ebb1e": [
+    {
+      "type": "paragraph",
+      "text": "Необходимо реализовать декоратор, принимающий параметр — единицу измерения времени (например, \"ms\" или \"s\") — и выводящий в лог продолжительность работы функции в указанной единице."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "import time\n\ndef time_duration_unit():\n    pass\n\n@time_duration_unit(\"ms\")\ndef work_function():\n    print(\"start work function work function\")\n    time.sleep(2)\n    print(\"end work function. work function\")\n\nwork_function()"
+    }
+  ]
+}
